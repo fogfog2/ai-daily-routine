@@ -4,6 +4,7 @@
 
 | 날짜 | 결과 | 건수 | 분류 구성 / 비고 |
 |---|---|---|---|
+| 2026-12-01 | 아침 뉴스 수집·게시 | 7건 / 최근 24시간 7건 | 한국시간 확인. 원문 11-30 Code 2.1.333·REA 7.0.0·Projects 공개 베타·Claude API 지원 종료 시행·Quick/Kiro Preview·Mistral Embed·Agent Studio 보안 수정. 도구 5·모델 1·비전 1. 확인일 12-01·발표일 유지. 안정판/beta/Preview·기본 branch/effort 보고·REA paging/cache/schema 호환성·개인 project/조직 전환/과금·예고/시행/플랫폼·seat credit/API 요율·retrieval/분류/agent·생성 앱 수동 재배포 구분. Codex 동일 안정판 제외. 30개 날짜 정책으로 10-25 1건 표시 범위 밖, 원본·사용자 변경 보존. |
 | 2026-11-30 | 아침 뉴스 수집·게시 | 누락 보강 1건 / 최근 24시간 신규 발표 0건 | 한국시간 확인. 원문 11-25 OS-Omni v1(연구). 확인일 11-30·발표일 유지. Macro 7개 그룹 평균/Micro 300과제 동일 비중의 Opus·Astra 순위 차이, 프로젝트 모델 수 7/논문 9 표기 차이·논문 표 1 기준, GUI/CLI 제품·저자팀/독립 재현·effort 미공개 구분. CLI 동일 안정판 제외. 기존 30개 발표일·모든 기사·사용자 변경 보존. |
 | 2026-11-29 | 아침 뉴스 수집·게시 | 누락 보강 2건 / 최근 24시간 신규 발표 0건 | 한국시간 확인. 원문 11-20 OpenResearch Intelligence Index·11-26 Nemotron Parse 데이터/미세조정/DFlash2. 연구 1·비전 1. 확인일 11-29·발표일 유지. 모델/native harness·가중 지수·attempt/전체 비용·API token/GPU·1 SE/CI·Fable 미완주/effort 미공개·개발 checkpoint/최종 모델·합성 평가/실문서·throughput/HTTP 지연 구분. CLI 동일 안정판 제외. 기존 30개 발표일·모든 기사·사용자 변경 보존. |
 | 2026-11-28 | 아침 뉴스 수집·게시 | 4건 / 최근 24시간 1건·누락 3건 | 한국시간 확인. 원문 11-27 Trainium3 영상 1건, 누락 11-26 다중 agent RL·11-25 REE·11-23 ChatGPT 채팅용 Sol 3건. 시스템 1·연구 2·도구 1. 확인일 11-28·발표일 보존. 코어/해상도/warm 시간·공유 정책/agent 수·학습/held-out·최고 effort/동일 flag/전 범위 순위·expert 승률/완성 문제·Chat/Work/Codex·내부/독립 평가 구분. CLI 동일 안정판 제외. 30개 날짜 정책으로 10-23 7건·10-24 2건 표시 범위 밖, 원본 보존. |
