@@ -23,11 +23,13 @@ import {
   applicationResults,
 } from './vision-applications';
 import { mechanicsScenes, mechanicsComparisons, mechanicsResults } from './vision-mechanics';
-const additionalScenes = { ...foundationScenes, ...applicationScenes, ...mechanicsScenes };
+import { gradcamScenes, gradcamComparisons } from './gradcam-scenes';
+const additionalScenes = { ...foundationScenes, ...applicationScenes, ...mechanicsScenes, ...gradcamScenes };
 const additionalComparisons = {
   ...foundationComparisons,
   ...applicationComparisons,
   ...mechanicsComparisons,
+  ...gradcamComparisons,
 };
 
 function SourceMatrix({ sparse = false, progress = 1, row = 3 }) {

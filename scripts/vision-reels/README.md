@@ -35,14 +35,21 @@
 | 29 | DINOv3 · Gram anchoring | 1분 54초 | 패치 벡터가 움직여도 장면의 관계는 보존될까? |
 | 30 | FlashAttention | 1분 52초 | 어텐션 점수표를 다 저장하지 않고 같은 답을 낼까? |
 | 31 | HAWK | 1분 48초 | 그림을 읽는 헤드마다 한 표씩 주면 무엇을 놓칠까? |
+| 32 | Grad-CAM · 클래스별 시각화 | 2분 07초 | 같은 사진에서 Grad-CAM은 어디를 강조할까? |
 
-서른한 편의 원문과 장면별 대사는 각 에피소드 JSON에서 관리한다. 영상·자막·시간표 대본·비교 도식은 공개 사이트의 `media/vision/<id>/`에 함께 들어간다. 입력 장면은 합성 예시이며 실측 그래프는 논문 또는 개발사의 공개 수치를 사용한다.
+서른두 편의 원문과 장면별 대사는 각 에피소드 JSON에서 관리한다. 영상·자막·시간표 대본·비교 도식은 공개 사이트의 `media/vision/<id>/`에 함께 들어간다. 합성 예시, 논문 보고값, 직접 실행한 모델 출력을 장면에 구분해 표기한다.
 
 ## 후속 두 편의 스토리보드
 
 **LoMa** · 0–23초에 반복 무늬 속 같은 모서리와 한 칸 옆의 모서리를 표시한다. 23–58초에 두 영상의 점 사이에 대응선을 그리며 모호한 질감과 넓은 문맥을 비교한다. 58–104초에는 손으로 대응을 표기한 HardMatch의 평가 방식을 설명하고 추정 기본 행렬에 대한 정답 대응의 에피폴라 오차 허용 폭에 따라 PCK가 바뀌는 예를 계산한다. 104–135초에는 같은 대응의 픽셀 오차와 상대 포즈의 각도 오차를 함께 본다. 합성 예와 벤치마크 값을 구분한다. [연구진의 모델 및 평가 자료](https://www.davnords.com/loma)
 
 **EndoStreamDepth** · 0–24초에 같은 지점의 깊이가 프레임 사이에서 흔들리는 합성 시퀀스를 연다. 24–59초에 다중 스케일의 Mamba 상태가 프레임마다 갱신되는 경로를 표시한다. 59–99초에는 프레임별 최적 스케일의 표준편차로 시간적 안정성을 측정한다. 99–125초에는 그림 4의 시간 일관성 결과와 표 9의 추론 시간 측정 조건을 살펴본다. 합성 깊이 궤적에는 설명용 표기를 넣는다. [MIDL 논문](https://proceedings.mlr.press/v315/li26f.html)
+
+## Grad-CAM 실험 재현
+
+32편은 고양이와 커피 사진을 각각 224×224로 자른 뒤 나란히 붙여 한 번 추론한다. torchvision ResNet-18의 ImageNet-1K V1 가중치를 사용하고, 마지막 블록에서 tabby(281)와 espresso(967) 로짓의 Grad-CAM을 계산한다. 두 지도는 각각 최댓값으로 나눠 표시한다. [Grad-CAM 원문](https://openaccess.thecvf.com/content_iccv_2017/html/Selvaraju_Grad-CAM_Visual_Explanations_ICCV_2017_paper.html) · [가중치](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html)
+
+입력은 scikit-image의 CC0 사진 두 장이다. Chelsea는 Stefan van der Walt가, 커피는 Rachel Michetti가 촬영했다(Pikolo Espresso Bar 제공). PyTorch, torchvision, Pillow 환경에서 `python art/gradcam/generate.py`로 입력 사진, 채널값, 두 히트맵을 다시 만들 수 있다. [사진 출처와 라이선스](https://github.com/scikit-image/scikit-image/blob/v0.24.0/skimage/data/_fetchers.py)
 
 ## 재생성
 
@@ -51,8 +58,8 @@ Node.js, FFmpeg, 한글 글꼴(Noto Sans CJK KR), Python 환경에 Supertonic 1.
 ```sh
 npm install
 python -m pip install 'supertonic==1.3.1' soundfile numpy
-python voice.py /path/to/supertonic-3 /tmp/vision-work endoda3 rf-detr-atto mobile-int8-sr loma endostreamdepth rt-detr-v4 flow-correlation gyrodvd mobile-raw-denoising car-sam fastgamer spectral-mobile-color verifier-point-tracking nuwa-vit seele-3dgs pr-iqa yolox-simota soft-nms vit-patch-tokens clip-zero-shot controlnet-zero-conv bilalora-dehazing budget-vision-nas gradient-bit-allocation moeclip-patches stereo-training-data giou-enclosure mobilenetv4-uib dinov3-gram flashattention-online hawk-visual-tokens
-node render.cjs /tmp/vision-work ../../site-pages/media/vision endoda3 rf-detr-atto mobile-int8-sr loma endostreamdepth rt-detr-v4 flow-correlation gyrodvd mobile-raw-denoising car-sam fastgamer spectral-mobile-color verifier-point-tracking nuwa-vit seele-3dgs pr-iqa yolox-simota soft-nms vit-patch-tokens clip-zero-shot controlnet-zero-conv bilalora-dehazing budget-vision-nas gradient-bit-allocation moeclip-patches stereo-training-data giou-enclosure mobilenetv4-uib dinov3-gram flashattention-online hawk-visual-tokens
+python voice.py /path/to/supertonic-3 /tmp/vision-work endoda3 rf-detr-atto mobile-int8-sr loma endostreamdepth rt-detr-v4 flow-correlation gyrodvd mobile-raw-denoising car-sam fastgamer spectral-mobile-color verifier-point-tracking nuwa-vit seele-3dgs pr-iqa yolox-simota soft-nms vit-patch-tokens clip-zero-shot controlnet-zero-conv bilalora-dehazing budget-vision-nas gradient-bit-allocation moeclip-patches stereo-training-data giou-enclosure mobilenetv4-uib dinov3-gram flashattention-online hawk-visual-tokens gradcam-class-map
+node render.cjs /tmp/vision-work ../../site-pages/media/vision endoda3 rf-detr-atto mobile-int8-sr loma endostreamdepth rt-detr-v4 flow-correlation gyrodvd mobile-raw-denoising car-sam fastgamer spectral-mobile-color verifier-point-tracking nuwa-vit seele-3dgs pr-iqa yolox-simota soft-nms vit-patch-tokens clip-zero-shot controlnet-zero-conv bilalora-dehazing budget-vision-nas gradient-bit-allocation moeclip-patches stereo-training-data giou-enclosure mobilenetv4-uib dinov3-gram flashattention-online hawk-visual-tokens gradcam-class-map
 ```
 
 `voice.py`는 문장별 음성을 작업 디렉터리에 캐시한다. 대사가 바뀐 문장은 다시 합성한다. 장면 안에서는 문장별 발화 길이에 맞춰 자막을 배치하고, 장면 전체는 편집 시간표에 맞춘다. 영상은 720×1280 H.264/AAC이며 한국어 자막을 영상에 표시한다. WebVTT와 시간표 대본도 따로 제공한다. 저장소 루트에서 `python scripts/build-docs.py`를 실행하면 대상 글의 제목 아래에 영상 패널을 붙인다.

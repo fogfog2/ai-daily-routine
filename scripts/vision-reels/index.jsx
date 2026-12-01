@@ -33,6 +33,7 @@ import mobileUib from './mobilenetv4-uib.json';
 import dinoGram from './dinov3-gram.json';
 import flashOnline from './flashattention-online.json';
 import hawkTokens from './hawk-visual-tokens.json';
+import gradCam from './gradcam-class-map.json';
 import { ResearchScene, ResearchCompare } from './cvpr-graphics';
 const episodes = [
   depth,
@@ -66,6 +67,7 @@ const episodes = [
   dinoGram,
   flashOnline,
   hawkTokens,
+  gradCam,
 ];
 const labels = {
   'rt-detr-v4': 'RT-DETRv4',
@@ -141,6 +143,9 @@ function Movie({ episode, cues }) {
     ['ablation', 'results', 'timer', 'frontier', 'streambench', 'distillationresult'].includes(
       scene.id,
     );
+  const evidenceLabel = scene.evidence === 'model'
+    ? ['MODEL OUTPUT', '모델 실행 결과']
+    : reported ? ['REPORTED MEASUREMENT', '원문 보고값'] : ['SCHEMATIC', '설명용 예시'];
   const clock = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
   return (
     <AbsoluteFill
@@ -196,10 +201,10 @@ function Movie({ episode, cues }) {
         }}
       >
         <text x="25" y="47" fontSize="17" fontFamily={fixed} fill={C.muted}>
-          {reported ? 'REPORTED MEASUREMENT' : 'SCHEMATIC'}
+          {evidenceLabel[0]}
         </text>
         <text x="632" textAnchor="end" y="47" fontSize="18" fill={C.muted}>
-          {reported ? '원문 보고값' : '설명용 예시'}
+          {evidenceLabel[1]}
         </text>
         {episode.comparison ? (
           <ResearchScene scene={scene.id} idx={idx} phase={phase} total={phaseAll} />
