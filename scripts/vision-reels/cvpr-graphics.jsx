@@ -22,8 +22,13 @@ import {
   applicationComparisons,
   applicationResults,
 } from './vision-applications';
-const additionalScenes = { ...foundationScenes, ...applicationScenes };
-const additionalComparisons = { ...foundationComparisons, ...applicationComparisons };
+import { mechanicsScenes, mechanicsComparisons, mechanicsResults } from './vision-mechanics';
+const additionalScenes = { ...foundationScenes, ...applicationScenes, ...mechanicsScenes };
+const additionalComparisons = {
+  ...foundationComparisons,
+  ...applicationComparisons,
+  ...mechanicsComparisons,
+};
 
 function SourceMatrix({ sparse = false, progress = 1, row = 3 }) {
   const step = 33,
@@ -434,6 +439,7 @@ const results = {
   ...newResults,
   ...foundationResults,
   ...applicationResults,
+  ...mechanicsResults,
   corrResult: {
     caption: '표 1 · 고해상도 전체 추론',
     heads: ['모델', '실행 시간 감소'],

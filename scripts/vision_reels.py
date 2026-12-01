@@ -106,6 +106,7 @@ for episode_id in (
     "spectral-mobile-color", "verifier-point-tracking", "nuwa-vit", "seele-3dgs", "pr-iqa",
     "yolox-simota", "soft-nms", "vit-patch-tokens", "clip-zero-shot", "controlnet-zero-conv",
     "bilalora-dehazing", "budget-vision-nas", "gradient-bit-allocation", "moeclip-patches", "stereo-training-data",
+    "giou-enclosure", "mobilenetv4-uib", "dinov3-gram", "flashattention-online", "hawk-visual-tokens",
 ):
     spec = json.loads((STUDIO / f"{episode_id}.json").read_text(encoding="utf-8"))
     comparison = spec["comparison"]

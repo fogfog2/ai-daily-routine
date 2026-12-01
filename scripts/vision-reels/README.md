@@ -30,8 +30,13 @@
 | 24 | 온디바이스 양자화 · 기울기 기반 비트 배정 | 1분 48초 | 같은 비트 예산을 어느 층에 더 써야 할까? |
 | 25 | Mixture of Experts · MoECLIP | 1분 45초 | 한 장의 검사 이미지에서 패치마다 다른 전문가를 고를까? |
 | 26 | 데이터 품질 · 합성 스테레오 | 1분 47초 | 실내에서 잘 맞힌 스테레오가 도로에서 틀리는 이유는? |
+| 27 | GIoU | 1분 37초 | 두 상자가 겹치기 전에도 거리를 줄일 수 있을까? |
+| 28 | MobileNetV4 · UIB | 1분 43초 | 모바일 합성곱은 채널을 늘리기 전과 후, 어디에 둘까? |
+| 29 | DINOv3 · Gram anchoring | 1분 54초 | 패치 벡터가 움직여도 장면의 관계는 보존될까? |
+| 30 | FlashAttention | 1분 52초 | 어텐션 점수표를 다 저장하지 않고 같은 답을 낼까? |
+| 31 | HAWK | 1분 48초 | 그림을 읽는 헤드마다 한 표씩 주면 무엇을 놓칠까? |
 
-스물여섯 편의 원문과 장면별 대사는 각 에피소드 JSON에서 관리한다. 영상·자막·시간표 대본·비교 도식은 공개 사이트의 `media/vision/<id>/`에 함께 들어간다. 입력 장면은 합성 예시이며 실측 그래프는 논문 또는 개발사의 공개 수치를 사용한다.
+서른한 편의 원문과 장면별 대사는 각 에피소드 JSON에서 관리한다. 영상·자막·시간표 대본·비교 도식은 공개 사이트의 `media/vision/<id>/`에 함께 들어간다. 입력 장면은 합성 예시이며 실측 그래프는 논문 또는 개발사의 공개 수치를 사용한다.
 
 ## 후속 두 편의 스토리보드
 
@@ -46,8 +51,8 @@ Node.js, FFmpeg, 한글 글꼴(Noto Sans CJK KR), Python 환경에 Supertonic 1.
 ```sh
 npm install
 python -m pip install 'supertonic==1.3.1' soundfile numpy
-python voice.py /path/to/supertonic-3 /tmp/vision-work endoda3 rf-detr-atto mobile-int8-sr loma endostreamdepth rt-detr-v4 flow-correlation gyrodvd mobile-raw-denoising car-sam fastgamer spectral-mobile-color verifier-point-tracking nuwa-vit seele-3dgs pr-iqa yolox-simota soft-nms vit-patch-tokens clip-zero-shot controlnet-zero-conv bilalora-dehazing budget-vision-nas gradient-bit-allocation moeclip-patches stereo-training-data
-node render.cjs /tmp/vision-work ../../site-pages/media/vision endoda3 rf-detr-atto mobile-int8-sr loma endostreamdepth rt-detr-v4 flow-correlation gyrodvd mobile-raw-denoising car-sam fastgamer spectral-mobile-color verifier-point-tracking nuwa-vit seele-3dgs pr-iqa yolox-simota soft-nms vit-patch-tokens clip-zero-shot controlnet-zero-conv bilalora-dehazing budget-vision-nas gradient-bit-allocation moeclip-patches stereo-training-data
+python voice.py /path/to/supertonic-3 /tmp/vision-work endoda3 rf-detr-atto mobile-int8-sr loma endostreamdepth rt-detr-v4 flow-correlation gyrodvd mobile-raw-denoising car-sam fastgamer spectral-mobile-color verifier-point-tracking nuwa-vit seele-3dgs pr-iqa yolox-simota soft-nms vit-patch-tokens clip-zero-shot controlnet-zero-conv bilalora-dehazing budget-vision-nas gradient-bit-allocation moeclip-patches stereo-training-data giou-enclosure mobilenetv4-uib dinov3-gram flashattention-online hawk-visual-tokens
+node render.cjs /tmp/vision-work ../../site-pages/media/vision endoda3 rf-detr-atto mobile-int8-sr loma endostreamdepth rt-detr-v4 flow-correlation gyrodvd mobile-raw-denoising car-sam fastgamer spectral-mobile-color verifier-point-tracking nuwa-vit seele-3dgs pr-iqa yolox-simota soft-nms vit-patch-tokens clip-zero-shot controlnet-zero-conv bilalora-dehazing budget-vision-nas gradient-bit-allocation moeclip-patches stereo-training-data giou-enclosure mobilenetv4-uib dinov3-gram flashattention-online hawk-visual-tokens
 ```
 
 `voice.py`는 문장별 음성을 작업 디렉터리에 캐시한다. 대사가 바뀐 문장은 다시 합성한다. 장면 안에서는 문장별 발화 길이에 맞춰 자막을 배치하고, 장면 전체는 편집 시간표에 맞춘다. 영상은 720×1280 H.264/AAC이며 한국어 자막을 영상에 표시한다. WebVTT와 시간표 대본도 따로 제공한다. 저장소 루트에서 `python scripts/build-docs.py`를 실행하면 대상 글의 제목 아래에 영상 패널을 붙인다.

@@ -28,6 +28,11 @@ import budgetNas from './budget-vision-nas.json';
 import gradientBits from './gradient-bit-allocation.json';
 import moeClip from './moeclip-patches.json';
 import stereoData from './stereo-training-data.json';
+import giouEnclosure from './giou-enclosure.json';
+import mobileUib from './mobilenetv4-uib.json';
+import dinoGram from './dinov3-gram.json';
+import flashOnline from './flashattention-online.json';
+import hawkTokens from './hawk-visual-tokens.json';
 import { ResearchScene, ResearchCompare } from './cvpr-graphics';
 const episodes = [
   depth,
@@ -56,6 +61,11 @@ const episodes = [
   gradientBits,
   moeClip,
   stereoData,
+  giouEnclosure,
+  mobileUib,
+  dinoGram,
+  flashOnline,
+  hawkTokens,
 ];
 const labels = {
   'rt-detr-v4': 'RT-DETRv4',
