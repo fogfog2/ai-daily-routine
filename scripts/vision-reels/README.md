@@ -36,8 +36,9 @@
 | 30 | FlashAttention | 1분 52초 | 어텐션 점수표를 다 저장하지 않고 같은 답을 낼까? |
 | 31 | HAWK | 1분 48초 | 그림을 읽는 헤드마다 한 표씩 주면 무엇을 놓칠까? |
 | 32 | Grad-CAM · 클래스별 시각화 | 2분 07초 | 같은 사진에서 Grad-CAM은 어디를 강조할까? |
+| 33 | ResNet · 잔차 연결 | 1분 37초 | ResNet에서 지름길을 끄면 무엇이 사라질까? |
 
-서른두 편의 원문과 장면별 대사는 각 에피소드 JSON에서 관리한다. 영상·자막·시간표 대본·비교 도식은 공개 사이트의 `media/vision/<id>/`에 함께 들어간다. 합성 예시, 논문 보고값, 직접 실행한 모델 출력을 장면에 구분해 표기한다.
+서른세 편의 원문과 장면별 대사는 각 에피소드 JSON에서 관리한다. 영상·자막·시간표 대본·비교 도식은 공개 사이트의 `media/vision/<id>/`에 함께 들어간다. 합성 예시, 논문 보고값, 직접 실행한 모델 출력을 장면에 구분해 표기한다.
 
 ## 후속 두 편의 스토리보드
 
@@ -51,6 +52,8 @@
 
 입력은 scikit-image의 CC0 사진 두 장이다. Chelsea는 Stefan van der Walt가, 커피는 Rachel Michetti가 촬영했다(Pikolo Espresso Bar 제공). PyTorch, torchvision, Pillow 환경에서 `python art/gradcam/generate.py`로 입력 사진, 채널값, 두 히트맵을 다시 만들 수 있다. [사진 출처와 라이선스](https://github.com/scikit-image/scikit-image/blob/v0.24.0/skimage/data/_fetchers.py)
 
+33편은 같은 사진과 가중치로 첫 번째 스테이지 두 번째 블록의 첫 채널을 비교한다. 같은 환경에서 `python art/residual/generate.py`로 두 출력과 한 칸의 값을 재현할 수 있다. 화면의 행과 열은 1부터 센다.
+
 ## 재생성
 
 Node.js, FFmpeg, 한글 글꼴(Noto Sans CJK KR), Python 환경에 Supertonic 1.3.1과 로컬 Supertonic 3 모델이 필요하다. 제작 음성은 한국어 F2다. Remotion이 지원하는 Chrome을 직접 지정할 때는 `REMOTION_BROWSER`에 실행 파일 경로를 설정한다.
@@ -58,8 +61,8 @@ Node.js, FFmpeg, 한글 글꼴(Noto Sans CJK KR), Python 환경에 Supertonic 1.
 ```sh
 npm install
 python -m pip install 'supertonic==1.3.1' soundfile numpy
-python voice.py /path/to/supertonic-3 /tmp/vision-work endoda3 rf-detr-atto mobile-int8-sr loma endostreamdepth rt-detr-v4 flow-correlation gyrodvd mobile-raw-denoising car-sam fastgamer spectral-mobile-color verifier-point-tracking nuwa-vit seele-3dgs pr-iqa yolox-simota soft-nms vit-patch-tokens clip-zero-shot controlnet-zero-conv bilalora-dehazing budget-vision-nas gradient-bit-allocation moeclip-patches stereo-training-data giou-enclosure mobilenetv4-uib dinov3-gram flashattention-online hawk-visual-tokens gradcam-class-map
-node render.cjs /tmp/vision-work ../../site-pages/media/vision endoda3 rf-detr-atto mobile-int8-sr loma endostreamdepth rt-detr-v4 flow-correlation gyrodvd mobile-raw-denoising car-sam fastgamer spectral-mobile-color verifier-point-tracking nuwa-vit seele-3dgs pr-iqa yolox-simota soft-nms vit-patch-tokens clip-zero-shot controlnet-zero-conv bilalora-dehazing budget-vision-nas gradient-bit-allocation moeclip-patches stereo-training-data giou-enclosure mobilenetv4-uib dinov3-gram flashattention-online hawk-visual-tokens gradcam-class-map
+python voice.py /path/to/supertonic-3 /tmp/vision-work endoda3 rf-detr-atto mobile-int8-sr loma endostreamdepth rt-detr-v4 flow-correlation gyrodvd mobile-raw-denoising car-sam fastgamer spectral-mobile-color verifier-point-tracking nuwa-vit seele-3dgs pr-iqa yolox-simota soft-nms vit-patch-tokens clip-zero-shot controlnet-zero-conv bilalora-dehazing budget-vision-nas gradient-bit-allocation moeclip-patches stereo-training-data giou-enclosure mobilenetv4-uib dinov3-gram flashattention-online hawk-visual-tokens gradcam-class-map resnet-skip
+node render.cjs /tmp/vision-work ../../site-pages/media/vision endoda3 rf-detr-atto mobile-int8-sr loma endostreamdepth rt-detr-v4 flow-correlation gyrodvd mobile-raw-denoising car-sam fastgamer spectral-mobile-color verifier-point-tracking nuwa-vit seele-3dgs pr-iqa yolox-simota soft-nms vit-patch-tokens clip-zero-shot controlnet-zero-conv bilalora-dehazing budget-vision-nas gradient-bit-allocation moeclip-patches stereo-training-data giou-enclosure mobilenetv4-uib dinov3-gram flashattention-online hawk-visual-tokens gradcam-class-map resnet-skip
 ```
 
 `voice.py`는 문장별 음성을 작업 디렉터리에 캐시한다. 대사가 바뀐 문장은 다시 합성한다. 장면 안에서는 문장별 발화 길이에 맞춰 자막을 배치하고, 장면 전체는 편집 시간표에 맞춘다. 영상은 720×1280 H.264/AAC이며 한국어 자막을 영상에 표시한다. WebVTT와 시간표 대본도 따로 제공한다. 저장소 루트에서 `python scripts/build-docs.py`를 실행하면 대상 글의 제목 아래에 영상 패널을 붙인다.

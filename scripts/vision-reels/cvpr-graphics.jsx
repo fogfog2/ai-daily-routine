@@ -24,12 +24,14 @@ import {
 } from './vision-applications';
 import { mechanicsScenes, mechanicsComparisons, mechanicsResults } from './vision-mechanics';
 import { gradcamScenes, gradcamComparisons } from './gradcam-scenes';
-const additionalScenes = { ...foundationScenes, ...applicationScenes, ...mechanicsScenes, ...gradcamScenes };
+import { residualScenes, residualComparisons } from './residual-scenes';
+const additionalScenes = { ...foundationScenes, ...applicationScenes, ...mechanicsScenes, ...gradcamScenes, ...residualScenes };
 const additionalComparisons = {
   ...foundationComparisons,
   ...applicationComparisons,
   ...mechanicsComparisons,
   ...gradcamComparisons,
+  ...residualComparisons,
 };
 
 function SourceMatrix({ sparse = false, progress = 1, row = 3 }) {
