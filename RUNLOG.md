@@ -4,6 +4,7 @@
 
 | 날짜 | 결과 | 건수 | 분류 구성 / 비고 |
 |---|---|---|---|
+| 2026-12-03 | 아침 뉴스 수집·게시 | 10건 / 최근 24시간 3건·누락 7건 | 한국시간 확인, 원문 12-02 3건·12-01 7건. Codex 0.173.0·Code 2.1.334·Claude Bedrock Preview/온프레미스·OpenAI/AWS·Ergo·Gemini Live/이행·DR Tulu 2·Nemotron 예고. 도구 4·모델 3·음성 1·시스템 1·연구 1. 확인일 12-03·발표일 유지, 12-03 신규 발표 없음. effort/총비용/첫 음성·출력 속도/독립 평가·출시/Preview/예정·운영 주체 구분. REA 동일판 제외, 사용자 변경 보존. |
 | 2026-12-01 | 아침 뉴스 수집·게시 | 7건 / 최근 24시간 7건 | 한국시간 확인. 원문 11-30 Code 2.1.333·REA 7.0.0·Projects 공개 베타·Claude API 지원 종료 시행·Quick/Kiro Preview·Mistral Embed·Agent Studio 보안 수정. 도구 5·모델 1·비전 1. 확인일 12-01·발표일 유지. 안정판/beta/Preview·기본 branch/effort 보고·REA paging/cache/schema 호환성·개인 project/조직 전환/과금·예고/시행/플랫폼·seat credit/API 요율·retrieval/분류/agent·생성 앱 수동 재배포 구분. Codex 동일 안정판 제외. 30개 날짜 정책으로 10-25 1건 표시 범위 밖, 원본·사용자 변경 보존. |
 | 2026-11-30 | 아침 뉴스 수집·게시 | 누락 보강 1건 / 최근 24시간 신규 발표 0건 | 한국시간 확인. 원문 11-25 OS-Omni v1(연구). 확인일 11-30·발표일 유지. Macro 7개 그룹 평균/Micro 300과제 동일 비중의 Opus·Astra 순위 차이, 프로젝트 모델 수 7/논문 9 표기 차이·논문 표 1 기준, GUI/CLI 제품·저자팀/독립 재현·effort 미공개 구분. CLI 동일 안정판 제외. 기존 30개 발표일·모든 기사·사용자 변경 보존. |
 | 2026-11-29 | 아침 뉴스 수집·게시 | 누락 보강 2건 / 최근 24시간 신규 발표 0건 | 한국시간 확인. 원문 11-20 OpenResearch Intelligence Index·11-26 Nemotron Parse 데이터/미세조정/DFlash2. 연구 1·비전 1. 확인일 11-29·발표일 유지. 모델/native harness·가중 지수·attempt/전체 비용·API token/GPU·1 SE/CI·Fable 미완주/effort 미공개·개발 checkpoint/최종 모델·합성 평가/실문서·throughput/HTTP 지연 구분. CLI 동일 안정판 제외. 기존 30개 발표일·모든 기사·사용자 변경 보존. |
