@@ -71,8 +71,8 @@ def blend(comfy):
 def compare(files):
     inputs, filters = [], []
     for i, file in enumerate([RUN / "baseline.mp4", *files]):
-        duration = float(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0",
-                         "-show_entries", "stream=duration", "-of", "csv=p=0", file], text=True))
+        duration = float(json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0",
+                         "-show_entries", "stream=duration", "-of", "json", file], text=True))["streams"][0]["duration"])
         if duration < SECONDS - 0.12:
             raise SystemExit(f"{file} is too short ({duration}s); generate at least {SECONDS}s")
         inputs.extend(["-i", file])
