@@ -4,6 +4,7 @@
 
 | 날짜 | 결과 | 건수 | 분류 구성 / 비고 |
 |---|---|---|---|
+| 2026-12-05 | 아침 뉴스 수집·게시 | 7건 / 최근 24시간 6건·누락 1건 | 한국시간 확인. 원문 12-04 Codex 0.174.0·Code 2.1.337·file checks beta·Gemini SSD cache·Qwen4·Forge V2, 원문 12-03 Molmo 3. 도구 3·시스템 1·비전 2·연구 1. 확인일 12-05·원 발표일 유지, 12-05 신규 발표 없음. reasoning summary/effort·teammate compaction·검사 경로/실패 설정·cache 저장/ZDR/할인 범위·Qwen 총 메모리/낮은 effort의 재시도·공급사 평가·M4 출시/기술 설명 구분. REA 동일판 제외, 최신 사용자 영상/문서 보존. |
 | 2026-12-04 | 아침 뉴스 수집·게시 | 7건 / 최근 24시간 5건·누락 2건 | 한국시간 확인. 원문 12-03 Code 2.1.335/336·Terraform beta·Gemini system_input Preview·VisionPsy2·Datacurve RL, 원문 12-02 Codex picker 제거 시행·MolmoWeb 2. 도구 3·모델 1·비전 2·연구 1. 확인일 12-04·발표일 유지, 12-04 신규 발표 없음. 정체 수정/모델 속도·beta/platform 범위·캐시/도구 정책·종료 시행/예정·구형 Opus 비교·모바일 측정 조건·pass@1/8회 시도 구분. CLI·REA 동일 안정판 제외, 사용자 변경 보존. |
 | 2026-12-03 | 아침 뉴스 수집·게시 | 10건 / 최근 24시간 3건·누락 7건 | 한국시간 확인, 원문 12-02 3건·12-01 7건. Codex 0.173.0·Code 2.1.334·Claude Bedrock Preview/온프레미스·OpenAI/AWS·Ergo·Gemini Live/이행·DR Tulu 2·Nemotron 예고. 도구 4·모델 3·음성 1·시스템 1·연구 1. 확인일 12-03·발표일 유지, 12-03 신규 발표 없음. effort/총비용/첫 음성·출력 속도/독립 평가·출시/Preview/예정·운영 주체 구분. REA 동일판 제외, 사용자 변경 보존. |
 | 2026-12-01 | 아침 뉴스 수집·게시 | 7건 / 최근 24시간 7건 | 한국시간 확인. 원문 11-30 Code 2.1.333·REA 7.0.0·Projects 공개 베타·Claude API 지원 종료 시행·Quick/Kiro Preview·Mistral Embed·Agent Studio 보안 수정. 도구 5·모델 1·비전 1. 확인일 12-01·발표일 유지. 안정판/beta/Preview·기본 branch/effort 보고·REA paging/cache/schema 호환성·개인 project/조직 전환/과금·예고/시행/플랫폼·seat credit/API 요율·retrieval/분류/agent·생성 앱 수동 재배포 구분. Codex 동일 안정판 제외. 30개 날짜 정책으로 10-25 1건 표시 범위 밖, 원본·사용자 변경 보존. |
