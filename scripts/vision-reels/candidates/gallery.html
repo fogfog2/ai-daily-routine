@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>영상 보관함 · AI Concepts</title>
+  <link rel="stylesheet" href="style.css?v=20261026">
+  <link rel="stylesheet" href="vision-reels.css?v=3">
+  <script src="vision-reels.js?v=3" defer></script>
+</head><body class="video-library">
+<header class="site-header"><div class="header-inner"><a class="brand" href="index.html">AI Concepts</a></div></header>
+<main class="shell">
+  <h1>영상 보관함</h1>
+  <p>제목을 누르면 해당 영상이 열립니다. 좋아요와 싫어요는 이 브라우저에 저장되며, 같은 버튼을 다시 누르면 취소됩니다.</p>
+  <div class="video-tools">
+    <label>영상 찾기 <input type="search" id="video-search" placeholder="주제 또는 제작 방식"></label>
+    <label>내 평가 <select id="video-filter"><option value="">전체</option><option value="like">좋아요</option><option value="dislike">싫어요</option><option value="unrated">미평가</option></select></label>
+    <button type="button" id="video-export">내 평가 내려받기</button>
+  </div>
+  <p id="video-count" role="status"></p>
+  <div class="video-grid"><!-- video-cards --></div>
+</main></body></html>

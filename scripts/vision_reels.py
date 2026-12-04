@@ -2,6 +2,9 @@
 
 import json
 import re
+import subprocess
+from collections import defaultdict
+from hashlib import sha256
 from html import escape
 from pathlib import Path
 
@@ -117,6 +120,96 @@ for episode_id in (
 
 START = "<!-- vision-reel:start -->"
 END = "<!-- vision-reel:end -->"
+ORIGINAL_METHOD = "Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다."
+CANDIDATES = defaultdict(list)
+registered = {f"{entry[0]}/video.mp4" for entries in EPISODES.values() for entry in entries}
+for item in json.loads((STUDIO / "candidates/catalog.json").read_text("utf-8")):
+    path = item["file"]
+    if (not re.fullmatch(r"[A-Za-z0-9_./-]+\.mp4", path) or
+            any(part in ("", ".", "..") for part in path.split("/")) or path in registered):
+        raise ValueError(f"Invalid or repeated video path: {path}")
+    if not all(item[key].strip() for key in ("title", "topic", "method", "document")):
+        raise ValueError(f"Missing video description: {path}")
+    registered.add(path)
+    CANDIDATES[item["document"]].append(item)
+VIDEO_DOCUMENTS = set(EPISODES) | set(CANDIDATES)
+
+
+def validate_media(pages):
+    """Check both local media and tracked MP4s omitted by a sparse checkout."""
+    media = pages / "media/vision"
+    prefix = "media/vision/"
+    tracked = subprocess.check_output(
+        ["git", "-C", str(pages), "ls-files", "-z", "-v", "--", "media/vision"], encoding="utf-8"
+    )
+    present = {p.relative_to(media).as_posix() for p in media.rglob("*.mp4")}
+    for line in tracked.split("\0"):
+        if line[:2].upper() == "S " and line[2:].startswith(prefix) and line.endswith(".mp4"):
+            present.add(line[2 + len(prefix):])
+    if present != registered:
+        raise ValueError(f"Unlisted MP4s: {sorted(present - registered)}; missing MP4s: {sorted(registered - present)}")
+    missing_docs = sorted(slug for slug in VIDEO_DOCUMENTS if not (pages / "docs" / f"{slug}.html").is_file())
+    if missing_docs:
+        raise ValueError(f"Missing video articles: {missing_docs}")
+
+
+def vote_controls(path):
+    return f'''<div class="vr-votes" role="group" aria-label="내 영상 평가" data-video-id="{escape(path)}">
+      <button type="button" data-vote="like" aria-pressed="false">좋아요</button>
+      <button type="button" data-vote="dislike" aria-pressed="false">싫어요</button>
+      <span role="status"></span></div>'''
+
+
+def candidate_anchor(item):
+    return "candidate-" + sha256(item["file"].encode()).hexdigest()[:16]
+
+
+def preview(item):
+    return item["file"][:-4] + ".preview.jpg" if item.get("preview") else ""
+
+
+def candidate_panels(slug):
+    items = CANDIDATES.get(slug, [])
+    if not items:
+        return ""
+    panels = []
+    for item in items:
+        title = escape(item["topic"] + " · " + item["title"])
+        path = item["file"]
+        poster = f' data-poster="../media/vision/{escape(preview(item))}"' if preview(item) else ""
+        panels.append(f'''<details class="vision-reel vr-candidate" id="{candidate_anchor(item)}">
+  <summary>{title}</summary><div class="vr-content">
+  <p><strong>제작 방식</strong> · {escape(item["method"])}</p>
+  <video controls playsinline preload="none"{poster} src="../media/vision/{escape(path)}" aria-label="{title}"></video>
+  {vote_controls(path)}</div></details>''')
+    anchor = "video-candidates" if slug in EPISODES else "video-explainer"
+    return f'''<details class="vr-collection" id="{anchor}"><summary>영상 후보 {len(items)}개 비교하기</summary>
+  <p><a href="../videos.html">영상 보관함에서 내 평가 보기</a></p>{"".join(panels)}</details>'''
+
+
+def gallery_html():
+    cards = []
+
+    def card(slug, anchor, topic, title, method, path, poster):
+        link = f"docs/{escape(slug)}.html#{anchor}"
+        thumb = (f'<img loading="lazy" decoding="async" src="media/vision/{escape(poster)}" alt="">' if poster else "")
+        return f'''<article class="video-card"><a class="video-thumb" href="{link}" tabindex="-1" aria-hidden="true">{thumb}</a>
+          <small>{escape(topic)}</small><h2><a href="{link}">{escape(title)}</a></h2>
+          <p>{escape(method)}</p>{vote_controls(path)}</article>'''
+
+    candidates = [item for group in CANDIDATES.values() for item in group]
+    # Put each preview pair together in production order.
+    candidates.sort(key=lambda item: (0, item["title"][:2]) if item["file"].startswith("planned-candidates/") else (1, ""))
+    for item in candidates:
+        cards.append(card(item["document"], candidate_anchor(item), item["topic"], item["title"],
+                          item["method"], item["file"], preview(item)))
+    for slug, entries in EPISODES.items():
+        for index, (episode, topic, *_) in enumerate(entries):
+            spec = json.loads((STUDIO / f"{episode}.json").read_text("utf-8"))
+            anchor = "video-explainer" if index == 0 else f"video-{episode}"
+            cards.append(card(slug, anchor, topic, spec["title"], ORIGINAL_METHOD, f"{episode}/video.mp4", f"{episode}/poster.jpg"))
+    template = (STUDIO / "candidates/gallery.html").read_text("utf-8")
+    return template.replace("<!-- video-cards -->", "\n".join(cards))
 
 
 def panel_html(entry, index):
@@ -142,6 +235,7 @@ def panel_html(entry, index):
   <summary><span>영상 기반 설명 보기</span><small>{topic} · {seconds // 60}분 {seconds % 60:02}초</small></summary>
   <div class="vr-content">
     <p class="vr-title">{escape(spec["title"])}</p>
+    <p><strong>제작 방식</strong> · {ORIGINAL_METHOD}</p>
     <div class="vr-layout">
       <video controls playsinline preload="none" data-poster="{media}/poster.jpg" width="720" height="1280"
              aria-label="{topic} 한국어 해설 영상" src="{media}/video.mp4">
@@ -153,7 +247,9 @@ def panel_html(entry, index):
         {"".join(images)}
       </fieldset>
     </div>
-    <div class="vr-links"><a href="{media}/script.txt">시간표와 전체 대본</a>
+    {vote_controls(f"{episode}/video.mp4")}
+    <div class="vr-links"><a href="../videos.html">영상 보관함에서 내 평가 보기</a>
+      <a href="{media}/script.txt">시간표와 전체 대본</a>
       <a href="{escape(spec["sourceUrl"], quote=True)}">{escape(spec["source"])}</a>
       <a href="{media}/video.mp4" download>MP4 다운로드</a></div>
   </div>
@@ -164,15 +260,16 @@ def insert(html, slug):
     html = re.sub(
         re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", html, flags=re.S
     )
-    if slug not in EPISODES:
+    if slug not in VIDEO_DOCUMENTS:
         return html
     panels = "\n".join(
-        panel_html(entry, index) for index, entry in enumerate(EPISODES[slug])
+        panel_html(entry, index) for index, entry in enumerate(EPISODES.get(slug, []))
     )
     panel = f"""{START}
-<link rel="stylesheet" href="../vision-reels.css">
-<script src="../vision-reels.js?v=2" defer></script>
+<link rel="stylesheet" href="../vision-reels.css?v=3">
+<script src="../vision-reels.js?v=3" defer></script>
 {panels}
+{candidate_panels(slug)}
 {END}
 """
     before, marker, after = html.partition("</header>")

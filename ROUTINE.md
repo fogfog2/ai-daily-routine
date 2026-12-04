@@ -293,6 +293,8 @@ AA의 공통 API 평가를 실제 Claude Code·Codex 제품 성능으로 표시�
 `scripts/sync-catalog.sh` 는 `benchmarks.json` 과 `recommendation.json` 을 검증해
 공개 사이트 데이터로 복사한다. 두 파일의 출력 JSON 을 직접 편집하지 않는다.
 
+영상 제작을 마치면 본편과 모든 후보를 각 기술 문서와 영상 보관함에 함께 게시한다. 기존 영상 경로를 보존하고 새 버전에는 별도 MP4 경로와 제작 방식 한 문장을 등록한다. 같은 주제 안에서도 각 영상의 좋아요·싫어요가 따로 저장된다. [영상 후보 발행 방법](scripts/vision-reels/candidates/README.md)
+
 ```bash
 ./scripts/ship-docs.sh "메시지"
 ```

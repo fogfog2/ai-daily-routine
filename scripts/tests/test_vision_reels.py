@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from vision_reels import EPISODES, insert
+from vision_reels import CANDIDATES, EPISODES, candidate_anchor, gallery_html, insert, registered
 
 ARTICLE = '<header class="masthead"><h1>제목</h1></header>\n<dl class="spec"></dl>\n<section>본문</section>'
 
@@ -30,3 +30,16 @@ class VisionReelsTest(unittest.TestCase):
 
     def test_unpublished_article(self):
         self.assertEqual(insert(ARTICLE, "embeddings"), ARTICLE)
+
+    def test_each_video_has_one_vote_group_and_a_gallery_link(self):
+        gallery = gallery_html()
+        self.assertEqual(gallery.count('data-video-id='), len(registered))
+        for slug, candidates in CANDIDATES.items():
+            article = insert(ARTICLE, slug)
+            self.assertEqual(insert(article, slug), article)
+            for item in candidates:
+                with self.subTest(path=item["file"]):
+                    group = f'data-video-id="{item["file"]}"'
+                    self.assertEqual(article.count(group), 1)
+                    self.assertEqual(gallery.count(group), 1)
+                    self.assertIn(f'docs/{slug}.html#{candidate_anchor(item)}', gallery)

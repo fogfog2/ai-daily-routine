@@ -25,10 +25,11 @@ python3 catalog.py
 python3 - "$PAGES" <<'PY'
 import json, pathlib, sys
 from catalog import STAGES, TAGS, DOCS, url, href, validate
-from vision_reels import EPISODES
+from vision_reels import VIDEO_DOCUMENTS, gallery_html, validate_media
 
 validate()
 pages = pathlib.Path(sys.argv[1])
+validate_media(pages)
 docs_dir = pages / "docs"
 
 items = []
@@ -41,7 +42,7 @@ for row in DOCS:
         "updated": d, "slug": slug, "tags": tags,
         "url": href(slug) if local else url(uid, slug),
         "local": local,
-        "hasVideo": local and slug in EPISODES,
+        "hasVideo": local and slug in VIDEO_DOCUMENTS,
     })
 
 # 실제로 쓰인 태그만 내보낸다 — 0편짜리 필터 버튼이 생기면 혼란스럽다
@@ -55,6 +56,7 @@ data = {
 }
 (pages / "data" / "artifacts.json").write_text(
     json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+(pages / "videos.html").write_text(gallery_html(), encoding="utf-8")
 n = sum(1 for i in items if i["local"])
 print(f"  artifacts.json 갱신: {len(items)}편 (내부 {n} / 외부 {len(items)-n})")
 PY
