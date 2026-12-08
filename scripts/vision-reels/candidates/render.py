@@ -3,15 +3,20 @@
 import argparse
 import json
 import math
-import wave
+import subprocess
+import sys
+import tempfile
 from functools import cache
 from pathlib import Path
 
 import av
 import numpy as np
+import soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
 
 STUDIO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(STUDIO))
+from voice import PROFILE, preview_clip, preview_lines
 FPS = 15
 # Bars within a topic always use one common scale. Labels carry the unit.
 DATA = {
@@ -169,31 +174,34 @@ def slide(spec, variant, stage):
     return image
 
 
-def render(spec, variant, media, speech):
+def soundtrack(episode, speech):
     clips = []
-    for k in (0, 1):
-        with wave.open(str(speech / f"{spec['id']}-{k}.wav")) as w:
-            assert (w.getframerate(), w.getsampwidth(), w.getnchannels()) == (
-                22050,
-                2,
-                1,
-            )
-            clips.append(np.frombuffer(w.readframes(w.getnframes()), dtype="<i2"))
-    counts = [math.ceil((len(c) / 22050 + 0.75) * FPS) for c in clips]
-    folder = media / spec["id"]
-    folder.mkdir(exist_ok=True, parents=True)
-    track = np.zeros(sum(counts) * 1470, dtype=np.int16)
-    with av.open(
-        str(folder / f"{variant}.mp4"), "w", options={"movflags": "+faststart"}
-    ) as out:
+    rates = set()
+    for stage, sentences in enumerate(preview_lines(episode)):
+        path = preview_clip(speech, episode, stage, sentences)
+        if not path.is_file():
+            raise FileNotFoundError(f"Run voice.py --preview for {episode} before rendering.")
+        samples, rate = sf.read(path, dtype="int16")
+        if samples.ndim != 1 or not samples.any():
+            raise ValueError(f"Expected a mono narration in {path}")
+        clips.append(samples)
+        rates.add(rate)
+    if len(rates) != 1:
+        raise ValueError(f"Inconsistent narration sample rates for {episode}")
+    counts = [math.ceil((len(clip) / rate + 0.75) * FPS) for clip in clips]
+    track = np.zeros(round(sum(counts) * rate / FPS), dtype=np.int16)
+    for stage, clip in enumerate(clips):
+        start = round((sum(counts[:stage]) / FPS + 0.20) * rate)
+        track[start : start + len(clip)] = clip
+    return track, rate, counts
+
+
+def render(spec, variant, counts, silent):
+    with av.open(str(silent), "w") as out:
         v = out.add_stream("libx264", rate=FPS)
         v.width, v.height, v.pix_fmt = 540, 960, "yuv420p"
         v.options = {"crf": "19", "preset": "veryfast", "threads": "3"}
-        a = out.add_stream("aac", rate=22050)
-        a.layout = "mono"
         for k, count in enumerate(counts):
-            start = sum(counts[:k]) * 1470 + 4400
-            track[start : start + len(clips[k])] = clips[k]
             base = slide(spec, variant, k)
             for i in range(count):
                 frame = base.copy()
@@ -204,24 +212,39 @@ def render(spec, variant, media, speech):
                     out.mux(packet)
         for packet in v.encode():
             out.mux(packet)
-        for i in range(0, len(track), 1024):
-            frame = av.AudioFrame.from_ndarray(
-                track[None, i : i + 1024].copy(), format="s16", layout="mono"
-            )
-            frame.pts, frame.sample_rate = i, 22050
-            for packet in a.encode(frame):
-                out.mux(packet)
-        for packet in a.encode():
-            out.mux(packet)
+
+
+def render_pair(spec, media, speech, ffmpeg):
+    track, rate, counts = soundtrack(spec["id"], speech)
+    folder = media / spec["id"]
+    folder.mkdir(exist_ok=True, parents=True)
+    with tempfile.TemporaryDirectory(dir=folder) as tmp:
+        work = Path(tmp)
+        sf.write(work / "voice.wav", track, rate)
+        for variant in ("compare", "step"):
+            render(spec, variant, counts, work / "silent.mp4")
+            subprocess.run([
+                ffmpeg, "-loglevel", "error", "-y", "-i", work / "silent.mp4",
+                "-i", work / "voice.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                "-af", PROFILE["audioFilter"], "-ar", str(PROFILE["sampleRate"]),
+                "-c:a", "aac", "-b:a", PROFILE["bitrate"], "-metadata:s:a:0",
+                "language=kor", "-t", f"{sum(counts) / FPS:.9f}", "-movflags", "+faststart",
+                work / f"{variant}.mp4",
+            ], check=True)
+        for variant in ("compare", "step"):
+            (work / f"{variant}.mp4").replace(folder / f"{variant}.mp4")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("media", type=Path)
     parser.add_argument("speech", type=Path)
+    parser.add_argument("episodes", nargs="*")
+    parser.add_argument("--ffmpeg", default="ffmpeg")
     args = parser.parse_args()
-    for topic in DATA:
+    for topic in args.episodes or DATA:
+        if topic not in DATA:
+            parser.error(f"Unknown preview episode: {topic}")
         spec = json.loads((STUDIO / f"{topic}.json").read_text("utf-8"))
-        for variant in ("compare", "step"):
-            render(spec, variant, args.media, args.speech)
+        render_pair(spec, args.media, args.speech, args.ffmpeg)
         print(topic, flush=True)

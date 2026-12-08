@@ -1,11 +1,12 @@
 """The nightly sync must retain each published reel once and preserve the article body."""
 
+import json
 import sys
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from vision_reels import CANDIDATES, EPISODES, candidate_anchor, gallery_html, insert, registered
+from vision_reels import CANDIDATES, EPISODES, STUDIO, candidate_anchor, gallery_html, insert, registered
 
 ARTICLE = '<header class="masthead"><h1>제목</h1></header>\n<dl class="spec"></dl>\n<section>본문</section>'
 
@@ -30,6 +31,19 @@ class VisionReelsTest(unittest.TestCase):
 
     def test_unpublished_article(self):
         self.assertEqual(insert(ARTICLE, "embeddings"), ARTICLE)
+
+    def test_previews_have_spoken_copy_for_each_condition(self):
+        scripts = json.loads((STUDIO / "candidates/narration-ko.json").read_text("utf-8"))
+        for path in registered:
+            if not path.startswith("planned-candidates/"):
+                continue
+            episode = path.split("/")[1]
+            with self.subTest(episode=episode):
+                self.assertEqual(len(scripts[episode]), 2)
+                for sentences in scripts[episode]:
+                    self.assertTrue(sentences and all(s.strip() for s in sentences))
+                if episode == "flow-aperture":
+                    self.assertNotRegex(" ".join(sum(scripts[episode], [])), r"[=()\d]")
 
     def test_each_video_has_one_vote_group_and_a_gallery_link(self):
         gallery = gallery_html()

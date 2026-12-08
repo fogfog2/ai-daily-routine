@@ -295,6 +295,8 @@ AA의 공통 API 평가를 실제 Claude Code·Codex 제품 성능으로 표시�
 
 영상 제작을 마치면 본편과 모든 후보를 각 기술 문서와 영상 보관함에 함께 게시한다. 기존 영상 경로를 보존하고 새 버전에는 별도 MP4 경로와 제작 방식 한 문장을 등록한다. 같은 주제 안에서도 각 영상의 좋아요·싫어요가 따로 저장된다. [영상 후보 발행 방법](scripts/vision-reels/candidates/README.md)
 
+새 한국어 해설은 본편과 같은 Supertonic 3 F2 설정을 사용한다. 화면의 수식·좌표는 귀로 이해할 수 있는 한국어로 풀어 녹음하고, 완성한 영상의 발음·음량·화면 전환을 All-Pairs Correlation 본편에 맞춰 확인한다.
+
 ```bash
 ./scripts/ship-docs.sh "메시지"
 ```

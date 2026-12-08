@@ -7,6 +7,7 @@ from collections import defaultdict
 from hashlib import sha256
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 
 STUDIO = Path(__file__).parent / "vision-reels"
 EPISODES = {
@@ -176,11 +177,12 @@ def candidate_panels(slug):
     for item in items:
         title = escape(item["topic"] + " · " + item["title"])
         path = item["file"]
+        revision = "?v=" + quote(item["revision"], safe="") if item.get("revision") else ""
         poster = f' data-poster="../media/vision/{escape(preview(item))}"' if preview(item) else ""
         panels.append(f'''<details class="vision-reel vr-candidate" id="{candidate_anchor(item)}">
   <summary>{title}</summary><div class="vr-content">
   <p><strong>제작 방식</strong> · {escape(item["method"])}</p>
-  <video controls playsinline preload="none"{poster} src="../media/vision/{escape(path)}" aria-label="{title}"></video>
+  <video controls playsinline preload="none"{poster} src="../media/vision/{escape(path + revision)}" aria-label="{title}"></video>
   {vote_controls(path)}</div></details>''')
     anchor = "video-candidates" if slug in EPISODES else "video-explainer"
     return f'''<details class="vr-collection" id="{anchor}"><summary>영상 후보 {len(items)}개 비교하기</summary>

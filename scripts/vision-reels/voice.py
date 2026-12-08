@@ -5,6 +5,7 @@ import hashlib
 import json
 import re
 import subprocess
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -12,6 +13,7 @@ import soundfile as sf
 from supertonic import TTS
 
 HERE = Path(__file__).resolve().parent
+PROFILE = json.loads((HERE / "narration-profile.json").read_text("utf-8"))
 TERMS = {
     "심오티에이": "SimOTA",
     "사십오 점 영": "45.0",
@@ -102,6 +104,66 @@ def stamp(ms):
     return f"{sec // 3600:02}:{sec // 60 % 60:02}:{sec % 60:02}.{ms:03}"
 
 
+def spoken_wave(text, engine, voice):
+    rate = engine.sample_rate
+    wave, _ = engine.synthesize(text=text, voice_style=voice, lang=PROFILE["lang"],
+                                speed=PROFILE["speed"], total_steps=PROFILE["steps"])
+    wave = wave.ravel()
+    active = np.flatnonzero(np.abs(wave) > 0.004)
+    if not active.size or not np.isfinite(wave).all():
+        raise ValueError(f"No usable speech for {text!r}")
+    return wave[max(0, active[0] - int(0.06 * rate)) : active[-1] + int(0.10 * rate)]
+
+
+def preview_lines(episode):
+    scripts = json.loads((HERE / "candidates/narration-ko.json").read_text("utf-8"))
+    lines = scripts.get(episode)
+    if not isinstance(lines, list) or len(lines) != 2 or not all(
+        isinstance(stage, list) and stage and all(isinstance(s, str) and s.strip() for s in stage)
+        for stage in lines
+    ):
+        raise ValueError(f"{episode}: write spoken Korean for both preview conditions.")
+    return lines
+
+
+def preview_clip(directory, episode, stage, sentences):
+    key = json.dumps([PROFILE, sentences], ensure_ascii=False, sort_keys=True)
+    digest = hashlib.sha256(key.encode("utf-8")).hexdigest()[:16]
+    return directory / f"{episode}-{stage}-{digest}.wav"
+
+
+def build_preview(episode, engine, voice, directory):
+    directory.mkdir(parents=True, exist_ok=True)
+    for stage, sentences in enumerate(preview_lines(episode)):
+        target = preview_clip(directory, episode, stage, sentences)
+        if target.exists():
+            continue
+        parts = []
+        for sentence in sentences:
+            if parts:
+                parts.append(np.zeros(round(PROFILE["pauseSeconds"] * engine.sample_rate)))
+            parts.append(spoken_wave(sentence, engine, voice))
+        with tempfile.TemporaryDirectory(dir=directory) as tmp:
+            clip = Path(tmp) / "stage.wav"
+            sf.write(clip, np.concatenate(parts), engine.sample_rate, subtype="PCM_16")
+            clip.replace(target)
+
+
+def build_lab_clips(manifest, engine, voice, out, ffmpeg):
+    # The existing eight-second lab editors consume mono PCM at 22.05 kHz.
+    lines = json.loads(manifest.read_text("utf-8-sig"))
+    out.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=out) as tmp:
+        work = Path(tmp)
+        for filename, text in lines.items():
+            if Path(filename).name != filename or not filename.endswith(".wav"):
+                raise ValueError(f"Expected a WAV filename: {filename}")
+            sf.write(work / "native.wav", spoken_wave(text, engine, voice), engine.sample_rate)
+            subprocess.run([ffmpeg, "-loglevel", "error", "-y", "-i", work / "native.wav",
+                            "-ar", "22050", "-c:a", "pcm_s16le", work / "clip.wav"], check=True)
+            (work / "clip.wav").replace(out / filename)
+
+
 def build(spec, engine, voice, out):
     rate = engine.sample_rate
     directory = out / spec["id"]
@@ -114,19 +176,9 @@ def build(spec, engine, voice, out):
             digest = hashlib.sha256(spoken.encode("utf-8")).hexdigest()[:12]
             clip = directory / f"{scene['id']}-{i}-{digest}.wav"
             if not clip.exists():
-                wave, _ = engine.synthesize(
-                    text=spoken, voice_style=voice, lang="ko", speed=1.02, total_steps=8
-                )
-                wave = wave.ravel()
-                active = np.flatnonzero(np.abs(wave) > 0.004)
-                if active.size:
-                    wave = wave[
-                        max(0, active[0] - int(0.06 * rate)) : active[-1]
-                        + int(0.10 * rate)
-                    ]
-                sf.write(clip, wave, rate)
+                sf.write(clip, spoken_wave(spoken, engine, voice), rate)
             wave, _ = sf.read(clip)
-            parts.extend([wave, np.zeros(int(0.30 * rate))])
+            parts.extend([wave, np.zeros(int(PROFILE["pauseSeconds"] * rate))])
             offsets.append(offsets[-1] + len(wave) + len(parts[-1]))
         total = scene["seconds"] * rate
         speed = offsets[-1] / total
@@ -179,19 +231,31 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", type=Path)
     parser.add_argument("out", type=Path)
-    parser.add_argument("episodes", nargs="+")
+    parser.add_argument("episodes", nargs="*")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--preview", action="store_true", help="Synthesize the two preview conditions")
+    mode.add_argument("--clips-json", type=Path, help="A map of lab WAV filenames to spoken Korean")
+    parser.add_argument("--ffmpeg", default="ffmpeg")
     args = parser.parse_args()
+    if bool(args.clips_json) == bool(args.episodes):
+        parser.error("Supply episodes or a lab clip manifest")
     np.random.seed(270)
     engine = TTS(
+        model=PROFILE["model"],
         model_dir=args.model,
         auto_download=False,
         intra_op_num_threads=2,
         inter_op_num_threads=1,
     )
-    voice = engine.get_voice_style("F2")
+    voice = engine.get_voice_style(PROFILE["voice"])
+    if args.clips_json:
+        build_lab_clips(args.clips_json, engine, voice, args.out, args.ffmpeg)
     for episode in args.episodes:
+        if args.preview:
+            build_preview(episode, engine, voice, args.out)
+            continue
         build(
-            json.loads((HERE / (episode + ".json")).read_text()),
+            json.loads((HERE / (episode + ".json")).read_text("utf-8")),
             engine,
             voice,
             args.out,

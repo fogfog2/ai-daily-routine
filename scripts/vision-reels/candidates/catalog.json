@@ -660,7 +660,8 @@
     "topic": "광류의 조리개 문제",
     "file": "planned-candidates/flow-aperture/compare.mp4",
     "title": "50편 미리보기 · 동시 비교",
-    "method": "대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
+    "method": "직선과 모서리에서 남는 후보 수를 한 화면에 놓고, Supertonic 3의 한국어 F2 음성으로 움직임을 풀어 설명합니다.",
+    "revision": "f2-1",
     "preview": true
   },
   {
@@ -668,7 +669,24 @@
     "topic": "광류의 조리개 문제",
     "file": "planned-candidates/flow-aperture/step.mp4",
     "title": "50편 미리보기 · 순차 해설",
-    "method": "같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "method": "Supertonic 3의 한국어 F2 해설에 맞춰 직선과 모서리 도식을 차례로 보여줍니다. 좌표는 화면에 표기하고 음성은 방향과 칸 수로 설명합니다.",
+    "revision": "f2-1",
+    "preview": true
+  },
+  {
+    "document": "optical-flow",
+    "topic": "광류의 조리개 문제",
+    "file": "planned-candidates/flow-aperture/compare-heami.mp4",
+    "title": "50편 이전 음성 · 동시 비교",
+    "method": "음성 비교를 위한 초판입니다. Windows Heami 음성이 속도 +2로 화면의 수식과 좌표 표기를 그대로 읽습니다.",
+    "preview": true
+  },
+  {
+    "document": "optical-flow",
+    "topic": "광류의 조리개 문제",
+    "file": "planned-candidates/flow-aperture/step-heami.mp4",
+    "title": "50편 이전 음성 · 순차 해설",
+    "method": "음성 비교를 위한 초판입니다. 조건별 화면을 전환하며 Windows Heami 음성이 속도 +2로 설명 문구를 읽습니다.",
     "preview": true
   },
   {

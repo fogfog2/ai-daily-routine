@@ -1,0 +1,11 @@
+{
+  "model": "supertonic-3",
+  "voice": "F2",
+  "lang": "ko",
+  "speed": 1.02,
+  "steps": 8,
+  "pauseSeconds": 0.30,
+  "audioFilter": "loudnorm=I=-16:TP=-1.5:LRA=7",
+  "sampleRate": 48000,
+  "bitrate": "112k"
+}

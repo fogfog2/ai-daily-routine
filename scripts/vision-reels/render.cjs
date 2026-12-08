@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const { execFileSync } = require('node:child_process');
 const { bundle } = require('@remotion/bundler');
 const { writeTranscript } = require('./transcript.cjs');
+const narration = require('./narration-profile.json');
 const { selectComposition, renderMedia, renderStill } = require('@remotion/renderer');
 
 async function render() {
@@ -84,13 +85,13 @@ async function render() {
       '-c:v',
       'copy',
       '-af',
-      'loudnorm=I=-16:TP=-1.5:LRA=7',
+      narration.audioFilter,
       '-ar',
-      '48000',
+      String(narration.sampleRate),
       '-c:a',
       'aac',
       '-b:a',
-      '112k',
+      narration.bitrate,
       '-metadata:s:a:0',
       'language=kor',
       '-movflags',
