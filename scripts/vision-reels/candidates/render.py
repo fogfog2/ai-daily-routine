@@ -101,7 +101,10 @@ COLORS = ("#84dfc4", "#ffc37f")
 
 @cache
 def font(size):
-    return ImageFont.truetype("malgunbd.ttf", size)
+    try:
+        return ImageFont.truetype("malgunbd.ttf", size)
+    except OSError:
+        return ImageFont.truetype("NotoSansCJK-Bold.ttc", size, index=1)
 
 
 def paragraph(d, xy, text, size, width, color=FG):
@@ -117,6 +120,62 @@ def paragraph(d, xy, text, size, width, color=FG):
             line = candidate
     d.text((x, y), line, font=font(size), fill=color)
     return y + size + 9
+
+
+def editorial_slide(episode, stage):
+    image = Image.new("RGB", (540, 960), BG)
+    draw = ImageDraw.Draw(image)
+    summary = stage == 2
+    if episode == "match-threshold":
+        paragraph(draw, (32, 45), "유사도 임계값", 22, 475, COLORS[0])
+        paragraph(draw, (32, 108), "기준을 올리면 오류가 줄까?", 34, 475)
+        paragraph(draw, (32, 228), "같은 상품 4쌍 · 다른 상품 4쌍", 22, 475, DIM)
+        for index, (threshold, counts) in enumerate([("0.70", (2, 1)), ("0.80", (1, 2))]):
+            top = 302 + 183 * index
+            color = COLORS[index] if summary or index == stage else DIM
+            draw.text((32, top), f"기준 {threshold}", font=font(26), fill=color)
+            for row, (name, count) in enumerate(zip(("오수락", "누락"), counts)):
+                y = top + 64 + row * 43
+                draw.text((33, y), name, font=font(20), fill=FG, anchor="lm")
+                for n in range(4):
+                    left = 155 + n * 45
+                    draw.rounded_rectangle((left, y-8, left+36, y+8), radius=3,
+                                           fill=color if n < count else "#345056")
+                draw.text((475, y), f"{count} / 4", font=font(22), fill=color, anchor="rm")
+        text = ("이 예시에서는 오류가 총 3건으로 같습니다." if summary else
+                "다른 상품을 같은 것으로 받아들이면 오수락입니다." if stage == 0 else
+                "같은 상품을 놓치면 누락입니다.")
+        if summary:
+            paragraph(draw, (32, 700), "오수락 2→1 · 누락 1→2", 28, 475, COLORS[1])
+        paragraph(draw, (32, 770), text, 24, 475)
+    else:
+        paragraph(draw, (32, 45), "잔차 블록의 역전파", 22, 475, COLORS[0])
+        paragraph(draw, (32, 108), "기울기는 어디에서 더해질까?", 34, 475)
+        paragraph(draw, (32, 226), "스칼라 예시 · 열린 ReLU · 상류 기울기 1", 20, 475, DIM)
+        if summary:
+            for i, row in enumerate([("경로", "블록 1개", "블록 2개"),
+                                     ("변환만", "0.2", "0.04"), ("항등 + 변환", "1.2", "1.44")]):
+                y = 340 + i * 90
+                for x, value in zip((32, 241, 387), row):
+                    draw.text((x, y), value, font=font(22), fill=DIM if i == 0 else FG)
+                draw.line((32, y+55, 508, y+55), fill="#486062", width=2)
+            paragraph(draw, (32, 708), "블록 안에서는 더하고, 블록 사이에서는 곱합니다.", 27, 475)
+        else:
+            draw.text((32, 315), "입력 쪽", font=font(22), fill=DIM)
+            draw.text((420, 315), "출력 쪽", font=font(22), fill=DIM)
+            draw.line([(455, 470), (407, 470), (407, 409), (120, 409), (120, 470), (68, 470)], fill=COLORS[1], width=5)
+            draw.polygon([(63, 470), (80, 460), (80, 480)], fill=FG)
+            draw.text((178, 361), "변환 경로 × 0.2", font=font(23), fill=COLORS[1])
+            if stage:
+                draw.line([(407, 470), (407, 546), (120, 546), (120, 470)], fill=COLORS[0], width=5)
+                draw.text((175, 562), "항등 경로 × 1", font=font(23), fill=COLORS[0])
+                draw.ellipse((103, 453, 137, 487), fill=BG, outline=FG, width=2)
+                draw.text((120, 469), "+", font=font(23), fill=FG, anchor="mm")
+            equation = "1 + 0.2 = 1.2" if stage else "0.2 × 0.2 = 0.04"
+            paragraph(draw, (32, 707), equation, 34, 475, COLORS[stage])
+            text = "두 경로가 입력에서 합쳐집니다." if stage else "같은 블록 두 개를 지난 기울기입니다."
+            paragraph(draw, (32, 785), text, 24, 475)
+    return image
 
 
 def slide(spec, variant, stage):
@@ -197,16 +256,17 @@ def soundtrack(episode, speech):
 
 
 def render(spec, variant, counts, silent):
+    edited = (spec["id"], variant) in {("match-threshold", "compare"), ("resnet-backward-path", "step")}
     with av.open(str(silent), "w") as out:
         v = out.add_stream("libx264", rate=FPS)
         v.width, v.height, v.pix_fmt = 540, 960, "yuv420p"
         v.options = {"crf": "19", "preset": "veryfast", "threads": "3"}
         for k, count in enumerate(counts):
-            base = slide(spec, variant, k)
+            base = editorial_slide(spec["id"], k) if edited else slide(spec, variant, k)
             for i in range(count):
                 frame = base.copy()
                 ImageDraw.Draw(frame).rectangle(
-                    (32, 925, 32 + int(476 * (i + 1) / count), 928), fill=COLORS[k]
+                    (32, 925, 32 + int(476 * (i + 1) / count), 928), fill=COLORS[min(k, 1)]
                 )
                 for packet in v.encode(av.VideoFrame.from_image(frame)):
                     out.mux(packet)
@@ -214,7 +274,7 @@ def render(spec, variant, counts, silent):
             out.mux(packet)
 
 
-def render_pair(spec, media, speech, ffmpeg):
+def render_pair(spec, media, speech, ffmpeg, suffix=""):
     track, rate, counts = soundtrack(spec["id"], speech)
     folder = media / spec["id"]
     folder.mkdir(exist_ok=True, parents=True)
@@ -222,17 +282,24 @@ def render_pair(spec, media, speech, ffmpeg):
         work = Path(tmp)
         sf.write(work / "voice.wav", track, rate)
         for variant in ("compare", "step"):
-            render(spec, variant, counts, work / "silent.mp4")
+            stages = list(counts)
+            if (spec["id"], variant) in {("match-threshold", "compare"), ("resnet-backward-path", "step")}:
+                stages.append(33 if spec["id"] == "match-threshold" else 48)
+            render(spec, variant, stages, work / "silent.mp4")
             subprocess.run([
                 ffmpeg, "-loglevel", "error", "-y", "-i", work / "silent.mp4",
                 "-i", work / "voice.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-                "-af", PROFILE["audioFilter"], "-ar", str(PROFILE["sampleRate"]),
+                "-af", PROFILE["audioFilter"] + ",apad", "-ar", str(PROFILE["sampleRate"]),
                 "-c:a", "aac", "-b:a", PROFILE["bitrate"], "-metadata:s:a:0",
-                "language=kor", "-t", f"{sum(counts) / FPS:.9f}", "-movflags", "+faststart",
+                "language=kor", "-t", f"{sum(stages) / FPS:.9f}", "-movflags", "+faststart",
                 work / f"{variant}.mp4",
             ], check=True)
         for variant in ("compare", "step"):
-            (work / f"{variant}.mp4").replace(folder / f"{variant}.mp4")
+            stem = variant + suffix
+            subprocess.run([ffmpeg, "-loglevel", "error", "-y", "-i", work / f"{variant}.mp4",
+                            "-frames:v", "1", "-q:v", "3", work / f"{stem}.preview.jpg"], check=True)
+            (work / f"{variant}.mp4").replace(folder / f"{stem}.mp4")
+            (work / f"{stem}.preview.jpg").replace(folder / f"{stem}.preview.jpg")
 
 
 if __name__ == "__main__":
@@ -241,10 +308,11 @@ if __name__ == "__main__":
     parser.add_argument("speech", type=Path)
     parser.add_argument("episodes", nargs="*")
     parser.add_argument("--ffmpeg", default="ffmpeg")
+    parser.add_argument("--suffix", choices=("", "-f2"), default="")
     args = parser.parse_args()
     for topic in args.episodes or DATA:
         if topic not in DATA:
             parser.error(f"Unknown preview episode: {topic}")
         spec = json.loads((STUDIO / f"{topic}.json").read_text("utf-8"))
-        render_pair(spec, args.media, args.speech, args.ffmpeg)
+        render_pair(spec, args.media, args.speech, args.ffmpeg, args.suffix)
         print(topic, flush=True)

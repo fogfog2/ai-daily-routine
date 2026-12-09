@@ -36,6 +36,8 @@ import hawkTokens from './hawk-visual-tokens.json';
 import resnetSkip from './resnet-skip.json';
 import gradCam from './gradcam-class-map.json';
 import { ResearchScene, ResearchCompare } from './cvpr-graphics';
+import threshold from './match-threshold.json';
+import gradient from './resnet-backward-path.json';
 const episodes = [
   depth,
   atto,
@@ -70,6 +72,8 @@ const episodes = [
   hawkTokens,
   gradCam,
   resnetSkip,
+  threshold,
+  gradient,
 ];
 const labels = {
   'rt-detr-v4': 'RT-DETRv4',
