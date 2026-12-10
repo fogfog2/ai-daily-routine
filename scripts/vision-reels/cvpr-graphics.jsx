@@ -25,8 +25,10 @@ import {
 import { mechanicsScenes, mechanicsComparisons, mechanicsResults } from './vision-mechanics';
 import { gradcamScenes, gradcamComparisons } from './gradcam-scenes';
 import { residualScenes, residualComparisons } from './residual-scenes';
-const additionalScenes = { ...foundationScenes, ...applicationScenes, ...mechanicsScenes, ...gradcamScenes, ...residualScenes };
+import { thresholdGradientScenes, thresholdGradientComparisons } from './threshold-gradient-scenes';
+const additionalScenes = { ...thresholdGradientScenes, ...foundationScenes, ...applicationScenes, ...mechanicsScenes, ...gradcamScenes, ...residualScenes };
 const additionalComparisons = {
+  ...thresholdGradientComparisons,
   ...foundationComparisons,
   ...applicationComparisons,
   ...mechanicsComparisons,

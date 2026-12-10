@@ -37,8 +37,12 @@
 | 31 | HAWK | 1분 48초 | 그림을 읽는 헤드마다 한 표씩 주면 무엇을 놓칠까? |
 | 32 | Grad-CAM · 클래스별 시각화 | 2분 07초 | 같은 사진에서 Grad-CAM은 어디를 강조할까? |
 | 33 | ResNet · 잔차 연결 | 1분 37초 | ResNet에서 지름길을 끄면 무엇이 사라질까? |
+| 43 | 유사도 임계값 | 1분 04초 | 같은 검증 쌍에서 기준을 올릴 때 오수락과 누락이 어떻게 달라지는가? |
+| 52 | 잔차 블록의 역전파 | 1분 05초 | 항등 경로와 변환 경로의 미분은 어디서 더해지고 언제 곱해지는가? |
 
-서른세 편의 원문과 장면별 대사는 각 에피소드 JSON에서 관리한다. 영상·자막·시간표 대본·비교 도식은 공개 사이트의 `media/vision/<id>/`에 함께 들어간다. 합성 예시, 논문 보고값, 직접 실행한 모델 출력을 장면에 구분해 표기한다.
+본편 35편의 원문과 장면별 대사는 각 에피소드 JSON에서 관리한다. 영상·자막·시간표 대본·비교 도식은 공개 사이트의 `media/vision/<id>/`에 함께 들어간다. 합성 예시, 논문 보고값, 직접 실행한 모델 출력을 장면에 구분해 표기한다.
+
+34–55편에서 다음 본편으로 남은 영상은 34–42편, 44–51편, 53–55편으로 총 20편이다. 각 주제의 동시 비교와 순차 해설 프리뷰는 제작했다.
 
 영상이 없던 문서의 [34–43편 제작안](prep-34-43/README.md)과, 기존 영상의 설명 범위를 넓히는 [44–55편 제작안 및 추가 후보 20개](prep-44-55/README.md)를 이어서 볼 수 있다.
 
@@ -63,8 +67,8 @@ Node.js, FFmpeg, 한글 글꼴(Noto Sans CJK KR), Python 환경에 Supertonic 1.
 ```sh
 npm install
 python -m pip install 'supertonic==1.3.1' soundfile numpy
-python voice.py /path/to/supertonic-3 /tmp/vision-work endoda3 rf-detr-atto mobile-int8-sr loma endostreamdepth rt-detr-v4 flow-correlation gyrodvd mobile-raw-denoising car-sam fastgamer spectral-mobile-color verifier-point-tracking nuwa-vit seele-3dgs pr-iqa yolox-simota soft-nms vit-patch-tokens clip-zero-shot controlnet-zero-conv bilalora-dehazing budget-vision-nas gradient-bit-allocation moeclip-patches stereo-training-data giou-enclosure mobilenetv4-uib dinov3-gram flashattention-online hawk-visual-tokens gradcam-class-map resnet-skip
-node render.cjs /tmp/vision-work ../../site-pages/media/vision endoda3 rf-detr-atto mobile-int8-sr loma endostreamdepth rt-detr-v4 flow-correlation gyrodvd mobile-raw-denoising car-sam fastgamer spectral-mobile-color verifier-point-tracking nuwa-vit seele-3dgs pr-iqa yolox-simota soft-nms vit-patch-tokens clip-zero-shot controlnet-zero-conv bilalora-dehazing budget-vision-nas gradient-bit-allocation moeclip-patches stereo-training-data giou-enclosure mobilenetv4-uib dinov3-gram flashattention-online hawk-visual-tokens gradcam-class-map resnet-skip
+python voice.py /path/to/supertonic-3 /tmp/vision-work endoda3 rf-detr-atto mobile-int8-sr loma endostreamdepth rt-detr-v4 flow-correlation gyrodvd mobile-raw-denoising car-sam fastgamer spectral-mobile-color verifier-point-tracking nuwa-vit seele-3dgs pr-iqa yolox-simota soft-nms vit-patch-tokens clip-zero-shot controlnet-zero-conv bilalora-dehazing budget-vision-nas gradient-bit-allocation moeclip-patches stereo-training-data giou-enclosure mobilenetv4-uib dinov3-gram flashattention-online hawk-visual-tokens gradcam-class-map resnet-skip match-threshold resnet-backward-path
+node render.cjs /tmp/vision-work ../../site-pages/media/vision endoda3 rf-detr-atto mobile-int8-sr loma endostreamdepth rt-detr-v4 flow-correlation gyrodvd mobile-raw-denoising car-sam fastgamer spectral-mobile-color verifier-point-tracking nuwa-vit seele-3dgs pr-iqa yolox-simota soft-nms vit-patch-tokens clip-zero-shot controlnet-zero-conv bilalora-dehazing budget-vision-nas gradient-bit-allocation moeclip-patches stereo-training-data giou-enclosure mobilenetv4-uib dinov3-gram flashattention-online hawk-visual-tokens gradcam-class-map resnet-skip match-threshold resnet-backward-path
 ```
 
 `voice.py`는 문장별 음성을 작업 디렉터리에 캐시한다. 대사가 바뀐 문장은 다시 합성한다. 장면 안에서는 문장별 발화 길이에 맞춰 자막을 배치하고, 장면 전체는 편집 시간표에 맞춘다. 영상은 720×1280 H.264/AAC이며 한국어 자막을 영상에 표시한다. WebVTT와 시간표 대본도 따로 제공한다. 저장소 루트에서 `python scripts/build-docs.py`를 실행하면 대상 글의 제목 아래에 영상 패널을 붙인다.

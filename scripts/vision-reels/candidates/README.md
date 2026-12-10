@@ -23,3 +23,5 @@ $studio = 'ai-daily-routine/scripts/vision-reels/candidates'
 & "$studio/voice.ps1" 'video-runtime/planned-voice' -Model 'video-runtime/supertonic-3' -Episodes flow-aperture
 python "$studio/render.py" 'video-runtime/review-renders' 'video-runtime/planned-voice' flow-aperture
 ```
+
+50편을 제외한 34–55편의 갱신본을 만들 때는 렌더 명령에 `--suffix=-f2`를 붙인다. 초판과 갱신본의 파일명과 평가를 따로 유지한다. 43편 동시판은 두 기준에서 오류가 어떻게 바뀌었는지, 52편 순차판은 두 경로의 미분과 블록 수에 따른 기울기를 마지막에 정리한다.

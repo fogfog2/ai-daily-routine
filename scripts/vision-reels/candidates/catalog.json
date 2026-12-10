@@ -402,152 +402,312 @@
   {
     "document": "cnn-basics",
     "topic": "CNN 합성곱",
+    "file": "planned-candidates/conv-filter-pair/compare-f2.mp4",
+    "title": "34편 미리보기 · 동시 비교 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
+    "preview": true
+  },
+  {
+    "document": "cnn-basics",
+    "topic": "CNN 합성곱",
     "file": "planned-candidates/conv-filter-pair/compare.mp4",
-    "title": "34편 미리보기 · 동시 비교",
+    "title": "34편 미리보기 · 동시 비교 · 초판",
     "method": "대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "cnn-basics",
     "topic": "CNN 합성곱",
+    "file": "planned-candidates/conv-filter-pair/step-f2.mp4",
+    "title": "34편 미리보기 · 순차 해설 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "cnn-basics",
+    "topic": "CNN 합성곱",
     "file": "planned-candidates/conv-filter-pair/step.mp4",
-    "title": "34편 미리보기 · 순차 해설",
+    "title": "34편 미리보기 · 순차 해설 · 초판",
     "method": "같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "normalization",
+    "topic": "BatchNorm 폴딩",
+    "file": "planned-candidates/batchnorm-fold/compare-f2.mp4",
+    "title": "35편 미리보기 · 동시 비교 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "normalization",
     "topic": "BatchNorm 폴딩",
     "file": "planned-candidates/batchnorm-fold/compare.mp4",
-    "title": "35편 미리보기 · 동시 비교",
+    "title": "35편 미리보기 · 동시 비교 · 초판",
     "method": "대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "normalization",
     "topic": "BatchNorm 폴딩",
+    "file": "planned-candidates/batchnorm-fold/step-f2.mp4",
+    "title": "35편 미리보기 · 순차 해설 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "normalization",
+    "topic": "BatchNorm 폴딩",
     "file": "planned-candidates/batchnorm-fold/step.mp4",
-    "title": "35편 미리보기 · 순차 해설",
+    "title": "35편 미리보기 · 순차 해설 · 초판",
     "method": "같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "u-net-encoder-decoder",
+    "topic": "U-Net 가로 연결",
+    "file": "planned-candidates/unet-skip-detail/compare-f2.mp4",
+    "title": "36편 미리보기 · 동시 비교 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "u-net-encoder-decoder",
     "topic": "U-Net 가로 연결",
     "file": "planned-candidates/unet-skip-detail/compare.mp4",
-    "title": "36편 미리보기 · 동시 비교",
+    "title": "36편 미리보기 · 동시 비교 · 초판",
     "method": "대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "u-net-encoder-decoder",
     "topic": "U-Net 가로 연결",
+    "file": "planned-candidates/unet-skip-detail/step-f2.mp4",
+    "title": "36편 미리보기 · 순차 해설 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "u-net-encoder-decoder",
+    "topic": "U-Net 가로 연결",
     "file": "planned-candidates/unet-skip-detail/step.mp4",
-    "title": "36편 미리보기 · 순차 해설",
+    "title": "36편 미리보기 · 순차 해설 · 초판",
     "method": "같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "quantization",
+    "topic": "채널별 INT8",
+    "file": "planned-candidates/int8-channel-scale/compare-f2.mp4",
+    "title": "37편 미리보기 · 동시 비교 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "quantization",
     "topic": "채널별 INT8",
     "file": "planned-candidates/int8-channel-scale/compare.mp4",
-    "title": "37편 미리보기 · 동시 비교",
+    "title": "37편 미리보기 · 동시 비교 · 초판",
     "method": "대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "quantization",
     "topic": "채널별 INT8",
+    "file": "planned-candidates/int8-channel-scale/step-f2.mp4",
+    "title": "37편 미리보기 · 순차 해설 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "quantization",
+    "topic": "채널별 INT8",
     "file": "planned-candidates/int8-channel-scale/step.mp4",
-    "title": "37편 미리보기 · 순차 해설",
+    "title": "37편 미리보기 · 순차 해설 · 초판",
     "method": "같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "calibration",
+    "topic": "활성값 캘리브레이션",
+    "file": "planned-candidates/activation-range-tail/compare-f2.mp4",
+    "title": "38편 미리보기 · 동시 비교 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "calibration",
     "topic": "활성값 캘리브레이션",
     "file": "planned-candidates/activation-range-tail/compare.mp4",
-    "title": "38편 미리보기 · 동시 비교",
+    "title": "38편 미리보기 · 동시 비교 · 초판",
     "method": "대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "calibration",
     "topic": "활성값 캘리브레이션",
+    "file": "planned-candidates/activation-range-tail/step-f2.mp4",
+    "title": "38편 미리보기 · 순차 해설 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "calibration",
+    "topic": "활성값 캘리브레이션",
     "file": "planned-candidates/activation-range-tail/step.mp4",
-    "title": "38편 미리보기 · 순차 해설",
+    "title": "38편 미리보기 · 순차 해설 · 초판",
     "method": "같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "qat",
+    "topic": "양자화 인식 학습",
+    "file": "planned-candidates/qat-rounding-step/compare-f2.mp4",
+    "title": "39편 미리보기 · 동시 비교 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "qat",
     "topic": "양자화 인식 학습",
     "file": "planned-candidates/qat-rounding-step/compare.mp4",
-    "title": "39편 미리보기 · 동시 비교",
+    "title": "39편 미리보기 · 동시 비교 · 초판",
     "method": "대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "qat",
     "topic": "양자화 인식 학습",
+    "file": "planned-candidates/qat-rounding-step/step-f2.mp4",
+    "title": "39편 미리보기 · 순차 해설 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "qat",
+    "topic": "양자화 인식 학습",
     "file": "planned-candidates/qat-rounding-step/step.mp4",
-    "title": "39편 미리보기 · 순차 해설",
+    "title": "39편 미리보기 · 순차 해설 · 초판",
     "method": "같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "knowledge-distillation",
+    "topic": "지식 증류",
+    "file": "planned-candidates/distill-temperature/compare-f2.mp4",
+    "title": "40편 미리보기 · 동시 비교 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "knowledge-distillation",
     "topic": "지식 증류",
     "file": "planned-candidates/distill-temperature/compare.mp4",
-    "title": "40편 미리보기 · 동시 비교",
+    "title": "40편 미리보기 · 동시 비교 · 초판",
     "method": "대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "knowledge-distillation",
     "topic": "지식 증류",
+    "file": "planned-candidates/distill-temperature/step-f2.mp4",
+    "title": "40편 미리보기 · 순차 해설 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "knowledge-distillation",
+    "topic": "지식 증류",
     "file": "planned-candidates/distill-temperature/step.mp4",
-    "title": "40편 미리보기 · 순차 해설",
+    "title": "40편 미리보기 · 순차 해설 · 초판",
     "method": "같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "metric-learning",
+    "topic": "트리플릿 손실",
+    "file": "planned-candidates/triplet-margin/compare-f2.mp4",
+    "title": "41편 미리보기 · 동시 비교 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "metric-learning",
     "topic": "트리플릿 손실",
     "file": "planned-candidates/triplet-margin/compare.mp4",
-    "title": "41편 미리보기 · 동시 비교",
+    "title": "41편 미리보기 · 동시 비교 · 초판",
     "method": "대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "metric-learning",
     "topic": "트리플릿 손실",
+    "file": "planned-candidates/triplet-margin/step-f2.mp4",
+    "title": "41편 미리보기 · 순차 해설 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "metric-learning",
+    "topic": "트리플릿 손실",
     "file": "planned-candidates/triplet-margin/step.mp4",
-    "title": "41편 미리보기 · 순차 해설",
+    "title": "41편 미리보기 · 순차 해설 · 초판",
     "method": "같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "vector-search",
+    "topic": "IVF 벡터 검색",
+    "file": "planned-candidates/ivf-probes/compare-f2.mp4",
+    "title": "42편 미리보기 · 동시 비교 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "vector-search",
     "topic": "IVF 벡터 검색",
     "file": "planned-candidates/ivf-probes/compare.mp4",
-    "title": "42편 미리보기 · 동시 비교",
+    "title": "42편 미리보기 · 동시 비교 · 초판",
     "method": "대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "vector-search",
     "topic": "IVF 벡터 검색",
+    "file": "planned-candidates/ivf-probes/step-f2.mp4",
+    "title": "42편 미리보기 · 순차 해설 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "vector-search",
+    "topic": "IVF 벡터 검색",
     "file": "planned-candidates/ivf-probes/step.mp4",
-    "title": "42편 미리보기 · 순차 해설",
+    "title": "42편 미리보기 · 순차 해설 · 초판",
     "method": "같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
     "preview": true
   },
   {
     "document": "similarity-threshold",
     "topic": "유사도 임계값",
+    "file": "planned-candidates/match-threshold/compare-f2.mp4",
+    "title": "43편 미리보기 · 동시 비교 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 기준 0.70과 0.80의 오류 수를 함께 표시하고 마지막에 오수락과 누락의 변화를 요약합니다.",
+    "preview": true
+  },
+  {
+    "document": "similarity-threshold",
+    "topic": "유사도 임계값",
+    "file": "planned-candidates/match-threshold/step-f2.mp4",
+    "title": "43편 미리보기 · 순차 해설 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "similarity-threshold",
+    "topic": "유사도 임계값",
     "file": "planned-candidates/match-threshold/compare.mp4",
-    "title": "43편 미리보기 · 동시 비교",
+    "title": "43편 미리보기 · 동시 비교 · 초판",
     "method": "대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
@@ -555,103 +715,199 @@
     "document": "similarity-threshold",
     "topic": "유사도 임계값",
     "file": "planned-candidates/match-threshold/step.mp4",
-    "title": "43편 미리보기 · 순차 해설",
+    "title": "43편 미리보기 · 순차 해설 · 초판",
     "method": "같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "yolox",
+    "topic": "YOLOX 분리 헤드",
+    "file": "planned-candidates/yolox-head-decode/compare-f2.mp4",
+    "title": "44편 미리보기 · 동시 비교 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "yolox",
     "topic": "YOLOX 분리 헤드",
     "file": "planned-candidates/yolox-head-decode/compare.mp4",
-    "title": "44편 미리보기 · 동시 비교",
+    "title": "44편 미리보기 · 동시 비교 · 초판",
     "method": "대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "yolox",
     "topic": "YOLOX 분리 헤드",
+    "file": "planned-candidates/yolox-head-decode/step-f2.mp4",
+    "title": "44편 미리보기 · 순차 해설 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "yolox",
+    "topic": "YOLOX 분리 헤드",
     "file": "planned-candidates/yolox-head-decode/step.mp4",
-    "title": "44편 미리보기 · 순차 해설",
+    "title": "44편 미리보기 · 순차 해설 · 초판",
     "method": "같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "detr-lineage",
+    "topic": "DETR 헝가리안 매칭",
+    "file": "planned-candidates/detr-global-matching/compare-f2.mp4",
+    "title": "45편 미리보기 · 동시 비교 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "detr-lineage",
     "topic": "DETR 헝가리안 매칭",
     "file": "planned-candidates/detr-global-matching/compare.mp4",
-    "title": "45편 미리보기 · 동시 비교",
+    "title": "45편 미리보기 · 동시 비교 · 초판",
     "method": "대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "detr-lineage",
     "topic": "DETR 헝가리안 매칭",
+    "file": "planned-candidates/detr-global-matching/step-f2.mp4",
+    "title": "45편 미리보기 · 순차 해설 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "detr-lineage",
+    "topic": "DETR 헝가리안 매칭",
     "file": "planned-candidates/detr-global-matching/step.mp4",
-    "title": "45편 미리보기 · 순차 해설",
+    "title": "45편 미리보기 · 순차 해설 · 초판",
     "method": "같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "object-tracking",
+    "topic": "ByteTrack 2단계 연결",
+    "file": "planned-candidates/bytetrack-low-score/compare-f2.mp4",
+    "title": "46편 미리보기 · 동시 비교 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "object-tracking",
     "topic": "ByteTrack 2단계 연결",
     "file": "planned-candidates/bytetrack-low-score/compare.mp4",
-    "title": "46편 미리보기 · 동시 비교",
+    "title": "46편 미리보기 · 동시 비교 · 초판",
     "method": "대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "object-tracking",
     "topic": "ByteTrack 2단계 연결",
+    "file": "planned-candidates/bytetrack-low-score/step-f2.mp4",
+    "title": "46편 미리보기 · 순차 해설 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "object-tracking",
+    "topic": "ByteTrack 2단계 연결",
     "file": "planned-candidates/bytetrack-low-score/step.mp4",
-    "title": "46편 미리보기 · 순차 해설",
+    "title": "46편 미리보기 · 순차 해설 · 초판",
     "method": "같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "segmentation",
+    "topic": "의미·인스턴스·파놉틱 분할",
+    "file": "planned-candidates/panoptic-pixel-ids/compare-f2.mp4",
+    "title": "47편 미리보기 · 동시 비교 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "segmentation",
     "topic": "의미·인스턴스·파놉틱 분할",
     "file": "planned-candidates/panoptic-pixel-ids/compare.mp4",
-    "title": "47편 미리보기 · 동시 비교",
+    "title": "47편 미리보기 · 동시 비교 · 초판",
     "method": "대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "segmentation",
     "topic": "의미·인스턴스·파놉틱 분할",
+    "file": "planned-candidates/panoptic-pixel-ids/step-f2.mp4",
+    "title": "47편 미리보기 · 순차 해설 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "segmentation",
+    "topic": "의미·인스턴스·파놉틱 분할",
     "file": "planned-candidates/panoptic-pixel-ids/step.mp4",
-    "title": "47편 미리보기 · 순차 해설",
+    "title": "47편 미리보기 · 순차 해설 · 초판",
     "method": "같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "iou-losses",
+    "topic": "DIoU와 CIoU",
+    "file": "planned-candidates/diou-ciou-shape/compare-f2.mp4",
+    "title": "48편 미리보기 · 동시 비교 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "iou-losses",
     "topic": "DIoU와 CIoU",
     "file": "planned-candidates/diou-ciou-shape/compare.mp4",
-    "title": "48편 미리보기 · 동시 비교",
+    "title": "48편 미리보기 · 동시 비교 · 초판",
     "method": "대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "iou-losses",
     "topic": "DIoU와 CIoU",
+    "file": "planned-candidates/diou-ciou-shape/step-f2.mp4",
+    "title": "48편 미리보기 · 순차 해설 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "iou-losses",
+    "topic": "DIoU와 CIoU",
     "file": "planned-candidates/diou-ciou-shape/step.mp4",
-    "title": "48편 미리보기 · 순차 해설",
+    "title": "48편 미리보기 · 순차 해설 · 초판",
     "method": "같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
     "preview": true
   },
   {
     "document": "depth-estimation",
     "topic": "단안 깊이의 스케일",
+    "file": "planned-candidates/monocular-scale/compare-f2.mp4",
+    "title": "49편 미리보기 · 동시 비교 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
+    "preview": true
+  },
+  {
+    "document": "depth-estimation",
+    "topic": "단안 깊이의 스케일",
     "file": "planned-candidates/monocular-scale/compare.mp4",
-    "title": "49편 미리보기 · 동시 비교",
+    "title": "49편 미리보기 · 동시 비교 · 초판",
     "method": "대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "depth-estimation",
     "topic": "단안 깊이의 스케일",
+    "file": "planned-candidates/monocular-scale/step-f2.mp4",
+    "title": "49편 미리보기 · 순차 해설 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "depth-estimation",
+    "topic": "단안 깊이의 스케일",
     "file": "planned-candidates/monocular-scale/step.mp4",
-    "title": "49편 미리보기 · 순차 해설",
+    "title": "49편 미리보기 · 순차 해설 · 초판",
     "method": "같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
     "preview": true
   },
@@ -692,16 +948,56 @@
   {
     "document": "nerf-3d",
     "topic": "NeRF 볼륨 렌더링",
+    "file": "planned-candidates/nerf-density-step/compare-f2.mp4",
+    "title": "51편 미리보기 · 동시 비교 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
+    "preview": true
+  },
+  {
+    "document": "nerf-3d",
+    "topic": "NeRF 볼륨 렌더링",
     "file": "planned-candidates/nerf-density-step/compare.mp4",
-    "title": "51편 미리보기 · 동시 비교",
+    "title": "51편 미리보기 · 동시 비교 · 초판",
     "method": "대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "nerf-3d",
     "topic": "NeRF 볼륨 렌더링",
+    "file": "planned-candidates/nerf-density-step/step-f2.mp4",
+    "title": "51편 미리보기 · 순차 해설 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "nerf-3d",
+    "topic": "NeRF 볼륨 렌더링",
     "file": "planned-candidates/nerf-density-step/step.mp4",
-    "title": "51편 미리보기 · 순차 해설",
+    "title": "51편 미리보기 · 순차 해설 · 초판",
+    "method": "같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "residual-connections",
+    "topic": "잔차 블록의 역전파",
+    "file": "planned-candidates/resnet-backward-path/step-f2.mp4",
+    "title": "52편 미리보기 · 순차 해설 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 변환 경로와 항등 경로를 순서대로 그린 뒤 블록 한 개와 두 개의 기울기를 함께 비교합니다.",
+    "preview": true
+  },
+  {
+    "document": "residual-connections",
+    "topic": "잔차 블록의 역전파",
+    "file": "planned-candidates/resnet-backward-path/compare-f2.mp4",
+    "title": "52편 미리보기 · 동시 비교 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
+    "preview": true
+  },
+  {
+    "document": "residual-connections",
+    "topic": "잔차 블록의 역전파",
+    "file": "planned-candidates/resnet-backward-path/step.mp4",
+    "title": "52편 미리보기 · 순차 해설 · 초판",
     "method": "같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
     "preview": true
   },
@@ -709,63 +1005,103 @@
     "document": "residual-connections",
     "topic": "잔차 블록의 역전파",
     "file": "planned-candidates/resnet-backward-path/compare.mp4",
-    "title": "52편 미리보기 · 동시 비교",
+    "title": "52편 미리보기 · 동시 비교 · 초판",
     "method": "대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
-    "document": "residual-connections",
-    "topic": "잔차 블록의 역전파",
-    "file": "planned-candidates/resnet-backward-path/step.mp4",
-    "title": "52편 미리보기 · 순차 해설",
-    "method": "같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "document": "lora",
+    "topic": "LoRA 가중치 병합",
+    "file": "planned-candidates/lora-merge-matrix/compare-f2.mp4",
+    "title": "53편 미리보기 · 동시 비교 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "lora",
     "topic": "LoRA 가중치 병합",
     "file": "planned-candidates/lora-merge-matrix/compare.mp4",
-    "title": "53편 미리보기 · 동시 비교",
+    "title": "53편 미리보기 · 동시 비교 · 초판",
     "method": "대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "lora",
     "topic": "LoRA 가중치 병합",
+    "file": "planned-candidates/lora-merge-matrix/step-f2.mp4",
+    "title": "53편 미리보기 · 순차 해설 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "lora",
+    "topic": "LoRA 가중치 병합",
     "file": "planned-candidates/lora-merge-matrix/step.mp4",
-    "title": "53편 미리보기 · 순차 해설",
+    "title": "53편 미리보기 · 순차 해설 · 초판",
     "method": "같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "dino-self-distillation",
+    "topic": "DINO 멀티크롭 자기증류",
+    "file": "planned-candidates/dino-multicrop-teacher/compare-f2.mp4",
+    "title": "54편 미리보기 · 동시 비교 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "dino-self-distillation",
     "topic": "DINO 멀티크롭 자기증류",
     "file": "planned-candidates/dino-multicrop-teacher/compare.mp4",
-    "title": "54편 미리보기 · 동시 비교",
+    "title": "54편 미리보기 · 동시 비교 · 초판",
     "method": "대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "dino-self-distillation",
     "topic": "DINO 멀티크롭 자기증류",
+    "file": "planned-candidates/dino-multicrop-teacher/step-f2.mp4",
+    "title": "54편 미리보기 · 순차 해설 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "dino-self-distillation",
+    "topic": "DINO 멀티크롭 자기증류",
     "file": "planned-candidates/dino-multicrop-teacher/step.mp4",
-    "title": "54편 미리보기 · 순차 해설",
+    "title": "54편 미리보기 · 순차 해설 · 초판",
     "method": "같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
     "preview": true
   },
   {
     "document": "interpretability",
     "topic": "희소 오토인코더",
+    "file": "planned-candidates/sae-sparse-code/compare-f2.mp4",
+    "title": "55편 미리보기 · 동시 비교 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
+    "preview": true
+  },
+  {
+    "document": "interpretability",
+    "topic": "희소 오토인코더",
     "file": "planned-candidates/sae-sparse-code/compare.mp4",
-    "title": "55편 미리보기 · 동시 비교",
+    "title": "55편 미리보기 · 동시 비교 · 초판",
     "method": "대본의 두 조건을 같은 척도로 그려 한 화면에 놓고 한국어 음성으로 차이를 설명합니다.",
     "preview": true
   },
   {
     "document": "interpretability",
     "topic": "희소 오토인코더",
+    "file": "planned-candidates/sae-sparse-code/step-f2.mp4",
+    "title": "55편 미리보기 · 순차 해설 · F2",
+    "method": "Supertonic 3 한국어 F2 해설. 같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
+    "preview": true
+  },
+  {
+    "document": "interpretability",
+    "topic": "희소 오토인코더",
     "file": "planned-candidates/sae-sparse-code/step.mp4",
-    "title": "55편 미리보기 · 순차 해설",
+    "title": "55편 미리보기 · 순차 해설 · 초판",
     "method": "같은 대본과 한국어 음성을 쓰고 설명 순서에 따라 조건별 도식과 자막을 전환합니다.",
     "preview": true
   }
