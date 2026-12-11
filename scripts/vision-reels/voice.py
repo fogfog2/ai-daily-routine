@@ -115,40 +115,6 @@ def spoken_wave(text, engine, voice):
     return wave[max(0, active[0] - int(0.06 * rate)) : active[-1] + int(0.10 * rate)]
 
 
-def preview_lines(episode):
-    scripts = json.loads((HERE / "candidates/narration-ko.json").read_text("utf-8"))
-    lines = scripts.get(episode)
-    if not isinstance(lines, list) or len(lines) != 2 or not all(
-        isinstance(stage, list) and stage and all(isinstance(s, str) and s.strip() for s in stage)
-        for stage in lines
-    ):
-        raise ValueError(f"{episode}: write spoken Korean for both preview conditions.")
-    return lines
-
-
-def preview_clip(directory, episode, stage, sentences):
-    key = json.dumps([PROFILE, sentences], ensure_ascii=False, sort_keys=True)
-    digest = hashlib.sha256(key.encode("utf-8")).hexdigest()[:16]
-    return directory / f"{episode}-{stage}-{digest}.wav"
-
-
-def build_preview(episode, engine, voice, directory):
-    directory.mkdir(parents=True, exist_ok=True)
-    for stage, sentences in enumerate(preview_lines(episode)):
-        target = preview_clip(directory, episode, stage, sentences)
-        if target.exists():
-            continue
-        parts = []
-        for sentence in sentences:
-            if parts:
-                parts.append(np.zeros(round(PROFILE["pauseSeconds"] * engine.sample_rate)))
-            parts.append(spoken_wave(sentence, engine, voice))
-        with tempfile.TemporaryDirectory(dir=directory) as tmp:
-            clip = Path(tmp) / "stage.wav"
-            sf.write(clip, np.concatenate(parts), engine.sample_rate, subtype="PCM_16")
-            clip.replace(target)
-
-
 def build_lab_clips(manifest, engine, voice, out, ffmpeg):
     # The existing eight-second lab editors consume mono PCM at 22.05 kHz.
     lines = json.loads(manifest.read_text("utf-8-sig"))
@@ -232,9 +198,7 @@ if __name__ == "__main__":
     parser.add_argument("model", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("episodes", nargs="*")
-    mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--preview", action="store_true", help="Synthesize the two preview conditions")
-    mode.add_argument("--clips-json", type=Path, help="A map of lab WAV filenames to spoken Korean")
+    parser.add_argument("--clips-json", type=Path, help="A map of lab WAV filenames to spoken Korean")
     parser.add_argument("--ffmpeg", default="ffmpeg")
     args = parser.parse_args()
     if bool(args.clips_json) == bool(args.episodes):
@@ -251,9 +215,6 @@ if __name__ == "__main__":
     if args.clips_json:
         build_lab_clips(args.clips_json, engine, voice, args.out, args.ffmpeg)
     for episode in args.episodes:
-        if args.preview:
-            build_preview(episode, engine, voice, args.out)
-            continue
         build(
             json.loads((HERE / (episode + ".json")).read_text("utf-8")),
             engine,

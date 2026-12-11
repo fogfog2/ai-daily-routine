@@ -1,4 +1,4 @@
-"""Refresh the 22 full lessons without overwriting their separately rated short examples."""
+"""Refresh the 22 full lessons and keep the other published lessons."""
 
 import json
 
@@ -8,6 +8,8 @@ from series import STUDIO, WORK, get, read
 def register():
     catalog = STUDIO / "candidates/catalog.json"
     previous = read(catalog)
+    if any(item.get("kind") != "lesson" for item in previous):
+        raise ValueError("The publication catalog accepts only full lessons.")
     checks = {row["no"]: row for row in read(WORK / "qa.json")}
     lessons = []
     for n in range(34, 56):

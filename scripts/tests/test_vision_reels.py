@@ -32,21 +32,18 @@ class VisionReelsTest(unittest.TestCase):
     def test_unpublished_article(self):
         self.assertEqual(insert(ARTICLE, "embeddings"), ARTICLE)
 
-    def test_previews_have_one_edition_and_spoken_copy_for_each_condition(self):
-        scripts = json.loads((STUDIO / "candidates/narration-ko.json").read_text("utf-8"))
-        selected = set()
-        for path in registered:
-            if not path.startswith("planned-candidates/"):
-                continue
-            episode = path.split("/")[1]
-            with self.subTest(episode=episode):
-                self.assertNotIn(episode, selected)
-                self.assertIn(Path(path).name, ("step.mp4", "compare.mp4"))
-                selected.add(episode)
-                self.assertEqual(len(scripts[episode]), 2)
-                for sentences in scripts[episode]:
-                    self.assertTrue(sentences and all(s.strip() for s in sentences))
-                self.assertNotRegex(" ".join(sum(scripts[episode], [])), r"[=()\d]")
+    def test_only_lessons_can_be_added_to_the_publication_catalog(self):
+        catalog = json.loads((STUDIO / "candidates/catalog.json").read_text("utf-8"))
+        self.assertTrue(catalog)
+        self.assertTrue(all(item["kind"] == "lesson" for item in catalog))
+        gallery = gallery_html()
+        self.assertNotIn('value="example"', gallery)
+        self.assertNotIn('data-kind="example"', gallery)
+        self.assertNotIn('planned-candidates/', gallery)
+        self.assertFalse(any(path.startswith("planned-candidates/") for path in registered))
+        self.assertEqual(gallery.count('data-kind="lab"'), 50)
+        for slug in CANDIDATES:
+            self.assertNotIn('planned-candidates/', insert(ARTICLE, slug))
 
     def test_each_video_has_one_vote_group_and_a_gallery_link(self):
         gallery = gallery_html()
@@ -61,8 +58,8 @@ class VisionReelsTest(unittest.TestCase):
                     self.assertEqual(gallery.count(group), 1)
                     self.assertIn(f'docs/{slug}.html#{candidate_anchor(item)}', gallery)
 
-    def test_series_has_one_full_lesson_per_preview(self):
-        lessons = [item for group in CANDIDATES.values() for item in group if item.get("episode")]
+    def test_series_preserves_all_full_lessons_and_captions(self):
+        lessons = [item for group in CANDIDATES.values() for item in group if item.get("episode") in range(34, 56)]
         self.assertEqual(sorted(item["episode"] for item in lessons), list(range(34, 56)))
         gallery = gallery_html()
         self.assertEqual(gallery.count('data-series="34-55"'), 22)
@@ -72,11 +69,8 @@ class VisionReelsTest(unittest.TestCase):
                 self.assertTrue(item["transcript"] and item["preview"])
                 self.assertTrue(item["sourceUrl"].startswith("https://"))
                 key = item["file"].split("/")[0]
-                group = CANDIDATES[item["document"]]
-                examples = [i for i in group if i["file"].startswith(f"planned-candidates/{key}/")]
-                self.assertEqual(len(examples), 1)
                 article = insert(ARTICLE, item["document"])
                 self.assertEqual(article.count('id="video-explainer"'), 1)
-                self.assertLess(article.index(candidate_anchor(item)), article.index(candidate_anchor(examples[0])))
+                self.assertIn(candidate_anchor(item), article)
                 self.assertIn(f"{key}/ko.vtt", article)
                 self.assertIn(f"{key}/script.txt", article)

@@ -124,7 +124,24 @@ END = "<!-- vision-reel:end -->"
 ORIGINAL_METHOD = "Remotion으로 대본의 도식과 애니메이션을 그리고 한국어 해설과 자막을 붙였습니다."
 CANDIDATES = defaultdict(list)
 registered = {f"{entry[0]}/video.mp4" for entries in EPISODES.values() for entry in entries}
-for item in json.loads((STUDIO / "candidates/catalog.json").read_text("utf-8")):
+
+
+def catalog_entries():
+    """Publish full lessons and retain only the separate historical production archive."""
+    folder = STUDIO / "candidates"
+    for item in json.loads((folder / "catalog.json").read_text("utf-8")):
+        if item.get("kind") != "lesson" or item["file"].startswith("planned-candidates/"):
+            raise ValueError(f"Only full lessons can be published: {item['file']}")
+        if not (item.get("transcript") and item.get("preview") and item.get("duration")):
+            raise ValueError(f"Missing lesson transcript, poster or duration: {item['file']}")
+        yield item
+    for item in json.loads((folder / "archived-labs.json").read_text("utf-8")):
+        if "kind" in item or item["file"].startswith("planned-candidates/"):
+            raise ValueError(f"Unexpected archived video: {item['file']}")
+        yield {**item, "kind": "lab"}
+
+
+for item in catalog_entries():
     path = item["file"]
     if (not re.fullmatch(r"[A-Za-z0-9_./-]+\.mp4", path) or
             any(part in ("", ".", "..") for part in path.split("/")) or path in registered):
@@ -135,7 +152,7 @@ for item in json.loads((STUDIO / "candidates/catalog.json").read_text("utf-8")):
     CANDIDATES[item["document"]].append(item)
 VIDEO_DOCUMENTS = set(EPISODES) | set(CANDIDATES)
 LESSON_SERIES = {item["episode"]: item for items in CANDIDATES.values() for item in items
-                 if item.get("kind") == "lesson" and item.get("episode")}
+                 if item["kind"] == "lesson" and item.get("episode") in range(34, 56)}
 
 
 def validate_media(pages):
@@ -176,8 +193,7 @@ def candidate_panel(item):
     path = item["file"]
     revision = "?v=" + quote(item["revision"], safe="") if item.get("revision") else ""
     poster = f' data-poster="../media/vision/{escape(preview(item))}"' if preview(item) else ""
-    kind = item.get("kind", "lab")
-    label = {"example": "짧은 예시", "lesson": "개념 해설", "lab": "제작 실험"}[kind]
+    label = {"lesson": "개념 해설", "lab": "제작 실험"}[item["kind"]]
     if item.get("duration"):
         label += " · " + item["duration"]
     track = ""
@@ -186,10 +202,14 @@ def candidate_panel(item):
         folder = "../media/vision/" + escape(path.rsplit("/", 1)[0])
         track = f'<track kind="captions" src="{folder}/ko.vtt" srclang="ko" label="한국어">'
         links += f'<a href="{folder}/script.txt">시간표와 전체 대본</a>'
-    if number := item.get("episode"):
+    number = item.get("episode")
+    if number:
         label = f"{number}편 본편 · {item['duration']}"
+    if number in LESSON_SERIES:
         links += '<a href="../videos.html?series=34-55">34–55편 모아보기</a>'
+    if item.get("sourceUrl"):
         links += f'<a href="{escape(item["sourceUrl"], quote=True)}">참고 자료</a>'
+    if number in LESSON_SERIES:
         if next_lesson := LESSON_SERIES.get(number + 1):
             next_url = escape(next_lesson["document"]) + ".html#" + candidate_anchor(next_lesson)
             links += f'<a href="{next_url}">다음 편 · {escape(next_lesson["topic"])}</a>'
@@ -202,13 +222,10 @@ def candidate_panel(item):
 
 def candidate_panels(slug):
     items = CANDIDATES.get(slug, [])
-    examples = [candidate_panel(i) for i in items if i.get("kind") == "example"]
-    lab = [candidate_panel(i) for i in items if i.get("kind", "lab") == "lab"]
-    panels = "".join(examples)
-    if lab:
-        panels += f'<details class="vr-collection"><summary>제작 실험 {len(lab)}개 보기</summary>{"".join(lab)}</details>'
-    if not panels:
+    lab = [candidate_panel(i) for i in items if i["kind"] == "lab"]
+    if not lab:
         return ""
+    panels = f'<details class="vr-collection"><summary>제작 실험 {len(lab)}개 보기</summary>{"".join(lab)}</details>'
     has_lesson = any(i.get("kind") == "lesson" for i in items)
     anchor = "video-candidates" if slug in EPISODES or has_lesson else "video-explainer"
     return f'<div id="{anchor}">{panels}</div>'
@@ -224,6 +241,7 @@ def gallery_html():
         series = ""
         if number:
             caption = f"{number}편 · {caption}"
+        if number in LESSON_SERIES:
             series = ' data-series="34-55"'
         return f'''<article class="video-card" data-kind="{kind}"{series}{"" if kind == "lesson" else " hidden"}><a class="video-thumb" href="{link}" tabindex="-1" aria-hidden="true">{thumb}</a>
           <small>{escape(caption)}</small><h2><a href="{link}">{escape(title)}</a></h2>
@@ -232,7 +250,7 @@ def gallery_html():
     candidates = [item for group in CANDIDATES.values() for item in group]
     def candidate_card(item):
         return card(item["document"], candidate_anchor(item), item["topic"], item["title"],
-                    item["method"], item["file"], preview(item), item.get("kind", "lab"), item.get("duration", ""),
+                    item["method"], item["file"], preview(item), item["kind"], item.get("duration", ""),
                     item.get("episode"))
 
     cards.extend(candidate_card(item) for item in candidates if item.get("kind") == "lesson")
@@ -243,8 +261,7 @@ def gallery_html():
             seconds = sum(scene["seconds"] for scene in spec["scenes"])
             cards.append(card(slug, anchor, topic, spec["title"], ORIGINAL_METHOD, f"{episode}/video.mp4",
                               f"{episode}/poster.jpg", duration=f"{seconds // 60}분 {seconds % 60:02}초"))
-    for kind in ("example", "lab"):
-        cards.extend(candidate_card(item) for item in candidates if item.get("kind", "lab") == kind)
+    cards.extend(candidate_card(item) for item in candidates if item["kind"] == "lab")
     template = (STUDIO / "candidates/gallery.html").read_text("utf-8")
     return template.replace("<!-- video-cards -->", "\n".join(cards))
 
