@@ -173,6 +173,13 @@ def candidate_panels(slug):
     items = CANDIDATES.get(slug, [])
     if not items:
         return ""
+    by_file = {item["file"]: item for item in items}
+    voice_links = {}
+    for current in items:
+        if previous_path := current.get("previousVoice"):
+            previous = by_file[previous_path]
+            voice_links[current["file"]] = f'<p class="vr-links"><a href="#{candidate_anchor(previous)}">같은 영상의 이전 음성 듣기</a></p>'
+            voice_links[previous_path] = f'<p class="vr-links"><a href="#{candidate_anchor(current)}">같은 영상의 본편 음성 듣기</a></p>'
     panels = []
     for item in items:
         title = escape(item["topic"] + " · " + item["title"])
@@ -183,7 +190,7 @@ def candidate_panels(slug):
   <summary>{title}</summary><div class="vr-content">
   <p><strong>제작 방식</strong> · {escape(item["method"])}</p>
   <video controls playsinline preload="none"{poster} src="../media/vision/{escape(path + revision)}" aria-label="{title}"></video>
-  {vote_controls(path)}</div></details>''')
+  {vote_controls(path)}{voice_links.get(path, "")}</div></details>''')
     anchor = "video-candidates" if slug in EPISODES else "video-explainer"
     return f'''<details class="vr-collection" id="{anchor}"><summary>영상 후보 {len(items)}개 비교하기</summary>
   <p><a href="../videos.html">영상 보관함에서 내 평가 보기</a></p>{"".join(panels)}</details>'''

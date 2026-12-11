@@ -42,8 +42,7 @@ class VisionReelsTest(unittest.TestCase):
                 self.assertEqual(len(scripts[episode]), 2)
                 for sentences in scripts[episode]:
                     self.assertTrue(sentences and all(s.strip() for s in sentences))
-                if episode == "flow-aperture":
-                    self.assertNotRegex(" ".join(sum(scripts[episode], [])), r"[=()\d]")
+                self.assertNotRegex(" ".join(sum(scripts[episode], [])), r"[=()\d]")
 
     def test_each_video_has_one_vote_group_and_a_gallery_link(self):
         gallery = gallery_html()
@@ -51,9 +50,15 @@ class VisionReelsTest(unittest.TestCase):
         for slug, candidates in CANDIDATES.items():
             article = insert(ARTICLE, slug)
             self.assertEqual(insert(article, slug), article)
+            by_file = {item["file"]: item for item in candidates}
             for item in candidates:
                 with self.subTest(path=item["file"]):
                     group = f'data-video-id="{item["file"]}"'
                     self.assertEqual(article.count(group), 1)
                     self.assertEqual(gallery.count(group), 1)
                     self.assertIn(f'docs/{slug}.html#{candidate_anchor(item)}', gallery)
+                    if "previousVoice" in item:
+                        old = by_file[item["previousVoice"]]
+                        for source, target in ((item, old), (old, item)):
+                            panel = article.split(f'id="{candidate_anchor(source)}"', 1)[1].split("</details>", 1)[0]
+                            self.assertIn(f'href="#{candidate_anchor(target)}"', panel)
