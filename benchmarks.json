@@ -2620,6 +2620,270 @@
           ]
         }
       ]
+    },
+    {
+      "id": "google-gemini-4-neon-2026-11-18",
+      "date": "2026-11-18",
+      "observed": "2026-12-11",
+      "title": "Gemini 4 Neon 출시 비교",
+      "publisher": "Google DeepMind",
+      "kind": "official",
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+      "conditions": "Google 발표와 공식 Gemini 4 Neon 평가표를 대조했습니다. Neon은 별도 표기가 없으면 최고 thinking 설정이며, 비교 모델은 최고 또는 확인 가능한 설정입니다. 이 표의 작업당 비용은 미확인입니다.",
+      "models": [
+        "Gemini 4 Neon",
+        "Claude Opus 5.5",
+        "GPT-6.2 Sol"
+      ],
+      "metrics": [
+        {
+          "name": "Terminal-Bench 4.1",
+          "unit": "%",
+          "conditions": "부정 성공 보정 정확도. Neon은 Antigravity CLI 1.5.9, 비교 모델은 공식 리더보드 공개값으로 동일 하네스 비교가 아닙니다.",
+          "values": [
+            {
+              "score": 65.2,
+              "cost": null
+            },
+            {
+              "score": 65.8,
+              "cost": null
+            },
+            {
+              "score": 61.5,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "FrontierCode 2.0",
+          "unit": "%",
+          "conditions": "공식 리더보드 점수. Neon은 high thinking.",
+          "values": [
+            {
+              "score": 46.2,
+              "cost": null
+            },
+            {
+              "score": 47.3,
+              "cost": null
+            },
+            {
+              "score": 43.8,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "AutomationBench",
+          "unit": "%",
+          "conditions": "공식 리더보드 기준. 부분 점수 방식의 AutomationBench-AA와 혼합하지 않습니다.",
+          "values": [
+            {
+              "score": 56.3,
+              "cost": null
+            },
+            {
+              "score": 42.5,
+              "cost": null
+            },
+            {
+              "score": 41.3,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "HLE-Diamond",
+          "unit": "%",
+          "conditions": "Artificial Analysis 리더보드 수치.",
+          "values": [
+            {
+              "score": 71.3,
+              "cost": null
+            },
+            {
+              "score": 67.9,
+              "cost": null
+            },
+            {
+              "score": 64,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "Chartography (도구 미사용)",
+          "unit": "%",
+          "conditions": "Google의 Neon·Sol 평가와 공개된 Opus 시스템 카드 수치를 인용.",
+          "values": [
+            {
+              "score": 73.5,
+              "cost": null
+            },
+            {
+              "score": 66.3,
+              "cost": null
+            },
+            {
+              "score": 75.1,
+              "cost": null
+            }
+          ]
+        }
+      ],
+      "methodology": "https://deepmind.google/models/evals-methodology/gemini-4-neon",
+      "comparison_source": "https://deepmind.google/models/gemini/#performance"
+    },
+    {
+      "id": "anthropic-claude-fable-5-2-2026-11-09",
+      "date": "2026-11-09",
+      "observed": "2026-12-11",
+      "title": "Claude Fable 5.2 출시 비교",
+      "publisher": "Anthropic",
+      "kind": "official",
+      "source": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "conditions": "Anthropic 출시 표에서 Fable 5.2 점수만 가져왔습니다. 별도 표기가 없으면 모델별 최고 사용 가능 effort를 썼으며, 작업당 비용 절대값은 이 표에서 확인되지 않았습니다.",
+      "models": [
+        "Claude Fable 5.2",
+        "Claude Fable 5.1",
+        "Claude Opus 5.5",
+        "GPT-6 Astra",
+        "Gemini 4 Carbon"
+      ],
+      "metrics": [
+        {
+          "name": "FrontierCode 2.0",
+          "unit": "%",
+          "conditions": "Fable 5.2·5.1: xhigh; Gemini 4 Carbon: medium. 동일 effort 비교 아님.",
+          "values": [
+            {
+              "score": 49.1,
+              "cost": null
+            },
+            {
+              "score": 32.4,
+              "cost": null
+            },
+            {
+              "score": 45.5,
+              "cost": null
+            },
+            {
+              "score": 42.8,
+              "cost": null
+            },
+            {
+              "score": 41.1,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "FrontierSWE v2",
+          "unit": "%",
+          "values": [
+            {
+              "score": 69.9,
+              "cost": null
+            },
+            {
+              "score": 56.3,
+              "cost": null
+            },
+            {
+              "score": 62.3,
+              "cost": null
+            },
+            {
+              "score": 65.5,
+              "cost": null
+            },
+            {
+              "score": 61.2,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "AutomationBench",
+          "unit": "%",
+          "values": [
+            {
+              "score": 51.4,
+              "cost": null
+            },
+            {
+              "score": 31.4,
+              "cost": null
+            },
+            {
+              "score": 42.5,
+              "cost": null
+            },
+            {
+              "score": 41.4,
+              "cost": null
+            },
+            {
+              "score": 53.9,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "Terminal-Bench-Science 0.1",
+          "unit": "%",
+          "values": [
+            {
+              "score": 74.6,
+              "cost": null
+            },
+            {
+              "score": 52.6,
+              "cost": null
+            },
+            {
+              "score": 58.7,
+              "cost": null
+            },
+            {
+              "score": 68.1,
+              "cost": null
+            },
+            {
+              "score": 64.8,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "Chartography (도구 미사용)",
+          "unit": "%",
+          "values": [
+            {
+              "score": 73.4,
+              "cost": null
+            },
+            {
+              "score": 44.8,
+              "cost": null
+            },
+            {
+              "score": 64.4,
+              "cost": null
+            },
+            {
+              "score": 71,
+              "cost": null
+            },
+            {
+              "score": 72.5,
+              "cost": null
+            }
+          ]
+        }
+      ]
     }
   ]
 }
