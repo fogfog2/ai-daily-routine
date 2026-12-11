@@ -244,7 +244,15 @@ grep -rln "<주제 키워드>" scripts/docs/gen_*.py
 
 ## [C] 배포
 
-### 에이전트 벤치마크 확인
+### 모델 출시·공개 벤치마크 확인
+
+뉴스 수집 회차마다 OpenAI·Anthropic·Google DeepMind와 주요 공개 모델의 공식 릴리스·모델 카드·시스템 카드를 확인한다. 직전 성공 확인 이후 새 모델 또는 주요 모델 버전이 공개되거나, 기존 모델의 의미 있는 신규 공개 평가가 있으면 벤치마크를 갱신한다. 단순 CLI·SDK 패치나 모델 점수가 바뀌지 않은 재확인은 배포를 유발하지 않는다.
+
+`benchmarks.json`의 `release_comparisons`에 발표별 고유 ID, 실제 발표일·확인일, 공급사 공식 발표(`official`) 또는 독립 평가(`independent`), 원문 HTTPS 링크, 모델 목록, 평가명과 버전, 평가 조건, 점수와 작업당 USD를 추가한다. 동일 평가·버전·하네스의 원자료끼리만 한 표에 넣고, effort·fallback이 없으면 확인되지 않았다고 표시한다. 미공개 점수·비용은 `null`이다. 발표는 확인되지만 점수표가 없으면 RUNLOG에 대기 사유를 남겨 다음 실행에서 다시 확인한다. 공식 발표와 독립 공개 측정값은 별도 묶음으로 보존한다. 이 섹션의 갱신으로 기존 AA 스냅샷의 `as_of`를 바꾸지 않는다.
+
+`python3 scripts/build-benchmarks.py`로 검증하고 공개 `data/benchmarks.json`을 원본과 동기화한다. 배포 후 `benchmarks.html`과 공개 JSON의 해당 항목을 확인한다. 새 자료가 없거나 원문에 접근하지 못하면 기존 비교표를 보존하고, 차이를 RUNLOG에 기록한다.
+
+#### 기존 동일 AA effort 비교
 
 Claude·Codex 모델 선택을 돕는 비교를 우선한다. `scripts/refresh-benchmarks.py`로
 Artificial Analysis의 공개 모델 페이지를 확인한다. Astra·Sol(6.1 포함)·Luna와

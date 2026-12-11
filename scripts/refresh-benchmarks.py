@@ -128,6 +128,8 @@ def main():
                             'source': 'https://artificialanalysis.ai/evaluations/' + d[3] if d[3] else 'https://artificialanalysis.ai/models',
                             'methodology': METHOD, 'direction': 'higher', 'status': 'under-review' if d[0] == 'scicode' else 'published'} for d in DEFINITIONS],
             'results': rows, 'historical': historical, 'history': history}
+    if 'release_comparisons' in previous:
+        data['release_comparisons'] = previous['release_comparisons']
     spec = importlib.util.spec_from_file_location('build_benchmarks', ROOT / 'scripts/build-benchmarks.py')
     module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
     module.validate(data)

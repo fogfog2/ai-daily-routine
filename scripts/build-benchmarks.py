@@ -75,6 +75,33 @@ def validate(data):
         raise ValueError('missing model/effort configuration; represent unpublished results with null')
     for row in data['history']:
         date(row['date'])
+    releases = data.get('release_comparisons', [])
+    unique(releases)
+    for entry in releases:
+        date(entry['date']); date(entry['observed']); https(entry['source'])
+        if entry['observed'] < entry['date'] or entry['kind'] not in ('official', 'independent'):
+            raise ValueError('invalid release comparison provenance')
+        if not all(isinstance(entry[key], str) and entry[key].strip() for key in ('title', 'publisher', 'conditions')):
+            raise ValueError('release title, publisher and conditions required')
+        names = entry['models']
+        if not names or len(set(names)) != len(names) or not all(isinstance(name, str) and name.strip() for name in names):
+            raise ValueError('unique model labels required')
+        if not entry['metrics']:
+            raise ValueError('release comparison needs metrics')
+        for metric in entry['metrics']:
+            unit = metric['unit']
+            if not metric['name'] or unit not in ('%', 'Elo', '점') or len(metric['values']) != len(names):
+                raise ValueError('metric labels, units and model columns must match')
+            for value in metric['values']:
+                score, cost = value['score'], value['cost']
+                if score is not None:
+                    number(score)
+                    if score < 0 or (unit == '%' and score > 100):
+                        raise ValueError('invalid release score')
+                if cost is not None:
+                    number(cost)
+                    if cost < 0 or score is None:
+                        raise ValueError('invalid release cost')
     return data
 
 

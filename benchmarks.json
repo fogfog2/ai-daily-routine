@@ -222,7 +222,7 @@
           "cost": 1.696319
         },
         "context": {
-          "score": 80.0,
+          "score": 80,
           "cost": 0.950098
         },
         "scicode": {
@@ -318,11 +318,11 @@
           "cost": 2.432198
         },
         "pdf": {
-          "score": 31.0,
+          "score": 31,
           "cost": 1.794824
         },
         "context": {
-          "score": 80.0,
+          "score": 80,
           "cost": 0.959718
         },
         "scicode": {
@@ -372,7 +372,7 @@
           "cost": 1.912723
         },
         "context": {
-          "score": 80.0,
+          "score": 80,
           "cost": 0.96991
         },
         "scicode": {
@@ -418,7 +418,7 @@
           "cost": 4.529484
         },
         "pdf": {
-          "score": 31.0,
+          "score": 31,
           "cost": 2.075821
         },
         "context": {
@@ -468,11 +468,11 @@
           "cost": 0.104992
         },
         "pdf": {
-          "score": 27.0,
+          "score": 27,
           "cost": 0.33414
         },
         "context": {
-          "score": 84.0,
+          "score": 84,
           "cost": 0.189928
         },
         "scicode": {
@@ -518,7 +518,7 @@
           "cost": 0.231161
         },
         "pdf": {
-          "score": 30.0,
+          "score": 30,
           "cost": 0.337478
         },
         "context": {
@@ -568,7 +568,7 @@
           "cost": 0.427735
         },
         "pdf": {
-          "score": 32.0,
+          "score": 32,
           "cost": 0.349401
         },
         "context": {
@@ -668,11 +668,11 @@
           "cost": 0.893514
         },
         "pdf": {
-          "score": 31.0,
+          "score": 31,
           "cost": 0.419866
         },
         "context": {
-          "score": 83.0,
+          "score": 83,
           "cost": 0.199403
         },
         "scicode": {
@@ -902,7 +902,7 @@
           "cost": 4.003379
         },
         "science": {
-          "score": 30.0,
+          "score": 30,
           "cost": null
         },
         "automation": {
@@ -968,11 +968,11 @@
           "cost": 0.003793
         },
         "pdf": {
-          "score": 9.0,
+          "score": 9,
           "cost": 0.016602
         },
         "context": {
-          "score": 74.0,
+          "score": 74,
           "cost": 0.009561
         },
         "scicode": {
@@ -1122,7 +1122,7 @@
           "cost": 0.020664
         },
         "context": {
-          "score": 80.0,
+          "score": 80,
           "cost": 0.009817
         },
         "scicode": {
@@ -1218,7 +1218,7 @@
           "cost": 1.426701
         },
         "pdf": {
-          "score": 28.0,
+          "score": 28,
           "cost": 1.923303
         },
         "context": {
@@ -1372,7 +1372,7 @@
           "cost": 2.322967
         },
         "context": {
-          "score": 83.0,
+          "score": 83,
           "cost": 1.507818
         },
         "scicode": {
@@ -1718,11 +1718,11 @@
           "cost": 0.215196
         },
         "pdf": {
-          "score": 16.0,
+          "score": 16,
           "cost": 0.372314
         },
         "context": {
-          "score": 76.0,
+          "score": 76,
           "cost": 0.291432
         },
         "scicode": {
@@ -1822,7 +1822,7 @@
           "cost": 0.408601
         },
         "context": {
-          "score": 78.0,
+          "score": 78,
           "cost": 0.293917
         },
         "scicode": {
@@ -1880,7 +1880,7 @@
           "cost": 0.023655
         },
         "hle": {
-          "score": 50.0,
+          "score": 50,
           "cost": 0.117868
         },
         "index": {
@@ -2018,11 +2018,11 @@
           "cost": 1.364099
         },
         "pdf": {
-          "score": 20.0,
+          "score": 20,
           "cost": 0.992972
         },
         "context": {
-          "score": 82.0,
+          "score": 82,
           "cost": 0.737751
         },
         "scicode": {
@@ -2072,7 +2072,7 @@
           "cost": 1.034675
         },
         "context": {
-          "score": 79.0,
+          "score": 79,
           "cost": 0.745553
         },
         "scicode": {
@@ -2118,7 +2118,7 @@
           "cost": 4.962977
         },
         "pdf": {
-          "score": 21.0,
+          "score": 21,
           "cost": 1.047183
         },
         "context": {
@@ -2422,7 +2422,7 @@
           "cost": 0.615306
         },
         "context": {
-          "score": 82.0,
+          "score": 82,
           "cost": 0.36794
         },
         "scicode": {
@@ -2490,6 +2490,136 @@
     {
       "date": "2026-10-06",
       "summary": "Claude·Codex 9개 모델 계열 × 5개 effort의 AA 공개 결과를 확인. 벤치마크별 점수·API 작업당 비용·fallback 조건을 기록."
+    }
+  ],
+  "release_comparisons": [
+    {
+      "id": "openai-gpt-6-3-astra-2026-12-11",
+      "date": "2026-12-11",
+      "observed": "2026-12-11",
+      "title": "GPT-6.3 Astra 발표 비교",
+      "publisher": "OpenAI",
+      "kind": "official",
+      "source": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "conditions": "OpenAI 발표 본문의 비교표를 옮겼습니다. 표에서 모델별 effort가 명시되지 않아 동일 effort로 가정하지 않습니다. 작업당 비용은 USD이며 구독료가 아닙니다. 독립 AA 표와 버전·설정이 다른 결과를 합치지 않습니다.",
+      "models": [
+        "GPT-6.3 Astra",
+        "Claude Opus 5.5",
+        "Claude Fable 5.2",
+        "Gemini 4 Neon"
+      ],
+      "metrics": [
+        {
+          "name": "Terminal-Bench 4.1",
+          "unit": "%",
+          "values": [
+            {
+              "score": 67.3,
+              "cost": 4.4
+            },
+            {
+              "score": 65.8,
+              "cost": 14.3
+            },
+            {
+              "score": 65.8,
+              "cost": 49.98
+            },
+            {
+              "score": 61.2,
+              "cost": 5.82
+            }
+          ]
+        },
+        {
+          "name": "FrontierCode-AA 2.0",
+          "unit": "%",
+          "values": [
+            {
+              "score": 48.4,
+              "cost": 7.78
+            },
+            {
+              "score": 46.9,
+              "cost": 13.46
+            },
+            {
+              "score": 48.8,
+              "cost": 43.37
+            },
+            {
+              "score": 44.4,
+              "cost": 8.65
+            }
+          ]
+        },
+        {
+          "name": "AA Intelligence Index v5.0.2",
+          "unit": "점",
+          "values": [
+            {
+              "score": 64,
+              "cost": 6.13
+            },
+            {
+              "score": 59.1,
+              "cost": 10.04
+            },
+            {
+              "score": 64.8,
+              "cost": 26.54
+            },
+            {
+              "score": 61.5,
+              "cost": 6.44
+            }
+          ]
+        },
+        {
+          "name": "Terminal-Bench-Science 0.1",
+          "unit": "%",
+          "values": [
+            {
+              "score": 78.9,
+              "cost": 10.28
+            },
+            {
+              "score": 63.3,
+              "cost": 23.21
+            },
+            {
+              "score": 74.6,
+              "cost": null
+            },
+            {
+              "score": 70.5,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "Vals Code Migration v1.1",
+          "unit": "%",
+          "values": [
+            {
+              "score": 89.6,
+              "cost": 46.77
+            },
+            {
+              "score": 80.5,
+              "cost": 72.3
+            },
+            {
+              "score": 85.8,
+              "cost": 68.68
+            },
+            {
+              "score": 75.8,
+              "cost": 18.09
+            }
+          ]
+        }
+      ]
     }
   ]
 }
