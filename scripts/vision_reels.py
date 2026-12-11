@@ -169,54 +169,67 @@ def preview(item):
     return item["file"][:-4] + ".preview.jpg" if item.get("preview") else ""
 
 
+def candidate_panel(item):
+    title = escape(item["topic"] + " · " + item["title"])
+    path = item["file"]
+    revision = "?v=" + quote(item["revision"], safe="") if item.get("revision") else ""
+    poster = f' data-poster="../media/vision/{escape(preview(item))}"' if preview(item) else ""
+    kind = item.get("kind", "lab")
+    label = {"example": "짧은 예시", "lesson": "개념 해설", "lab": "제작 실험"}[kind]
+    if item.get("duration"):
+        label += " · " + item["duration"]
+    track = ""
+    links = '<a href="../videos.html">영상 보관함</a>'
+    if item.get("transcript"):
+        folder = "../media/vision/" + escape(path.rsplit("/", 1)[0])
+        track = f'<track kind="captions" src="{folder}/ko.vtt" srclang="ko" label="한국어">'
+        links += f'<a href="{folder}/script.txt">시간표와 전체 대본</a>'
+    return f'''<details class="vision-reel vr-candidate" id="{candidate_anchor(item)}">
+  <summary><span>{title}</span><small>{escape(label)}</small></summary><div class="vr-content">
+  <p><strong>제작 방식</strong> · {escape(item["method"])}</p>
+  <video controls playsinline preload="none"{poster} src="../media/vision/{escape(path + revision)}" aria-label="{title}">{track}</video>
+  {vote_controls(path)}<div class="vr-links">{links}</div></div></details>'''
+
+
 def candidate_panels(slug):
     items = CANDIDATES.get(slug, [])
-    if not items:
+    examples = [candidate_panel(i) for i in items if i.get("kind") == "example"]
+    lab = [candidate_panel(i) for i in items if i.get("kind", "lab") == "lab"]
+    panels = "".join(examples)
+    if lab:
+        panels += f'<details class="vr-collection"><summary>제작 실험 {len(lab)}개 보기</summary>{"".join(lab)}</details>'
+    if not panels:
         return ""
-    by_file = {item["file"]: item for item in items}
-    voice_links = {}
-    for current in items:
-        if previous_path := current.get("previousVoice"):
-            previous = by_file[previous_path]
-            voice_links[current["file"]] = f'<p class="vr-links"><a href="#{candidate_anchor(previous)}">같은 영상의 이전 음성 듣기</a></p>'
-            voice_links[previous_path] = f'<p class="vr-links"><a href="#{candidate_anchor(current)}">같은 영상의 본편 음성 듣기</a></p>'
-    panels = []
-    for item in items:
-        title = escape(item["topic"] + " · " + item["title"])
-        path = item["file"]
-        revision = "?v=" + quote(item["revision"], safe="") if item.get("revision") else ""
-        poster = f' data-poster="../media/vision/{escape(preview(item))}"' if preview(item) else ""
-        panels.append(f'''<details class="vision-reel vr-candidate" id="{candidate_anchor(item)}">
-  <summary>{title}</summary><div class="vr-content">
-  <p><strong>제작 방식</strong> · {escape(item["method"])}</p>
-  <video controls playsinline preload="none"{poster} src="../media/vision/{escape(path + revision)}" aria-label="{title}"></video>
-  {vote_controls(path)}{voice_links.get(path, "")}</div></details>''')
     anchor = "video-candidates" if slug in EPISODES else "video-explainer"
-    return f'''<details class="vr-collection" id="{anchor}"><summary>영상 후보 {len(items)}개 비교하기</summary>
-  <p><a href="../videos.html">영상 보관함에서 내 평가 보기</a></p>{"".join(panels)}</details>'''
+    return f'<div id="{anchor}">{panels}</div>'
 
 
 def gallery_html():
     cards = []
 
-    def card(slug, anchor, topic, title, method, path, poster):
+    def card(slug, anchor, topic, title, method, path, poster, kind="lesson", duration=""):
         link = f"docs/{escape(slug)}.html#{anchor}"
         thumb = (f'<img loading="lazy" decoding="async" src="media/vision/{escape(poster)}" alt="">' if poster else "")
-        return f'''<article class="video-card"><a class="video-thumb" href="{link}" tabindex="-1" aria-hidden="true">{thumb}</a>
-          <small>{escape(topic)}</small><h2><a href="{link}">{escape(title)}</a></h2>
+        caption = topic + (" · " + duration if duration else "")
+        return f'''<article class="video-card" data-kind="{kind}"{"" if kind == "lesson" else " hidden"}><a class="video-thumb" href="{link}" tabindex="-1" aria-hidden="true">{thumb}</a>
+          <small>{escape(caption)}</small><h2><a href="{link}">{escape(title)}</a></h2>
           <p>{escape(method)}</p>{vote_controls(path)}</article>'''
 
     candidates = [item for group in CANDIDATES.values() for item in group]
-    # Put each preview pair together in production order.
-    candidates.sort(key=lambda item: (0, item["title"][:2]) if item["file"].startswith("planned-candidates/") else (1, ""))
-    for item in candidates:
-        cards.append(card(item["document"], candidate_anchor(item), item["topic"], item["title"],
-                          item["method"], item["file"], preview(item)))
+    def candidate_card(item):
+        return card(item["document"], candidate_anchor(item), item["topic"], item["title"],
+                    item["method"], item["file"], preview(item), item.get("kind", "lab"), item.get("duration", ""))
+
+    cards.extend(candidate_card(item) for item in candidates if item.get("kind") == "lesson")
     for slug, entries in EPISODES.items():
         for index, (episode, topic, *_) in enumerate(entries):
             spec = json.loads((STUDIO / f"{episode}.json").read_text("utf-8"))
             anchor = "video-explainer" if index == 0 else f"video-{episode}"
-            cards.append(card(slug, anchor, topic, spec["title"], ORIGINAL_METHOD, f"{episode}/video.mp4", f"{episode}/poster.jpg"))
+            seconds = sum(scene["seconds"] for scene in spec["scenes"])
+            cards.append(card(slug, anchor, topic, spec["title"], ORIGINAL_METHOD, f"{episode}/video.mp4",
+                              f"{episode}/poster.jpg", duration=f"{seconds // 60}분 {seconds % 60:02}초"))
+    for kind in ("example", "lab"):
+        cards.extend(candidate_card(item) for item in candidates if item.get("kind", "lab") == kind)
     template = (STUDIO / "candidates/gallery.html").read_text("utf-8")
     return template.replace("<!-- video-cards -->", "\n".join(cards))
 
@@ -274,9 +287,11 @@ def insert(html, slug):
     panels = "\n".join(
         panel_html(entry, index) for index, entry in enumerate(EPISODES.get(slug, []))
     )
+    lessons = [candidate_panel(item) for item in CANDIDATES.get(slug, []) if item.get("kind") == "lesson"]
+    panels = "\n".join([*lessons, panels])
     panel = f"""{START}
 <link rel="stylesheet" href="../vision-reels.css?v=3">
-<script src="../vision-reels.js?v=3" defer></script>
+<script src="../vision-reels.js?v=4" defer></script>
 {panels}
 {candidate_panels(slug)}
 {END}

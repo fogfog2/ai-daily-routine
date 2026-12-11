@@ -32,13 +32,17 @@ class VisionReelsTest(unittest.TestCase):
     def test_unpublished_article(self):
         self.assertEqual(insert(ARTICLE, "embeddings"), ARTICLE)
 
-    def test_previews_have_spoken_copy_for_each_condition(self):
+    def test_previews_have_one_edition_and_spoken_copy_for_each_condition(self):
         scripts = json.loads((STUDIO / "candidates/narration-ko.json").read_text("utf-8"))
+        selected = set()
         for path in registered:
             if not path.startswith("planned-candidates/"):
                 continue
             episode = path.split("/")[1]
             with self.subTest(episode=episode):
+                self.assertNotIn(episode, selected)
+                self.assertIn(Path(path).name, ("step.mp4", "compare.mp4"))
+                selected.add(episode)
                 self.assertEqual(len(scripts[episode]), 2)
                 for sentences in scripts[episode]:
                     self.assertTrue(sentences and all(s.strip() for s in sentences))
@@ -50,15 +54,9 @@ class VisionReelsTest(unittest.TestCase):
         for slug, candidates in CANDIDATES.items():
             article = insert(ARTICLE, slug)
             self.assertEqual(insert(article, slug), article)
-            by_file = {item["file"]: item for item in candidates}
             for item in candidates:
                 with self.subTest(path=item["file"]):
                     group = f'data-video-id="{item["file"]}"'
                     self.assertEqual(article.count(group), 1)
                     self.assertEqual(gallery.count(group), 1)
                     self.assertIn(f'docs/{slug}.html#{candidate_anchor(item)}', gallery)
-                    if "previousVoice" in item:
-                        old = by_file[item["previousVoice"]]
-                        for source, target in ((item, old), (old, item)):
-                            panel = article.split(f'id="{candidate_anchor(source)}"', 1)[1].split("</details>", 1)[0]
-                            self.assertIn(f'href="#{candidate_anchor(target)}"', panel)

@@ -1,5 +1,16 @@
 [
   {
+    "document": "vision-transformer",
+    "topic": "Vision Transformer",
+    "file": "vit-overview/overview.mp4",
+    "title": "사진 조각의 자리만 바꾸면 고양이를 알아볼까?",
+    "method": "고양이 사진과 조각을 섞은 사진을 ViT-B/16으로 분류했습니다. 실제 어텐션 지도와 예측 확률을 Supertonic 3 한국어 F2 해설에 맞춰 보여줍니다.",
+    "kind": "lesson",
+    "duration": "2분 43초",
+    "preview": true,
+    "transcript": true
+  },
+  {
     "document": "super-resolution",
     "topic": "모바일 INT8 초해상도",
     "file": "sr-weave-test/compare.mp4",
@@ -402,793 +413,221 @@
   {
     "document": "cnn-basics",
     "topic": "CNN 합성곱",
-    "file": "planned-candidates/conv-filter-pair/compare.mp4",
-    "title": "34편 미리보기 · 동시 비교",
-    "method": "두 조건의 도식을 한 화면에 놓았습니다. Supertonic 3 F2로 두 필터가 같은 칸에서 보이는 반응을 설명합니다.",
-    "preview": true,
-    "revision": "f2-1",
-    "previousVoice": "planned-candidates/conv-filter-pair/compare-heami.mp4"
-  },
-  {
-    "document": "cnn-basics",
-    "topic": "CNN 합성곱",
     "file": "planned-candidates/conv-filter-pair/step.mp4",
-    "title": "34편 미리보기 · 순차 해설",
+    "title": "같은 사진을 두 필터가 다르게 읽는 이유",
     "method": "한국어 해설에 맞춰 조건별 도식을 차례로 보여줍니다. Supertonic 3 F2로 두 필터가 같은 칸에서 보이는 반응을 설명합니다.",
     "preview": true,
     "revision": "f2-1",
-    "previousVoice": "planned-candidates/conv-filter-pair/step-heami.mp4"
-  },
-  {
-    "document": "cnn-basics",
-    "topic": "CNN 합성곱",
-    "file": "planned-candidates/conv-filter-pair/compare-heami.mp4",
-    "title": "34편 이전 음성 · 동시 비교",
-    "method": "두 조건을 한 화면에 놓고 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
-  },
-  {
-    "document": "cnn-basics",
-    "topic": "CNN 합성곱",
-    "file": "planned-candidates/conv-filter-pair/step-heami.mp4",
-    "title": "34편 이전 음성 · 순차 해설",
-    "method": "조건별 도식을 차례로 보여주며 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
+    "kind": "example"
   },
   {
     "document": "normalization",
     "topic": "BatchNorm 폴딩",
     "file": "planned-candidates/batchnorm-fold/compare.mp4",
-    "title": "35편 미리보기 · 동시 비교",
+    "title": "정규화 층을 합성곱에 접어 넣을 수 있을까?",
     "method": "두 조건의 도식을 한 화면에 놓았습니다. Supertonic 3 F2로 배치 정규화를 합성곱에 합치기 전후의 출력을 설명합니다.",
     "preview": true,
     "revision": "f2-1",
-    "previousVoice": "planned-candidates/batchnorm-fold/compare-heami.mp4"
-  },
-  {
-    "document": "normalization",
-    "topic": "BatchNorm 폴딩",
-    "file": "planned-candidates/batchnorm-fold/step.mp4",
-    "title": "35편 미리보기 · 순차 해설",
-    "method": "한국어 해설에 맞춰 조건별 도식을 차례로 보여줍니다. Supertonic 3 F2로 배치 정규화를 합성곱에 합치기 전후의 출력을 설명합니다.",
-    "preview": true,
-    "revision": "f2-1",
-    "previousVoice": "planned-candidates/batchnorm-fold/step-heami.mp4"
-  },
-  {
-    "document": "normalization",
-    "topic": "BatchNorm 폴딩",
-    "file": "planned-candidates/batchnorm-fold/compare-heami.mp4",
-    "title": "35편 이전 음성 · 동시 비교",
-    "method": "두 조건을 한 화면에 놓고 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
-  },
-  {
-    "document": "normalization",
-    "topic": "BatchNorm 폴딩",
-    "file": "planned-candidates/batchnorm-fold/step-heami.mp4",
-    "title": "35편 이전 음성 · 순차 해설",
-    "method": "조건별 도식을 차례로 보여주며 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
-  },
-  {
-    "document": "u-net-encoder-decoder",
-    "topic": "U-Net 가로 연결",
-    "file": "planned-candidates/unet-skip-detail/compare.mp4",
-    "title": "36편 미리보기 · 동시 비교",
-    "method": "두 조건의 도식을 한 화면에 놓았습니다. Supertonic 3 F2로 크기를 줄인 뒤에도 선의 위치를 구별할 수 있는 조건을 설명합니다.",
-    "preview": true,
-    "revision": "f2-1",
-    "previousVoice": "planned-candidates/unet-skip-detail/compare-heami.mp4"
+    "kind": "example"
   },
   {
     "document": "u-net-encoder-decoder",
     "topic": "U-Net 가로 연결",
     "file": "planned-candidates/unet-skip-detail/step.mp4",
-    "title": "36편 미리보기 · 순차 해설",
+    "title": "한 칸 옆의 경계는 어디로 사라졌을까?",
     "method": "한국어 해설에 맞춰 조건별 도식을 차례로 보여줍니다. Supertonic 3 F2로 크기를 줄인 뒤에도 선의 위치를 구별할 수 있는 조건을 설명합니다.",
     "preview": true,
     "revision": "f2-1",
-    "previousVoice": "planned-candidates/unet-skip-detail/step-heami.mp4"
-  },
-  {
-    "document": "u-net-encoder-decoder",
-    "topic": "U-Net 가로 연결",
-    "file": "planned-candidates/unet-skip-detail/compare-heami.mp4",
-    "title": "36편 이전 음성 · 동시 비교",
-    "method": "두 조건을 한 화면에 놓고 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
-  },
-  {
-    "document": "u-net-encoder-decoder",
-    "topic": "U-Net 가로 연결",
-    "file": "planned-candidates/unet-skip-detail/step-heami.mp4",
-    "title": "36편 이전 음성 · 순차 해설",
-    "method": "조건별 도식을 차례로 보여주며 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
+    "kind": "example"
   },
   {
     "document": "quantization",
     "topic": "채널별 INT8",
     "file": "planned-candidates/int8-channel-scale/compare.mp4",
-    "title": "37편 미리보기 · 동시 비교",
+    "title": "작은 필터 값은 왜 0이 될까?",
     "method": "두 조건의 도식을 한 화면에 놓았습니다. Supertonic 3 F2로 같은 가중치를 공통 눈금과 채널별 눈금으로 복원한 결과를 설명합니다.",
     "preview": true,
     "revision": "f2-1",
-    "previousVoice": "planned-candidates/int8-channel-scale/compare-heami.mp4"
-  },
-  {
-    "document": "quantization",
-    "topic": "채널별 INT8",
-    "file": "planned-candidates/int8-channel-scale/step.mp4",
-    "title": "37편 미리보기 · 순차 해설",
-    "method": "한국어 해설에 맞춰 조건별 도식을 차례로 보여줍니다. Supertonic 3 F2로 같은 가중치를 공통 눈금과 채널별 눈금으로 복원한 결과를 설명합니다.",
-    "preview": true,
-    "revision": "f2-1",
-    "previousVoice": "planned-candidates/int8-channel-scale/step-heami.mp4"
-  },
-  {
-    "document": "quantization",
-    "topic": "채널별 INT8",
-    "file": "planned-candidates/int8-channel-scale/compare-heami.mp4",
-    "title": "37편 이전 음성 · 동시 비교",
-    "method": "두 조건을 한 화면에 놓고 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
-  },
-  {
-    "document": "quantization",
-    "topic": "채널별 INT8",
-    "file": "planned-candidates/int8-channel-scale/step-heami.mp4",
-    "title": "37편 이전 음성 · 순차 해설",
-    "method": "조건별 도식을 차례로 보여주며 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
+    "kind": "example"
   },
   {
     "document": "calibration",
     "topic": "활성값 캘리브레이션",
     "file": "planned-candidates/activation-range-tail/compare.mp4",
-    "title": "38편 미리보기 · 동시 비교",
+    "title": "드문 큰 값을 살릴 때 어떤 정밀도를 쓸까?",
     "method": "두 조건의 도식을 한 화면에 놓았습니다. Supertonic 3 F2로 양자화 범위를 바꿀 때 작은 값과 큰 값에 생기는 오차를 설명합니다.",
     "preview": true,
     "revision": "f2-1",
-    "previousVoice": "planned-candidates/activation-range-tail/compare-heami.mp4"
-  },
-  {
-    "document": "calibration",
-    "topic": "활성값 캘리브레이션",
-    "file": "planned-candidates/activation-range-tail/step.mp4",
-    "title": "38편 미리보기 · 순차 해설",
-    "method": "한국어 해설에 맞춰 조건별 도식을 차례로 보여줍니다. Supertonic 3 F2로 양자화 범위를 바꿀 때 작은 값과 큰 값에 생기는 오차를 설명합니다.",
-    "preview": true,
-    "revision": "f2-1",
-    "previousVoice": "planned-candidates/activation-range-tail/step-heami.mp4"
-  },
-  {
-    "document": "calibration",
-    "topic": "활성값 캘리브레이션",
-    "file": "planned-candidates/activation-range-tail/compare-heami.mp4",
-    "title": "38편 이전 음성 · 동시 비교",
-    "method": "두 조건을 한 화면에 놓고 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
-  },
-  {
-    "document": "calibration",
-    "topic": "활성값 캘리브레이션",
-    "file": "planned-candidates/activation-range-tail/step-heami.mp4",
-    "title": "38편 이전 음성 · 순차 해설",
-    "method": "조건별 도식을 차례로 보여주며 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
+    "kind": "example"
   },
   {
     "document": "qat",
     "topic": "양자화 인식 학습",
     "file": "planned-candidates/qat-rounding-step/compare.mp4",
-    "title": "39편 미리보기 · 동시 비교",
+    "title": "반올림 계단에서 가중치는 어떻게 움직일까?",
     "method": "두 조건의 도식을 한 화면에 놓았습니다. Supertonic 3 F2로 가중치를 갱신하기 전후의 반올림 결과를 설명합니다.",
     "preview": true,
     "revision": "f2-1",
-    "previousVoice": "planned-candidates/qat-rounding-step/compare-heami.mp4"
-  },
-  {
-    "document": "qat",
-    "topic": "양자화 인식 학습",
-    "file": "planned-candidates/qat-rounding-step/step.mp4",
-    "title": "39편 미리보기 · 순차 해설",
-    "method": "한국어 해설에 맞춰 조건별 도식을 차례로 보여줍니다. Supertonic 3 F2로 가중치를 갱신하기 전후의 반올림 결과를 설명합니다.",
-    "preview": true,
-    "revision": "f2-1",
-    "previousVoice": "planned-candidates/qat-rounding-step/step-heami.mp4"
-  },
-  {
-    "document": "qat",
-    "topic": "양자화 인식 학습",
-    "file": "planned-candidates/qat-rounding-step/compare-heami.mp4",
-    "title": "39편 이전 음성 · 동시 비교",
-    "method": "두 조건을 한 화면에 놓고 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
-  },
-  {
-    "document": "qat",
-    "topic": "양자화 인식 학습",
-    "file": "planned-candidates/qat-rounding-step/step-heami.mp4",
-    "title": "39편 이전 음성 · 순차 해설",
-    "method": "조건별 도식을 차례로 보여주며 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
+    "kind": "example"
   },
   {
     "document": "knowledge-distillation",
     "topic": "지식 증류",
     "file": "planned-candidates/distill-temperature/compare.mp4",
-    "title": "40편 미리보기 · 동시 비교",
+    "title": "교사가 틀린 답에 준 점수까지 보는 이유",
     "method": "두 조건의 도식을 한 화면에 놓았습니다. Supertonic 3 F2로 온도를 올릴 때 세 클래스의 확률이 달라지는 과정을 설명합니다.",
     "preview": true,
     "revision": "f2-1",
-    "previousVoice": "planned-candidates/distill-temperature/compare-heami.mp4"
-  },
-  {
-    "document": "knowledge-distillation",
-    "topic": "지식 증류",
-    "file": "planned-candidates/distill-temperature/step.mp4",
-    "title": "40편 미리보기 · 순차 해설",
-    "method": "한국어 해설에 맞춰 조건별 도식을 차례로 보여줍니다. Supertonic 3 F2로 온도를 올릴 때 세 클래스의 확률이 달라지는 과정을 설명합니다.",
-    "preview": true,
-    "revision": "f2-1",
-    "previousVoice": "planned-candidates/distill-temperature/step-heami.mp4"
-  },
-  {
-    "document": "knowledge-distillation",
-    "topic": "지식 증류",
-    "file": "planned-candidates/distill-temperature/compare-heami.mp4",
-    "title": "40편 이전 음성 · 동시 비교",
-    "method": "두 조건을 한 화면에 놓고 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
-  },
-  {
-    "document": "knowledge-distillation",
-    "topic": "지식 증류",
-    "file": "planned-candidates/distill-temperature/step-heami.mp4",
-    "title": "40편 이전 음성 · 순차 해설",
-    "method": "조건별 도식을 차례로 보여주며 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
+    "kind": "example"
   },
   {
     "document": "metric-learning",
     "topic": "트리플릿 손실",
     "file": "planned-candidates/triplet-margin/compare.mp4",
-    "title": "41편 미리보기 · 동시 비교",
+    "title": "더 가까운 오답이 학습을 깨우는 이유",
     "method": "두 조건의 도식을 한 화면에 놓았습니다. Supertonic 3 F2로 두 상품 사이의 거리 차이에 따라 남는 손실을 설명합니다.",
     "preview": true,
     "revision": "f2-1",
-    "previousVoice": "planned-candidates/triplet-margin/compare-heami.mp4"
-  },
-  {
-    "document": "metric-learning",
-    "topic": "트리플릿 손실",
-    "file": "planned-candidates/triplet-margin/step.mp4",
-    "title": "41편 미리보기 · 순차 해설",
-    "method": "한국어 해설에 맞춰 조건별 도식을 차례로 보여줍니다. Supertonic 3 F2로 두 상품 사이의 거리 차이에 따라 남는 손실을 설명합니다.",
-    "preview": true,
-    "revision": "f2-1",
-    "previousVoice": "planned-candidates/triplet-margin/step-heami.mp4"
-  },
-  {
-    "document": "metric-learning",
-    "topic": "트리플릿 손실",
-    "file": "planned-candidates/triplet-margin/compare-heami.mp4",
-    "title": "41편 이전 음성 · 동시 비교",
-    "method": "두 조건을 한 화면에 놓고 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
-  },
-  {
-    "document": "metric-learning",
-    "topic": "트리플릿 손실",
-    "file": "planned-candidates/triplet-margin/step-heami.mp4",
-    "title": "41편 이전 음성 · 순차 해설",
-    "method": "조건별 도식을 차례로 보여주며 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
+    "kind": "example"
   },
   {
     "document": "vector-search",
     "topic": "IVF 벡터 검색",
     "file": "planned-candidates/ivf-probes/compare.mp4",
-    "title": "42편 미리보기 · 동시 비교",
+    "title": "가장 가까운 상품이 옆 목록에 있다면?",
     "method": "두 조건의 도식을 한 화면에 놓았습니다. Supertonic 3 F2로 살펴보는 구역 수에 따른 후보 수와 검색 결과를 설명합니다.",
     "preview": true,
     "revision": "f2-1",
-    "previousVoice": "planned-candidates/ivf-probes/compare-heami.mp4"
-  },
-  {
-    "document": "vector-search",
-    "topic": "IVF 벡터 검색",
-    "file": "planned-candidates/ivf-probes/step.mp4",
-    "title": "42편 미리보기 · 순차 해설",
-    "method": "한국어 해설에 맞춰 조건별 도식을 차례로 보여줍니다. Supertonic 3 F2로 살펴보는 구역 수에 따른 후보 수와 검색 결과를 설명합니다.",
-    "preview": true,
-    "revision": "f2-1",
-    "previousVoice": "planned-candidates/ivf-probes/step-heami.mp4"
-  },
-  {
-    "document": "vector-search",
-    "topic": "IVF 벡터 검색",
-    "file": "planned-candidates/ivf-probes/compare-heami.mp4",
-    "title": "42편 이전 음성 · 동시 비교",
-    "method": "두 조건을 한 화면에 놓고 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
-  },
-  {
-    "document": "vector-search",
-    "topic": "IVF 벡터 검색",
-    "file": "planned-candidates/ivf-probes/step-heami.mp4",
-    "title": "42편 이전 음성 · 순차 해설",
-    "method": "조건별 도식을 차례로 보여주며 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
+    "kind": "example"
   },
   {
     "document": "similarity-threshold",
     "topic": "유사도 임계값",
     "file": "planned-candidates/match-threshold/compare.mp4",
-    "title": "43편 미리보기 · 동시 비교",
+    "title": "상품을 같은 것으로 인정할 기준은 어디일까?",
     "method": "두 조건의 도식을 한 화면에 놓았습니다. Supertonic 3 F2로 수락 기준을 바꿀 때 놓치는 상품과 잘못 연결하는 상품의 수를 설명합니다.",
     "preview": true,
     "revision": "f2-1",
-    "previousVoice": "planned-candidates/match-threshold/compare-heami.mp4"
-  },
-  {
-    "document": "similarity-threshold",
-    "topic": "유사도 임계값",
-    "file": "planned-candidates/match-threshold/step.mp4",
-    "title": "43편 미리보기 · 순차 해설",
-    "method": "한국어 해설에 맞춰 조건별 도식을 차례로 보여줍니다. Supertonic 3 F2로 수락 기준을 바꿀 때 놓치는 상품과 잘못 연결하는 상품의 수를 설명합니다.",
-    "preview": true,
-    "revision": "f2-1",
-    "previousVoice": "planned-candidates/match-threshold/step-heami.mp4"
-  },
-  {
-    "document": "similarity-threshold",
-    "topic": "유사도 임계값",
-    "file": "planned-candidates/match-threshold/compare-heami.mp4",
-    "title": "43편 이전 음성 · 동시 비교",
-    "method": "두 조건을 한 화면에 놓고 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
-  },
-  {
-    "document": "similarity-threshold",
-    "topic": "유사도 임계값",
-    "file": "planned-candidates/match-threshold/step-heami.mp4",
-    "title": "43편 이전 음성 · 순차 해설",
-    "method": "조건별 도식을 차례로 보여주며 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
+    "kind": "example"
   },
   {
     "document": "yolox",
     "topic": "YOLOX 분리 헤드",
     "file": "planned-candidates/yolox-head-decode/compare.mp4",
-    "title": "44편 미리보기 · 동시 비교",
+    "title": "격자 한 칸에서 검출 상자가 어떻게 나올까?",
     "method": "두 조건의 도식을 한 화면에 놓았습니다. Supertonic 3 F2로 클래스 확률과 가로 위치를 각각 바꿨을 때의 검출 결과를 설명합니다.",
     "preview": true,
     "revision": "f2-1",
-    "previousVoice": "planned-candidates/yolox-head-decode/compare-heami.mp4"
-  },
-  {
-    "document": "yolox",
-    "topic": "YOLOX 분리 헤드",
-    "file": "planned-candidates/yolox-head-decode/step.mp4",
-    "title": "44편 미리보기 · 순차 해설",
-    "method": "한국어 해설에 맞춰 조건별 도식을 차례로 보여줍니다. Supertonic 3 F2로 클래스 확률과 가로 위치를 각각 바꿨을 때의 검출 결과를 설명합니다.",
-    "preview": true,
-    "revision": "f2-1",
-    "previousVoice": "planned-candidates/yolox-head-decode/step-heami.mp4"
-  },
-  {
-    "document": "yolox",
-    "topic": "YOLOX 분리 헤드",
-    "file": "planned-candidates/yolox-head-decode/compare-heami.mp4",
-    "title": "44편 이전 음성 · 동시 비교",
-    "method": "두 조건을 한 화면에 놓고 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
-  },
-  {
-    "document": "yolox",
-    "topic": "YOLOX 분리 헤드",
-    "file": "planned-candidates/yolox-head-decode/step-heami.mp4",
-    "title": "44편 이전 음성 · 순차 해설",
-    "method": "조건별 도식을 차례로 보여주며 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
+    "kind": "example"
   },
   {
     "document": "detr-lineage",
     "topic": "DETR 헝가리안 매칭",
     "file": "planned-candidates/detr-global-matching/compare.mp4",
-    "title": "45편 미리보기 · 동시 비교",
+    "title": "가장 싼 짝부터 고르면 왜 더 비싸질까?",
     "method": "두 조건의 도식을 한 화면에 놓았습니다. Supertonic 3 F2로 후보를 배정하는 순서에 따라 달라지는 총비용을 설명합니다.",
     "preview": true,
     "revision": "f2-1",
-    "previousVoice": "planned-candidates/detr-global-matching/compare-heami.mp4"
-  },
-  {
-    "document": "detr-lineage",
-    "topic": "DETR 헝가리안 매칭",
-    "file": "planned-candidates/detr-global-matching/step.mp4",
-    "title": "45편 미리보기 · 순차 해설",
-    "method": "한국어 해설에 맞춰 조건별 도식을 차례로 보여줍니다. Supertonic 3 F2로 후보를 배정하는 순서에 따라 달라지는 총비용을 설명합니다.",
-    "preview": true,
-    "revision": "f2-1",
-    "previousVoice": "planned-candidates/detr-global-matching/step-heami.mp4"
-  },
-  {
-    "document": "detr-lineage",
-    "topic": "DETR 헝가리안 매칭",
-    "file": "planned-candidates/detr-global-matching/compare-heami.mp4",
-    "title": "45편 이전 음성 · 동시 비교",
-    "method": "두 조건을 한 화면에 놓고 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
-  },
-  {
-    "document": "detr-lineage",
-    "topic": "DETR 헝가리안 매칭",
-    "file": "planned-candidates/detr-global-matching/step-heami.mp4",
-    "title": "45편 이전 음성 · 순차 해설",
-    "method": "조건별 도식을 차례로 보여주며 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
+    "kind": "example"
   },
   {
     "document": "object-tracking",
     "topic": "ByteTrack 2단계 연결",
     "file": "planned-candidates/bytetrack-low-score/compare.mp4",
-    "title": "46편 미리보기 · 동시 비교",
+    "title": "흐릿한 검출도 이전 물체를 이어 줄까?",
     "method": "두 조건의 도식을 한 화면에 놓았습니다. Supertonic 3 F2로 낮은 점수의 검출을 다시 살펴볼 때 이어지는 트랙을 설명합니다.",
     "preview": true,
     "revision": "f2-1",
-    "previousVoice": "planned-candidates/bytetrack-low-score/compare-heami.mp4"
-  },
-  {
-    "document": "object-tracking",
-    "topic": "ByteTrack 2단계 연결",
-    "file": "planned-candidates/bytetrack-low-score/step.mp4",
-    "title": "46편 미리보기 · 순차 해설",
-    "method": "한국어 해설에 맞춰 조건별 도식을 차례로 보여줍니다. Supertonic 3 F2로 낮은 점수의 검출을 다시 살펴볼 때 이어지는 트랙을 설명합니다.",
-    "preview": true,
-    "revision": "f2-1",
-    "previousVoice": "planned-candidates/bytetrack-low-score/step-heami.mp4"
-  },
-  {
-    "document": "object-tracking",
-    "topic": "ByteTrack 2단계 연결",
-    "file": "planned-candidates/bytetrack-low-score/compare-heami.mp4",
-    "title": "46편 이전 음성 · 동시 비교",
-    "method": "두 조건을 한 화면에 놓고 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
-  },
-  {
-    "document": "object-tracking",
-    "topic": "ByteTrack 2단계 연결",
-    "file": "planned-candidates/bytetrack-low-score/step-heami.mp4",
-    "title": "46편 이전 음성 · 순차 해설",
-    "method": "조건별 도식을 차례로 보여주며 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
-  },
-  {
-    "document": "segmentation",
-    "topic": "의미·인스턴스·파놉틱 분할",
-    "file": "planned-candidates/panoptic-pixel-ids/compare.mp4",
-    "title": "47편 미리보기 · 동시 비교",
-    "method": "두 조건의 도식을 한 화면에 놓았습니다. Supertonic 3 F2로 맞닿은 두 컵을 종류와 개체 번호로 구별하는 과정을 설명합니다.",
-    "preview": true,
-    "revision": "f2-1",
-    "previousVoice": "planned-candidates/panoptic-pixel-ids/compare-heami.mp4"
+    "kind": "example"
   },
   {
     "document": "segmentation",
     "topic": "의미·인스턴스·파놉틱 분할",
     "file": "planned-candidates/panoptic-pixel-ids/step.mp4",
-    "title": "47편 미리보기 · 순차 해설",
+    "title": "붙어 있는 두 컵을 마스크 한 장에서 셀 수 있을까?",
     "method": "한국어 해설에 맞춰 조건별 도식을 차례로 보여줍니다. Supertonic 3 F2로 맞닿은 두 컵을 종류와 개체 번호로 구별하는 과정을 설명합니다.",
     "preview": true,
     "revision": "f2-1",
-    "previousVoice": "planned-candidates/panoptic-pixel-ids/step-heami.mp4"
-  },
-  {
-    "document": "segmentation",
-    "topic": "의미·인스턴스·파놉틱 분할",
-    "file": "planned-candidates/panoptic-pixel-ids/compare-heami.mp4",
-    "title": "47편 이전 음성 · 동시 비교",
-    "method": "두 조건을 한 화면에 놓고 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
-  },
-  {
-    "document": "segmentation",
-    "topic": "의미·인스턴스·파놉틱 분할",
-    "file": "planned-candidates/panoptic-pixel-ids/step-heami.mp4",
-    "title": "47편 이전 음성 · 순차 해설",
-    "method": "조건별 도식을 차례로 보여주며 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
+    "kind": "example"
   },
   {
     "document": "iou-losses",
     "topic": "DIoU와 CIoU",
     "file": "planned-candidates/diou-ciou-shape/compare.mp4",
-    "title": "48편 미리보기 · 동시 비교",
+    "title": "겹침이 같은 두 상자를 어떻게 구별할까?",
     "method": "두 조건의 도식을 한 화면에 놓았습니다. Supertonic 3 F2로 상자의 중심 거리와 가로세로 비율이 점수에 미치는 영향을 설명합니다.",
     "preview": true,
     "revision": "f2-1",
-    "previousVoice": "planned-candidates/diou-ciou-shape/compare-heami.mp4"
-  },
-  {
-    "document": "iou-losses",
-    "topic": "DIoU와 CIoU",
-    "file": "planned-candidates/diou-ciou-shape/step.mp4",
-    "title": "48편 미리보기 · 순차 해설",
-    "method": "한국어 해설에 맞춰 조건별 도식을 차례로 보여줍니다. Supertonic 3 F2로 상자의 중심 거리와 가로세로 비율이 점수에 미치는 영향을 설명합니다.",
-    "preview": true,
-    "revision": "f2-1",
-    "previousVoice": "planned-candidates/diou-ciou-shape/step-heami.mp4"
-  },
-  {
-    "document": "iou-losses",
-    "topic": "DIoU와 CIoU",
-    "file": "planned-candidates/diou-ciou-shape/compare-heami.mp4",
-    "title": "48편 이전 음성 · 동시 비교",
-    "method": "두 조건을 한 화면에 놓고 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
-  },
-  {
-    "document": "iou-losses",
-    "topic": "DIoU와 CIoU",
-    "file": "planned-candidates/diou-ciou-shape/step-heami.mp4",
-    "title": "48편 이전 음성 · 순차 해설",
-    "method": "조건별 도식을 차례로 보여주며 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
+    "kind": "example"
   },
   {
     "document": "depth-estimation",
     "topic": "단안 깊이의 스케일",
     "file": "planned-candidates/monocular-scale/compare.mp4",
-    "title": "49편 미리보기 · 동시 비교",
+    "title": "사진에서 똑같이 보이는 두 물체의 거리는?",
     "method": "두 조건의 도식을 한 화면에 놓았습니다. Supertonic 3 F2로 물체의 너비와 거리를 함께 두 배로 늘렸을 때의 영상 폭을 설명합니다.",
     "preview": true,
     "revision": "f2-1",
-    "previousVoice": "planned-candidates/monocular-scale/compare-heami.mp4"
-  },
-  {
-    "document": "depth-estimation",
-    "topic": "단안 깊이의 스케일",
-    "file": "planned-candidates/monocular-scale/step.mp4",
-    "title": "49편 미리보기 · 순차 해설",
-    "method": "한국어 해설에 맞춰 조건별 도식을 차례로 보여줍니다. Supertonic 3 F2로 물체의 너비와 거리를 함께 두 배로 늘렸을 때의 영상 폭을 설명합니다.",
-    "preview": true,
-    "revision": "f2-1",
-    "previousVoice": "planned-candidates/monocular-scale/step-heami.mp4"
-  },
-  {
-    "document": "depth-estimation",
-    "topic": "단안 깊이의 스케일",
-    "file": "planned-candidates/monocular-scale/compare-heami.mp4",
-    "title": "49편 이전 음성 · 동시 비교",
-    "method": "두 조건을 한 화면에 놓고 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
-  },
-  {
-    "document": "depth-estimation",
-    "topic": "단안 깊이의 스케일",
-    "file": "planned-candidates/monocular-scale/step-heami.mp4",
-    "title": "49편 이전 음성 · 순차 해설",
-    "method": "조건별 도식을 차례로 보여주며 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
+    "kind": "example"
   },
   {
     "document": "optical-flow",
     "topic": "광류의 조리개 문제",
     "file": "planned-candidates/flow-aperture/compare.mp4",
-    "title": "50편 미리보기 · 동시 비교",
+    "title": "직선만 보일 때 놓치는 움직임은?",
     "method": "직선과 모서리에서 남는 후보 수를 한 화면에 놓고, Supertonic 3의 한국어 F2 음성으로 움직임을 풀어 설명합니다.",
     "revision": "f2-1",
     "preview": true,
-    "previousVoice": "planned-candidates/flow-aperture/compare-heami.mp4"
-  },
-  {
-    "document": "optical-flow",
-    "topic": "광류의 조리개 문제",
-    "file": "planned-candidates/flow-aperture/step.mp4",
-    "title": "50편 미리보기 · 순차 해설",
-    "method": "Supertonic 3의 한국어 F2 해설에 맞춰 직선과 모서리 도식을 차례로 보여줍니다. 좌표는 화면에 표기하고 음성은 방향과 칸 수로 설명합니다.",
-    "revision": "f2-1",
-    "preview": true,
-    "previousVoice": "planned-candidates/flow-aperture/step-heami.mp4"
-  },
-  {
-    "document": "optical-flow",
-    "topic": "광류의 조리개 문제",
-    "file": "planned-candidates/flow-aperture/compare-heami.mp4",
-    "title": "50편 이전 음성 · 동시 비교",
-    "method": "음성 비교를 위한 초판입니다. Windows Heami 음성이 속도 +2로 화면의 수식과 좌표 표기를 그대로 읽습니다.",
-    "preview": true
-  },
-  {
-    "document": "optical-flow",
-    "topic": "광류의 조리개 문제",
-    "file": "planned-candidates/flow-aperture/step-heami.mp4",
-    "title": "50편 이전 음성 · 순차 해설",
-    "method": "음성 비교를 위한 초판입니다. 조건별 화면을 전환하며 Windows Heami 음성이 속도 +2로 설명 문구를 읽습니다.",
-    "preview": true
+    "kind": "example"
   },
   {
     "document": "nerf-3d",
     "topic": "NeRF 볼륨 렌더링",
     "file": "planned-candidates/nerf-density-step/compare.mp4",
-    "title": "51편 미리보기 · 동시 비교",
+    "title": "광선을 두 번 샘플하면 앞 물체가 더 진해질까?",
     "method": "두 조건의 도식을 한 화면에 놓았습니다. Supertonic 3 F2로 구간을 나누기 전후에 빨간색과 파란색이 차지하는 몫을 설명합니다.",
     "preview": true,
     "revision": "f2-1",
-    "previousVoice": "planned-candidates/nerf-density-step/compare-heami.mp4"
-  },
-  {
-    "document": "nerf-3d",
-    "topic": "NeRF 볼륨 렌더링",
-    "file": "planned-candidates/nerf-density-step/step.mp4",
-    "title": "51편 미리보기 · 순차 해설",
-    "method": "한국어 해설에 맞춰 조건별 도식을 차례로 보여줍니다. Supertonic 3 F2로 구간을 나누기 전후에 빨간색과 파란색이 차지하는 몫을 설명합니다.",
-    "preview": true,
-    "revision": "f2-1",
-    "previousVoice": "planned-candidates/nerf-density-step/step-heami.mp4"
-  },
-  {
-    "document": "nerf-3d",
-    "topic": "NeRF 볼륨 렌더링",
-    "file": "planned-candidates/nerf-density-step/compare-heami.mp4",
-    "title": "51편 이전 음성 · 동시 비교",
-    "method": "두 조건을 한 화면에 놓고 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
-  },
-  {
-    "document": "nerf-3d",
-    "topic": "NeRF 볼륨 렌더링",
-    "file": "planned-candidates/nerf-density-step/step-heami.mp4",
-    "title": "51편 이전 음성 · 순차 해설",
-    "method": "조건별 도식을 차례로 보여주며 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
+    "kind": "example"
   },
   {
     "document": "residual-connections",
     "topic": "잔차 블록의 역전파",
     "file": "planned-candidates/resnet-backward-path/compare.mp4",
-    "title": "52편 미리보기 · 동시 비교",
+    "title": "지름길은 기울기를 어떻게 돌려보낼까?",
     "method": "두 조건의 도식을 한 화면에 놓았습니다. Supertonic 3 F2로 지름길의 유무에 따라 뒤로 전달되는 기울기를 설명합니다.",
     "preview": true,
     "revision": "f2-1",
-    "previousVoice": "planned-candidates/resnet-backward-path/compare-heami.mp4"
-  },
-  {
-    "document": "residual-connections",
-    "topic": "잔차 블록의 역전파",
-    "file": "planned-candidates/resnet-backward-path/step.mp4",
-    "title": "52편 미리보기 · 순차 해설",
-    "method": "한국어 해설에 맞춰 조건별 도식을 차례로 보여줍니다. Supertonic 3 F2로 지름길의 유무에 따라 뒤로 전달되는 기울기를 설명합니다.",
-    "preview": true,
-    "revision": "f2-1",
-    "previousVoice": "planned-candidates/resnet-backward-path/step-heami.mp4"
-  },
-  {
-    "document": "residual-connections",
-    "topic": "잔차 블록의 역전파",
-    "file": "planned-candidates/resnet-backward-path/compare-heami.mp4",
-    "title": "52편 이전 음성 · 동시 비교",
-    "method": "두 조건을 한 화면에 놓고 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
-  },
-  {
-    "document": "residual-connections",
-    "topic": "잔차 블록의 역전파",
-    "file": "planned-candidates/resnet-backward-path/step-heami.mp4",
-    "title": "52편 이전 음성 · 순차 해설",
-    "method": "조건별 도식을 차례로 보여주며 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
+    "kind": "example"
   },
   {
     "document": "lora",
     "topic": "LoRA 가중치 병합",
     "file": "planned-candidates/lora-merge-matrix/compare.mp4",
-    "title": "53편 미리보기 · 동시 비교",
+    "title": "학습한 어댑터를 떼고도 왜 출력이 같을까?",
     "method": "두 조건의 도식을 한 화면에 놓았습니다. Supertonic 3 F2로 보정을 따로 더할 때와 가중치에 합쳤을 때의 출력을 설명합니다.",
     "preview": true,
     "revision": "f2-1",
-    "previousVoice": "planned-candidates/lora-merge-matrix/compare-heami.mp4"
-  },
-  {
-    "document": "lora",
-    "topic": "LoRA 가중치 병합",
-    "file": "planned-candidates/lora-merge-matrix/step.mp4",
-    "title": "53편 미리보기 · 순차 해설",
-    "method": "한국어 해설에 맞춰 조건별 도식을 차례로 보여줍니다. Supertonic 3 F2로 보정을 따로 더할 때와 가중치에 합쳤을 때의 출력을 설명합니다.",
-    "preview": true,
-    "revision": "f2-1",
-    "previousVoice": "planned-candidates/lora-merge-matrix/step-heami.mp4"
-  },
-  {
-    "document": "lora",
-    "topic": "LoRA 가중치 병합",
-    "file": "planned-candidates/lora-merge-matrix/compare-heami.mp4",
-    "title": "53편 이전 음성 · 동시 비교",
-    "method": "두 조건을 한 화면에 놓고 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
-  },
-  {
-    "document": "lora",
-    "topic": "LoRA 가중치 병합",
-    "file": "planned-candidates/lora-merge-matrix/step-heami.mp4",
-    "title": "53편 이전 음성 · 순차 해설",
-    "method": "조건별 도식을 차례로 보여주며 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
+    "kind": "example"
   },
   {
     "document": "dino-self-distillation",
     "topic": "DINO 멀티크롭 자기증류",
     "file": "planned-candidates/dino-multicrop-teacher/compare.mp4",
-    "title": "54편 미리보기 · 동시 비교",
+    "title": "작은 조각이 어떤 큰 화면을 따라 배울까?",
     "method": "두 조건의 도식을 한 화면에 놓았습니다. Supertonic 3 F2로 학생이 보는 부분 사진을 늘렸을 때 학습에 쓸 수 있는 쌍의 수를 설명합니다.",
     "preview": true,
     "revision": "f2-1",
-    "previousVoice": "planned-candidates/dino-multicrop-teacher/compare-heami.mp4"
-  },
-  {
-    "document": "dino-self-distillation",
-    "topic": "DINO 멀티크롭 자기증류",
-    "file": "planned-candidates/dino-multicrop-teacher/step.mp4",
-    "title": "54편 미리보기 · 순차 해설",
-    "method": "한국어 해설에 맞춰 조건별 도식을 차례로 보여줍니다. Supertonic 3 F2로 학생이 보는 부분 사진을 늘렸을 때 학습에 쓸 수 있는 쌍의 수를 설명합니다.",
-    "preview": true,
-    "revision": "f2-1",
-    "previousVoice": "planned-candidates/dino-multicrop-teacher/step-heami.mp4"
-  },
-  {
-    "document": "dino-self-distillation",
-    "topic": "DINO 멀티크롭 자기증류",
-    "file": "planned-candidates/dino-multicrop-teacher/compare-heami.mp4",
-    "title": "54편 이전 음성 · 동시 비교",
-    "method": "두 조건을 한 화면에 놓고 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
-  },
-  {
-    "document": "dino-self-distillation",
-    "topic": "DINO 멀티크롭 자기증류",
-    "file": "planned-candidates/dino-multicrop-teacher/step-heami.mp4",
-    "title": "54편 이전 음성 · 순차 해설",
-    "method": "조건별 도식을 차례로 보여주며 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
+    "kind": "example"
   },
   {
     "document": "interpretability",
     "topic": "희소 오토인코더",
     "file": "planned-candidates/sae-sparse-code/compare.mp4",
-    "title": "55편 미리보기 · 동시 비교",
+    "title": "같이 복원하는 두 표현 중 어떤 쪽이 더 희소할까?",
     "method": "두 조건의 도식을 한 화면에 놓았습니다. Supertonic 3 F2로 같은 입력을 복원하는 두 표현의 계수와 손실을 설명합니다.",
     "preview": true,
     "revision": "f2-1",
-    "previousVoice": "planned-candidates/sae-sparse-code/compare-heami.mp4"
-  },
-  {
-    "document": "interpretability",
-    "topic": "희소 오토인코더",
-    "file": "planned-candidates/sae-sparse-code/step.mp4",
-    "title": "55편 미리보기 · 순차 해설",
-    "method": "한국어 해설에 맞춰 조건별 도식을 차례로 보여줍니다. Supertonic 3 F2로 같은 입력을 복원하는 두 표현의 계수와 손실을 설명합니다.",
-    "preview": true,
-    "revision": "f2-1",
-    "previousVoice": "planned-candidates/sae-sparse-code/step-heami.mp4"
-  },
-  {
-    "document": "interpretability",
-    "topic": "희소 오토인코더",
-    "file": "planned-candidates/sae-sparse-code/compare-heami.mp4",
-    "title": "55편 이전 음성 · 동시 비교",
-    "method": "두 조건을 한 화면에 놓고 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
-  },
-  {
-    "document": "interpretability",
-    "topic": "희소 오토인코더",
-    "file": "planned-candidates/sae-sparse-code/step-heami.mp4",
-    "title": "55편 이전 음성 · 순차 해설",
-    "method": "조건별 도식을 차례로 보여주며 Windows Heami 음성이 기존 화면 설명을 읽는 초판입니다.",
-    "preview": true
+    "kind": "example"
   }
 ]

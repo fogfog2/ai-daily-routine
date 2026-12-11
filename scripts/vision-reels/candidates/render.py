@@ -1,4 +1,4 @@
-"""Render two reviewable Korean shorts from each of the 34–55 storyboards."""
+"""Render the published visual treatment for each short example."""
 
 import argparse
 import json
@@ -214,25 +214,23 @@ def render(spec, variant, counts, silent):
             out.mux(packet)
 
 
-def render_pair(spec, media, speech, ffmpeg):
+def render_example(spec, variant, media, speech, ffmpeg):
     track, rate, counts = soundtrack(spec["id"], speech)
     folder = media / spec["id"]
     folder.mkdir(exist_ok=True, parents=True)
     with tempfile.TemporaryDirectory(dir=folder) as tmp:
         work = Path(tmp)
         sf.write(work / "voice.wav", track, rate)
-        for variant in ("compare", "step"):
-            render(spec, variant, counts, work / "silent.mp4")
-            subprocess.run([
-                ffmpeg, "-loglevel", "error", "-y", "-i", work / "silent.mp4",
-                "-i", work / "voice.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-                "-af", PROFILE["audioFilter"], "-ar", str(PROFILE["sampleRate"]),
-                "-c:a", "aac", "-b:a", PROFILE["bitrate"], "-metadata:s:a:0",
-                "language=kor", "-t", f"{sum(counts) / FPS:.9f}", "-movflags", "+faststart",
-                work / f"{variant}.mp4",
-            ], check=True)
-        for variant in ("compare", "step"):
-            (work / f"{variant}.mp4").replace(folder / f"{variant}.mp4")
+        render(spec, variant, counts, work / "silent.mp4")
+        subprocess.run([
+            ffmpeg, "-loglevel", "error", "-y", "-i", work / "silent.mp4",
+            "-i", work / "voice.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+            "-af", PROFILE["audioFilter"], "-ar", str(PROFILE["sampleRate"]),
+            "-c:a", "aac", "-b:a", PROFILE["bitrate"], "-metadata:s:a:0",
+            "language=kor", "-t", f"{sum(counts) / FPS:.9f}", "-movflags", "+faststart",
+            work / f"{variant}.mp4",
+        ], check=True)
+        (work / f"{variant}.mp4").replace(folder / f"{variant}.mp4")
 
 
 if __name__ == "__main__":
@@ -242,9 +240,12 @@ if __name__ == "__main__":
     parser.add_argument("episodes", nargs="*")
     parser.add_argument("--ffmpeg", default="ffmpeg")
     args = parser.parse_args()
+    catalog = json.loads((STUDIO / "candidates/catalog.json").read_text("utf8"))
+    selected = {Path(item["file"]).parent.name: Path(item["file"]).stem for item in catalog
+                if item["file"].startswith("planned-candidates/")}
     for topic in args.episodes or DATA:
         if topic not in DATA:
             parser.error(f"Unknown preview episode: {topic}")
         spec = json.loads((STUDIO / f"{topic}.json").read_text("utf-8"))
-        render_pair(spec, args.media, args.speech, args.ffmpeg)
+        render_example(spec, selected[topic], args.media, args.speech, args.ffmpeg)
         print(topic, flush=True)
