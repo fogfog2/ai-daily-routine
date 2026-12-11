@@ -60,3 +60,23 @@ class VisionReelsTest(unittest.TestCase):
                     self.assertEqual(article.count(group), 1)
                     self.assertEqual(gallery.count(group), 1)
                     self.assertIn(f'docs/{slug}.html#{candidate_anchor(item)}', gallery)
+
+    def test_series_has_one_full_lesson_per_preview(self):
+        lessons = [item for group in CANDIDATES.values() for item in group if item.get("episode")]
+        self.assertEqual(sorted(item["episode"] for item in lessons), list(range(34, 56)))
+        gallery = gallery_html()
+        self.assertEqual(gallery.count('data-series="34-55"'), 22)
+        for item in lessons:
+            with self.subTest(episode=item["episode"]):
+                self.assertEqual(item["kind"], "lesson")
+                self.assertTrue(item["transcript"] and item["preview"])
+                self.assertTrue(item["sourceUrl"].startswith("https://"))
+                key = item["file"].split("/")[0]
+                group = CANDIDATES[item["document"]]
+                examples = [i for i in group if i["file"].startswith(f"planned-candidates/{key}/")]
+                self.assertEqual(len(examples), 1)
+                article = insert(ARTICLE, item["document"])
+                self.assertEqual(article.count('id="video-explainer"'), 1)
+                self.assertLess(article.index(candidate_anchor(item)), article.index(candidate_anchor(examples[0])))
+                self.assertIn(f"{key}/ko.vtt", article)
+                self.assertIn(f"{key}/script.txt", article)

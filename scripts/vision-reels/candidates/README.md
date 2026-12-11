@@ -24,6 +24,26 @@ python "$studio/film.py" $work 'ai-concepts/media/vision/vit-overview'
 
 어텐션 계산 예시의 비율은 설명용이다. 1·6·12층 지도는 각 층에서 분류 토큰이 패치에 준 가중치를 헤드별로 구해 평균한 뒤 층마다 밝기를 조정한 것이다. 마지막 비교 수치는 한 사진에서 특정 클래스에 부여한 확률이다. 이를 모델 전체의 정확도로 해석하지 않는다.
 
+## 34–55편 본편 재현
+
+[본편 22개 모아보기](https://fogfog2.github.io/ai-concepts/videos.html?series=34-55)에서 순서대로 확인할 수 있다. 각 문서에는 본편을 먼저 배치하고 짧은 예시는 별도의 평가와 주소를 유지한다.
+
+`../art/series/34.txt`부터 `55.txt`까지의 첫 줄은 에피소드 키, 주제, 제목, 제작 설명이다. 다음 여섯 줄은 장면 제목, 도식 아래의 요점과 세 문장이다. 세로줄로 필드를 나누고 숫자와 약어는 `[화면 표기/낭독]`으로 구분한다. ViT와 같은 음성 생성기를 사용한다. 34·35편에는 저장된 ResNet-18 측정값을 사용하고 36–55편에는 `prep-34-43`, `prep-44-55`의 계산 예시를 사용한다. 각 원본 명세에 담긴 출처는 플레이어 아래에서 확인한다.
+
+두 저장소가 있는 상위 폴더에서 실행한다. 미리보기 환경에 `imageio-ffmpeg`가 추가로 필요하다. 영상 생성은 Windows 맑은 고딕을 사용한다. 번호를 지정하면 해당 편만 다시 합성하고 렌더링할 수 있다. 최종 검사와 등록은 22편 전체가 대상이다.
+
+```powershell
+$studio = 'ai-daily-routine/scripts/vision-reels/art/series'
+$episodes = 34..55
+python "$studio/series.py" @episodes
+python "$studio/run.py" --proof @episodes
+python "$studio/run.py" @episodes
+python "$studio/verify.py"
+python "$studio/register.py"
+```
+
+`video-runtime/series/<번호>/check.jpg`에서 문장별 화면과 줄바꿈을 확인한다. 검사에서는 전체 프레임, 오디오 타임스탬프의 연속성, 발화 구간별 음량, 자막과 대본을 확인한다. 등록 후 위 발행 절차를 따른다.
+
 ## 34–55편 미리보기 재현
 
 34–55편은 주제별로 짧은 예시 한 편을 선정했다. 특징 지도와 마스크를 크게 볼 필요가 있는 합성곱 필터, U-Net, 파놉틱 분할은 도식을 차례로 보여 준다. 수치 차이를 읽는 다른 예시는 두 조건을 같은 화면에 둔다. 음성 수정 시 기존 파일을 갱신하고 목록의 `revision`을 바꾼다. 수치의 출처와 비교 조건은 각 에피소드 JSON 및 `prep-34-43`, `prep-44-55`에 있다.

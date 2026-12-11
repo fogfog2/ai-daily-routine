@@ -15,18 +15,24 @@ sys.path.insert(0, str(HERE.parents[1]))
 from voice import PROFILE, spoken_wave, stamp
 
 
-def narrate(model, work):
-    work.mkdir(parents=True, exist_ok=True)
-    engine = TTS(
+def load_engine(model):
+    return TTS(
         model=PROFILE["model"],
         model_dir=model,
         auto_download=False,
         intra_op_num_threads=2,
         inter_op_num_threads=1,
     )
+
+
+def narrate(model, work, story=None, engine=None):
+    work.mkdir(parents=True, exist_ok=True)
+    if engine is None:
+        engine = load_engine(model)
     style = engine.get_voice_style(PROFILE["voice"])
     rate = engine.sample_rate
-    story = json.loads((HERE / "story.json").read_text("utf8"))
+    if story is None:
+        story = json.loads((HERE / "story.json").read_text("utf8"))
     chunks = [np.zeros(round(rate * 0.32))]
     cursor = len(chunks[0])
     timeline, captions, transcript = [], [], []

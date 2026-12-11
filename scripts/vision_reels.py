@@ -134,6 +134,8 @@ for item in json.loads((STUDIO / "candidates/catalog.json").read_text("utf-8")):
     registered.add(path)
     CANDIDATES[item["document"]].append(item)
 VIDEO_DOCUMENTS = set(EPISODES) | set(CANDIDATES)
+LESSON_SERIES = {item["episode"]: item for items in CANDIDATES.values() for item in items
+                 if item.get("kind") == "lesson" and item.get("episode")}
 
 
 def validate_media(pages):
@@ -184,6 +186,13 @@ def candidate_panel(item):
         folder = "../media/vision/" + escape(path.rsplit("/", 1)[0])
         track = f'<track kind="captions" src="{folder}/ko.vtt" srclang="ko" label="한국어">'
         links += f'<a href="{folder}/script.txt">시간표와 전체 대본</a>'
+    if number := item.get("episode"):
+        label = f"{number}편 본편 · {item['duration']}"
+        links += '<a href="../videos.html?series=34-55">34–55편 모아보기</a>'
+        links += f'<a href="{escape(item["sourceUrl"], quote=True)}">참고 자료</a>'
+        if next_lesson := LESSON_SERIES.get(number + 1):
+            next_url = escape(next_lesson["document"]) + ".html#" + candidate_anchor(next_lesson)
+            links += f'<a href="{next_url}">다음 편 · {escape(next_lesson["topic"])}</a>'
     return f'''<details class="vision-reel vr-candidate" id="{candidate_anchor(item)}">
   <summary><span>{title}</span><small>{escape(label)}</small></summary><div class="vr-content">
   <p><strong>제작 방식</strong> · {escape(item["method"])}</p>
@@ -200,25 +209,31 @@ def candidate_panels(slug):
         panels += f'<details class="vr-collection"><summary>제작 실험 {len(lab)}개 보기</summary>{"".join(lab)}</details>'
     if not panels:
         return ""
-    anchor = "video-candidates" if slug in EPISODES else "video-explainer"
+    has_lesson = any(i.get("kind") == "lesson" for i in items)
+    anchor = "video-candidates" if slug in EPISODES or has_lesson else "video-explainer"
     return f'<div id="{anchor}">{panels}</div>'
 
 
 def gallery_html():
     cards = []
 
-    def card(slug, anchor, topic, title, method, path, poster, kind="lesson", duration=""):
+    def card(slug, anchor, topic, title, method, path, poster, kind="lesson", duration="", number=None):
         link = f"docs/{escape(slug)}.html#{anchor}"
         thumb = (f'<img loading="lazy" decoding="async" src="media/vision/{escape(poster)}" alt="">' if poster else "")
         caption = topic + (" · " + duration if duration else "")
-        return f'''<article class="video-card" data-kind="{kind}"{"" if kind == "lesson" else " hidden"}><a class="video-thumb" href="{link}" tabindex="-1" aria-hidden="true">{thumb}</a>
+        series = ""
+        if number:
+            caption = f"{number}편 · {caption}"
+            series = ' data-series="34-55"'
+        return f'''<article class="video-card" data-kind="{kind}"{series}{"" if kind == "lesson" else " hidden"}><a class="video-thumb" href="{link}" tabindex="-1" aria-hidden="true">{thumb}</a>
           <small>{escape(caption)}</small><h2><a href="{link}">{escape(title)}</a></h2>
           <p>{escape(method)}</p>{vote_controls(path)}</article>'''
 
     candidates = [item for group in CANDIDATES.values() for item in group]
     def candidate_card(item):
         return card(item["document"], candidate_anchor(item), item["topic"], item["title"],
-                    item["method"], item["file"], preview(item), item.get("kind", "lab"), item.get("duration", ""))
+                    item["method"], item["file"], preview(item), item.get("kind", "lab"), item.get("duration", ""),
+                    item.get("episode"))
 
     cards.extend(candidate_card(item) for item in candidates if item.get("kind") == "lesson")
     for slug, entries in EPISODES.items():
@@ -288,6 +303,8 @@ def insert(html, slug):
         panel_html(entry, index) for index, entry in enumerate(EPISODES.get(slug, []))
     )
     lessons = [candidate_panel(item) for item in CANDIDATES.get(slug, []) if item.get("kind") == "lesson"]
+    if lessons and slug not in EPISODES:
+        lessons = ['<div id="video-explainer">' + "".join(lessons) + '</div>']
     panels = "\n".join([*lessons, panels])
     panel = f"""{START}
 <link rel="stylesheet" href="../vision-reels.css?v=3">
