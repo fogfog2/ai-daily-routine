@@ -38,7 +38,7 @@ BODY = r"""
       <div class="line">3) 그 분포에서 스케일을 정한다</div>
       <div class="line">&nbsp;</div>
       <div class="line">// 학습이 아니다 — 순전파만 하고 통계만 모은다</div>
-      <div class="line">// 그래서 라벨이 필요 없고, 수백 장이면 충분하다</div>
+      <div class="line">// 그래서 범위 추정 자체에는 라벨이 필요 없다. 표본 수는 검증으로 정한다</div>
     </div>
     <p>
       학습을 다시 돌리지 않아도 된다는 점이 <strong>PTQ</strong>(학습 후 양자화)를 값싸게 만든다.
@@ -166,7 +166,7 @@ BODY = r"""
     </ul>
     <div class="eq">
       <span class="cap">실무 지침</span>
-      <div class="line">· 학습·검증 데이터에서 <strong>무작위로</strong> 뽑는다 (수백 장)</div>
+      <div class="line">· 평가 세트와 분리한 풀에서 조건별로 표본을 뽑는다</div>
       <div class="line">· 실제 배포 환경의 다양성을 반영한다 (조명·기기·시간대)</div>
       <div class="line">· <strong>전처리를 배포와 동일하게</strong> 맞춘다 ← 가장 자주 틀리는 곳</div>
       <div class="line">· 라벨은 필요 없다 — 순전파만 하므로</div>
@@ -184,7 +184,7 @@ BODY = r"""
       <em>배치정규화 층에 저장된 통계</em>로 합성 입력을 만들어 캘리브레이션하는 방식이 있다.
       BN 은 학습 중 본 활성값의 평균·분산을 갖고 있으므로,
       그 통계를 재현하는 입력을 역으로 생성하는 것이다.
-      실제 데이터만은 못하지만 min-max 를 그냥 쓰는 것보다 낫다.
+      합성 입력의 효과는 별도의 실제 검증 세트에서 확인한다.
     </div>
   </section>
 
@@ -229,6 +229,15 @@ BODY = r"""
       여기서 충분히 시도해 보는 것이 순서다.
     </p>
   </section>
+  <section>
+    <h2><span class="n">06</span>보정용 사진을 더 모을지 결정하는 실험</h2>
+    <p><strong>실험 설계 예시.</strong> 같은 촬영 세션은 한 분할에만 둔다. 전처리와 변환기 버전을 고정하고 각 시드에서 조명·기기·가림 비율을 유지하며 32 → 128 → 512 → 2,048장으로 표본을 늘린다. 작은 집합을 큰 집합에 포함하면 교체 효과를 줄일 수 있다.</p>
+    <div class="eq"><span class="cap">검출 모델 · AP를 0~100으로 표시</span>
+    <div class="line">손실(n) = AP_FP32 − AP_INT8(n)</div>
+    <div class="line">예시 값 41.8 → 41.2이면 손실은 0.6%p</div></div>
+    <p>예를 들어 시드 5개에서 평균·표준편차와 야간 최저 AP를 기록한다. 전체 평균이 수렴해도 야간 성능이 흔들리면 밝은 사진을 더 넣기보다 야간 표본의 구성을 점검한다. 임베딩 모델은 같은 갤러리에서 Recall@1과 고정 FMR의 재현율을 비교한다.</p>
+    <div class="note"><b>종료 기준.</b> 허용 손실과 조건별 하한을 먼저 정한다. 검증 세트에서 기준을 충족하고 표본을 더 늘려도 개선이 반복 간 변동 이내라면 작은 쪽을 선택한다. 확정한 설정은 별도 시험 세트에서 한 번 평가한다.</div>
+  </section>
 """
 
 READING = [
@@ -263,5 +272,5 @@ write(
     reading=READING,
     light=LIGHT,
     dark=DARK,
-    date="2026-08-11",
+    date="2026-12-12",
 )

@@ -104,6 +104,8 @@ if missing or orphan:
 print(f"  카탈로그 {len(cat)}편 · HTML {len(html)}편 — 일치")
 PY
 
+python3 -m unittest discover -s scripts/tests -p test_lessons.py || fail "기술 문서 예제 및 원문 연결 검증 실패"
+
 echo "── 6. 유출 스캔 (공개 저장소이므로 반드시)"
 if grep -rInE '100\.64\.[0-9]+\.[0-9]+|192\.168\.[0-9]+\.[0-9]+|/home/[a-z]+/|BEGIN [A-Z ]*PRIVATE KEY|(api[_-]?key|secret|password)[[:space:]]*[:=]' \
        "$PAGES" 2>/dev/null | grep -v '\.git/' | head -5; then

@@ -1,0 +1,69 @@
+"""Validate generated lessons against the local catalog and reviewed sources."""
+import html
+import json
+from pathlib import Path
+import re
+import sys
+from urllib.parse import urlsplit, unquote
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from catalog import DOCS
+from docs.gen_practice import LESSONS
+from docs.experiments import lab_slugs
+
+PAGES = HERE.parents[1] / "site-pages"
+ID = re.compile(r"\b\d{4}\.\d{4,5}\b")
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+def verify(pages=PAGES):
+    docs = pages / "docs"
+    catalog = json.loads((pages / "data/artifacts.json").read_text())["items"]
+    require([d[3] for d in DOCS] == [d["slug"] for d in catalog], "Stale catalog")
+    labs = lab_slugs(pages)
+    require(labs == {item["slug"] for item in catalog if item.get("hasLab")}, "Stale experiment index")
+    sources = json.loads((HERE / "arxiv-titles.json").read_text())
+    ids, backlinks, bodies = set(), set(), {}
+    for item in catalog:
+        slug = item["slug"]
+        path = docs / (slug + ".html")
+        raw = path.read_text()
+        require(raw.count("<footer>") == 1 and "<section" in raw, slug + ": missing sections or sources")
+        refs = raw.split("<footer>")[1].split("</footer>")[0]
+        require("<li" in refs, slug + ": empty reading list")
+        ids.update(ID.findall(refs))
+        for url in re.findall(r'href="([^"]+)"', raw):
+            target = urlsplit(html.unescape(url))
+            if target.scheme or target.netloc or not target.path:
+                continue
+            link = (docs / unquote(target.path)).resolve()
+            require(link.is_relative_to(pages.resolve()) and link.exists(), slug + ": missing " + url)
+        bodies[slug] = raw
+        for target in re.findall(r'href="([a-z0-9-]+)\.html(?:#[^"]*)?"', raw.split("<footer>")[0]):
+            if slug != target:
+                backlinks.add(target)
+    for lesson in LESSONS:
+        require(lesson.slug in backlinks, lesson.slug + ": no incoming links")
+        require(html.escape(lesson.code) in bodies[lesson.slug], lesson.slug + ": stale example")
+        require(len(lesson.refs.split()) >= 5, lesson.slug + ": missing references")
+    unreviewed = sorted(ids - {key for key, title in sources.items() if title.strip()})
+    if unreviewed:
+        print("Review new arXiv titles against original publications:", ", ".join(unreviewed))
+    require(bodies["dino-self-distillation"].count('<!-- dino-practice -->') == 1, "DINO extension missing or duplicated")
+    checks = {
+        "similarity-threshold": [f"{1_000_000 * .00608:,.0f} 건", f"{3102/6142:.2%}", f"{1-(1-.00608)**100:.2%}", "ByteTrack"],
+        "yolov5": [f"{sum((n//s)**2 for s in (8,16,32))*k:,}" for n in (416,640) for k in (1,3)],
+        "ondevice-quantization": [f"{round(.3/(.001*1e-7)):,}", "FP16"],
+        "lora": [f"{8*(4096+4096):,}", f"{16/4096:.2%}", "56GB"],
+        "evaluation-benchmarks": ["HOTA", "pass@k", f"${20/75:.3f}"],
+    }
+    for slug, fragments in checks.items():
+        for fragment in fragments:
+            require(fragment in bodies[slug], slug + ": recheck " + fragment)
+    print(f"Lessons {len(catalog)} · labs {len(labs)} · referenced arXiv IDs {len(ids)} · pending {len(unreviewed)}")
+
+if __name__ == "__main__":
+    verify()

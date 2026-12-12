@@ -196,7 +196,7 @@ BODY = r"""
     </p>
     <div class="note">
       <b>탐색 결과는 장비에 묶인다.</b> (<a href="mobile-runtime.html">모바일 런타임</a>에서 자세히 다룬다.) A 폰에서 최적인 구조가 B 폰에서는 아닐 수 있다.
-      가속기마다 지원 연산자와 최적화가 다르기 때문이다.
+      가속기마다 지원 연산자와 최적화가 다르기 때문이다. <a href="structural-reparameterization.html">RepVGG의 배포 변환</a> 후에는 <a href="roofline.html">메모리 전송량</a>도 비교한다.
       그래서 NAS 로 얻은 구조를 <em>다른 장비에 그대로 가져다 쓰면</em> 이점이 사라지는 경우가 있다.
     </div>
   </section>
@@ -224,8 +224,7 @@ BODY = r"""
     <p>
       실무 순서는 대개 이렇다. <strong>경량 백본으로 시작해 증류로 품질을 끌어올리고,
       마지막에 양자화한다.</strong> 양자화가 부족하면 <a href="calibration.html">캘리브레이션</a>을
-      조정하고, 그래도 안 되면 <a href="qat.html">QAT</a> 로 올라간다. 양자화가 마지막인 이유는 사후 적용이 가능하고
-      효과가 가장 확실하기 때문이다.
+      조정하고, 그래도 안 되면 <a href="qat.html">QAT</a> 로 올라간다. 다만 지원 연산자와 정밀도는 모델을 고를 때부터 확인한다.
     </p>
     <div class="note">
       <b>경량 구조와 양자화는 충돌하기도 한다.</b>
@@ -277,5 +276,5 @@ write(
     reading=READING,
     light=LIGHT,
     dark=DARK,
-    date="2026-08-11",
+    date="2026-12-12",
 )

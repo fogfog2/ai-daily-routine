@@ -16,15 +16,14 @@ DARK = dict(paper="#121110", panel="#1a1816", ink="#eae8e4", **{
 
 BODY = r"""
   <section>
-    <h2><span class="n">01</span>분포는 반드시 겹친다</h2>
+    <h2><span class="n">01</span>분포가 겹칠 때의 선택</h2>
     <p>
       <a href="metric-learning.html">메트릭 러닝</a>으로 임베딩을 잘 학습했다고 하자.
       같은 품목 쌍의 유사도는 높고 다른 품목 쌍은 낮다.
-      그런데 실제 분포를 그려 보면 <strong>두 분포가 겹친다</strong>. 언제나 겹친다.
+      그런데 실제 분포를 그려 보면 <strong>두 분포가 겹치는 경우가 많다</strong>.
     </p>
     <p>
-      겹치지 않는다면 임계값을 아무 데나 두어도 완벽하게 갈린다.
-      현실에서는 그런 일이 없다 — 조명이 나쁜 같은 품목 사진과
+      다른 쌍의 최고점이 같은 쌍의 최저점보다 낮으면 그 사이의 임계값으로 이 표본을 완벽히 가를 수 있다. 그러나 새 촬영 환경에서는 조명이 나쁜 같은 품목 사진과
       비슷하게 생긴 다른 품목 사진의 점수가 뒤섞인다.
     </p>
     <p>
@@ -40,18 +39,16 @@ BODY = r"""
       <div class="line">임계값을 내리면&nbsp; FMR ↑&nbsp; FNMR ↓</div>
     </div>
     <div class="note">
-      <b>이름은 분야마다 다르지만 같은 것이다.</b>
-      생체인식에서는 FMR/FNMR, 검색에서는 정밀도/재현율,
-      통계에서는 1종/2종 오류라 부른다.
-      <a href="evaluation-benchmarks.html">평가 문서</a>에서 본 것처럼,
-      <em>무엇을 재고 있는지</em>만 정확히 알면 이름은 부차적이다.
+      <b>분모를 먼저 확인한다.</b> 같은 품목을 양성으로 두면 FMR = FP/(FP+TN), FNMR = FN/(TP+FN)이다.
+      <a href="evaluation-benchmarks.html">재현율</a>은 TP/(TP+FN) = 1 − FNMR이다.
+      정밀도는 TP/(TP+FP)로, 수락한 쌍 중 실제로 같은 비율이다. 1 − FMR은 특이도다.
     </div>
   </section>
 
   <section>
     <h2><span class="n">02</span>숫자로 보면 선택이 무거워진다</h2>
     <p>
-      실제 분포를 가정해 계산해 보자.
+      <strong>설명용 예제.</strong> 아래 표는 가상의 판정 비율이다.
       같은 쌍 5,000개와 다른 쌍 500,000개의 유사도를 재고
       임계값을 바꿔 가며 오류율을 본다.
     </p>
@@ -64,14 +61,14 @@ BODY = r"""
       <div class="line">&nbsp;0.85&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0.037%&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 75.14%</div>
     </div>
     <p>
-      0.55에서 0.85로 올리면 오수락이 <strong>548배</strong> 줄지만
+      임계값 0.75에서 TP = 5,000 × 0.6204 = 3,102, FP = 500,000 × 0.00608 = 3,040이다. <strong>정밀도는 3,102 / 6,142 ≈ 50.50%</strong>다. 다른 쌍이 훨씬 많아서 오수락률이 낮아도 수락 결과의 절반가량이 틀린다.</p><p>0.55에서 0.85로 올리면 오수락이 <strong>548배</strong> 줄지만
       오거부가 <strong>67배</strong> 는다. 공짜가 없다.
     </p>
     <p>
-      두 오류율이 같아지는 지점을 <strong>EER</strong>(등오류율)이라 하고,
-      위 분포에서는 임계값 약 <code>0.63</code> 근처다.
+      두 오류율이 같아질 때의 오류율이 EER(등오류율)이다.
+      표에서는 교차점이 0.55와 0.65 사이에 있다. 정확한 값은 더 촘촘한 점수별 집계로 구한다.
       모델 비교에는 편리한 단일 숫자지만,
-      <em>실무에서 EER 을 그대로 쓰는 경우는 드물다</em> —
+      <em>실무에서 EER에 해당하는 임계값을 그대로 쓰는 경우는 드물다</em> —
       두 오류의 비용이 같은 상황이 거의 없기 때문이다.
     </p>
 
@@ -79,7 +76,7 @@ BODY = r"""
       <div class="plate">
         <svg viewBox="0 0 700 240" role="img" aria-label="같은 쌍과 다른 쌍의 유사도 분포가 겹치는 모습과 임계값 선택. 임계값을 올리면 오수락이 줄고 오거부가 늘며, 두 분포가 겹치는 구간에서는 어떤 임계값을 골라도 오류가 남는다.">
           <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
-            <text x="24" y="18" font-size="9.5" letter-spacing="1.2" fill="var(--ink-soft)">두 분포는 반드시 겹친다</text>
+            <text x="24" y="18" font-size="9.5" letter-spacing="1.2" fill="var(--ink-soft)">두 분포가 겹칠 때의 선택</text>
 
             <line x1="50" y1="150" x2="500" y2="150" stroke="var(--rule-strong)" stroke-width="1.2"/>
             <text x="50" y="168" font-size="8" fill="var(--ink-faint)">0.0</text>
@@ -118,7 +115,7 @@ BODY = r"""
             <text x="552" y="184" font-size="8" fill="var(--ink-faint)">보낼지 정하는 일이다</text>
 
             <line x1="24" y1="200" x2="500" y2="200" stroke="var(--rule)" stroke-width="1"/>
-            <text x="24" y="220" font-size="8.5" fill="var(--ink-soft)">EER — 두 오류율이 같아지는 지점. <tspan fill="var(--ink-faint)">모델 비교엔 편하지만 실무 기준으로는 잘 안 쓴다</tspan></text>
+            <text x="24" y="220" font-size="8.5" fill="var(--ink-soft)">EER — 두 오류율이 같을 때의 값. <tspan fill="var(--ink-faint)">모델 비교엔 편하지만 실무 기준으로는 잘 안 쓴다</tspan></text>
             <text x="24" y="234" font-size="8" fill="var(--ink-faint)">두 오류의 비용이 같은 상황이 거의 없기 때문이다</text>
           </g>
         </svg>
@@ -134,31 +131,31 @@ BODY = r"""
   </section>
 
   <section>
-    <h2><span class="n">03</span>규모가 커지면 같은 임계값이 무너진다</h2>
+    <h2><span class="n">03</span>1:N 검색에서는 건수와 확률을 구분한다</h2>
     <p>
       여기가 실무에서 가장 자주 놓치는 지점이다.
       <strong>임계값은 후보 개수에 의존한다.</strong>
     </p>
     <p>
       1:1 검증(이 둘이 같은가)과 1:N 검색(이 중에 있는가)은 다르다.
-      검색에서는 <em>모든 후보와 비교</em>하므로, 오수락 기회가 후보 수만큼 생긴다.
+      정답이 없는 질의를 비매칭 후보 N개와 전수 비교하고 각 비교의 오수락 확률이 p이면, 임계값을 넘는 후보의 기대 건수는 Np다. 이 식에는 독립 가정이 필요 없다.
     </p>
     <div class="eq">
       <span class="cap">FMR 0.608% (임계값 0.75) 일 때 — 검색 한 번당 기대 오수락</span>
-      <div class="line">후보&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 100 개&nbsp;&nbsp;→&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0.6 건</div>
+      <div class="line">후보&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 100 개&nbsp;&nbsp;→&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0.608 건</div>
       <div class="line">후보&nbsp;&nbsp; 10,000 개&nbsp;&nbsp;→&nbsp;&nbsp;&nbsp;&nbsp; 60.8 건</div>
-      <div class="line">후보 1,000,000 개&nbsp;&nbsp;→&nbsp;&nbsp; <strong>6,082 건</strong></div>
+      <div class="line">후보 1,000,000 개&nbsp;&nbsp;→&nbsp;&nbsp; <strong>6,080 건</strong></div>
       <div class="line">&nbsp;</div>
-      <div class="line">// 모델도 임계값도 그대로인데 결과가 쓸모없어진다</div>
+      <div class="line">같은 후보 분포에서 반환 수를 제한하기 전의 기댓값</div>
     </div>
     <p>
-      후보 100개에서 잘 돌던 시스템을 100만 개로 확장하면,
-      <em>검색할 때마다 6천 건의 오수락</em>이 상위에 섞인다.
-      1등만 본다 해도 그중 하나일 확률이 높아진다.
+      <a href="https://pages.nist.gov/frvt/html/frvt1N.html">FPIR</a>은 정답이 없는 검색 중 잘못된 후보가 하나 이상 반환된 검색의 비율이다.
+      각 판정이 독립이고 확률이 같으며 임계값 통과 시 반환한다면 1 − (1 − p)ᴺ이다. 위 예에서 N = 100이면 약 45.66%다.
+      동일 상품의 연속 사진은 상관되므로 실제 갤러리에서 질의별로 측정한다. 정답이 존재하는 검색의 Top-1 정확도는 정답 점수와 순위까지 알아야 한다.
     </p>
     <div class="note">
       <b>그래서 규모가 커지면 임계값을 다시 잡아야 한다.</b>
-      필요한 FMR 이 <code>1/N</code> 수준으로 내려가야 하므로,
+      검색당 기대 오수락 건수를 일정하게 유지하려면 FMR이 <code>1/N</code> 수준으로 내려가야 하므로,
       <em>훨씬 엄격한 임계값</em>이 필요하고 그만큼 오거부가 는다.
       대규모 검색에서 <strong>모델 성능 요구가 급격히 높아지는</strong> 이유다 —
       단순히 데이터가 많아서가 아니라 오류 예산이 <code>N</code>으로 나뉘기 때문이다.
@@ -166,7 +163,7 @@ BODY = r"""
     <p>
       그래서 실무 지표도 이 형태를 쓴다.
       <em>"FMR 이 1e-4 일 때의 TAR"</em> 처럼 <strong>오수락률을 고정하고 재현율을 보는</strong> 방식이다.
-      단일 정확도 숫자는 임계값에 따라 달라져 비교에 쓸 수 없다.
+      단일 정확도를 비교할 때에도 임계값을 고른 방법과 평가 쌍의 구성을 함께 공개한다.
     </p>
   </section>
 
@@ -203,7 +200,7 @@ BODY = r"""
     <div class="eq">
       <span class="cap">애매한 구간을 따로 뺀다</span>
       <div class="line">점수 ≥ 0.85&nbsp;&nbsp;→ 자동 승인</div>
-      <div class="line">0.60 ~ 0.85&nbsp;&nbsp;→ <strong>사람 검토</strong></div>
+      <div class="line">0.60 ≤ 점수 &lt; 0.85&nbsp;&nbsp;→ <strong>사람 검토</strong></div>
       <div class="line">점수 &lt; 0.60&nbsp;&nbsp;→ 자동 거부</div>
       <div class="line">&nbsp;</div>
       <div class="line">// 겹치는 구간만 사람에게 넘긴다 — 전수 검토보다 훨씬 싸다</div>
@@ -215,15 +212,20 @@ BODY = r"""
   </section>
 
   <section>
-    <h2><span class="n">05</span>임계값은 고정값이 아니다</h2>
+    <h2><span class="n">05</span>임계값을 다시 검증하는 시점</h2>
+    <div class="note">
+      <b>판단을 두 단계로 나눌 수도 있다.</b> <a href="object-tracking.html">다중 객체 추적</a>의
+      <a href="https://arxiv.org/abs/2110.06864">ByteTrack</a>은 높은 점수의 검출과 먼저 연결하고,
+      남은 추적 대상 일부를 낮은 점수의 검출과 다시 비교한다. 낮은 점수의 검출도 기존 궤적과 일치하면 가려진 물체를 추적하는 데 쓸 수 있다.
+    </div>
     <p>
       한 번 정하면 끝이 아니라는 점이 마지막 주제다.
-      <strong>점수 분포는 계속 움직인다.</strong>
+      <strong>입력 환경과 모델에 따라 점수 분포가 달라질 수 있다.</strong>
     </p>
     <ul>
-      <li><strong>카메라·조명이 바뀌면</strong> 같은 쌍의 점수가 통째로 내려간다</li>
+      <li><strong>카메라·조명이 바뀌면</strong> 같은 쌍의 점수가 내려갈 수 있다</li>
       <li><strong>등록 데이터가 늘면</strong> 다른 쌍의 최댓값이 올라간다 (앞 절의 규모 효과)</li>
-      <li><strong>모델을 바꾸면</strong> 점수의 스케일 자체가 달라진다 — 이전 임계값은 무의미하다</li>
+      <li><strong>모델을 바꾸면</strong> 이전 임계값이 목표 오류율을 만족하는지 다시 확인한다</li>
       <li><strong>계절·시간대</strong>에 따라서도 분포가 흔들린다</li>
     </ul>
     <div class="note">
@@ -246,7 +248,7 @@ BODY = r"""
     </p>
     <p>
       정리하면 임계값 설정은 <em>모델 문제가 아니라 제품 문제</em>다.
-      좋은 모델은 두 분포의 겹침을 줄이지만, 겹침을 0으로 만들지는 못한다.
+      분포가 겹친다면 임계값 조정만으로 두 종류의 오류를 모두 없애기 어렵다.
       남은 겹침을 <strong>어느 쪽 오류로 보낼지</strong>는
       비용과 되돌릴 수 있는지가 정하고, 그것은 공학이 아니라 운영의 판단이다.
     </p>
@@ -268,14 +270,11 @@ write(
     h1="유사도 임계값",
     subtitle="어디서 자를 것인가 — 겹치는 구간에서는 오류를 고를 뿐이다",
     dek=(
-        "같은 품목 쌍과 다른 품목 쌍의 점수 분포는 <strong>반드시 겹친다</strong>. "
-        "그래서 임계값 설정은 오류를 없애는 일이 아니라 "
-        "<em>어느 쪽 오류를 감수할지 고르는</em> 일이다. "
-        "게다가 후보가 100개에서 100만 개로 늘면, 같은 임계값에서 "
-        "검색당 오수락이 0.6건에서 <strong>6,000건</strong>이 된다."
+        "오수락률이 0.608%인데 수락한 결과 중 절반이 틀릴 수 있다. <strong>비교하는 쌍의 구성</strong>과 "
+        "검색 후보 수가 정밀도와 검색당 오류에 어떤 영향을 미치는지 살펴본다."
     ),
     spec=[
-        ("전제", "두 분포는 겹친다"),
+        ("전제", "분포가 겹칠 때"),
         ("두 오류", "FMR ↔ FNMR"),
         ("규모 의존", "오류 예산이 N 으로 나뉜다"),
         ("정하는 것", "통계가 아니라 비용"),
@@ -285,5 +284,5 @@ write(
     reading=READING,
     light=LIGHT,
     dark=DARK,
-    date="2026-08-11",
+    date="2026-12-12",
 )

@@ -77,7 +77,7 @@ BODY = r"""
     <h2><span class="n">03</span>가속기가 안 맡으면 소용없다</h2>
     <p>
       요즘 기기에는 CPU 말고도 GPU 와 NPU 가 있다.
-      NPU 는 신경망 연산에 특화돼 있어 훨씬 빠르고 전력도 적게 쓴다.
+      NPU는 지원 연산을 효율적으로 처리할 수 있다. 전송량이 큰 경우에는 <a href="roofline.html">메모리 대역폭</a>과 장치 전환 비용을 함께 측정한다.
       문제는 <strong>모든 연산을 맡지는 못한다</strong>는 것이다.
     </p>
     <p>
@@ -251,5 +251,5 @@ write(
     reading=READING,
     light=LIGHT,
     dark=DARK,
-    date="2026-08-11",
+    date="2026-12-12",
 )

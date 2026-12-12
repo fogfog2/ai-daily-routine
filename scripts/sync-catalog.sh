@@ -17,6 +17,7 @@ cd "$ROOT/scripts"
 
 # 1) 카탈로그 검증 (중복 slug·미정의 단계·빈 단계를 여기서 잡는다)
 python3 catalog.py
+python3 docs/gen_practice.py
 
 # 2) 공개 사이트 목록 데이터
 #    문서 본문을 직접 수록하므로 목록은 내부 경로(docs/<slug>.html)를 가리킨다.
@@ -32,12 +33,15 @@ pages = pathlib.Path(sys.argv[1])
 validate_media(pages)
 docs_dir = pages / "docs"
 
+from docs.experiments import lab_slugs
+labs = lab_slugs(pages)
 items = []
 for row in DOCS:
     t, sub, uid, slug, stage, summ, d = row[:7]
     tags = row[7] if len(row) > 7 else []
     local = (docs_dir / f"{slug}.html").exists()
     items.append({
+        **({"hasLab": True} if slug in labs else {}),
         "title": t, "subtitle": sub, "stage": stage, "summary": summ,
         "updated": d, "slug": slug, "tags": tags,
         "url": href(slug) if local else url(uid, slug),

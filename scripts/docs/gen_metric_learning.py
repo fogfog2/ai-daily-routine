@@ -223,7 +223,7 @@ BODY = r"""
   <section>
     <h2><span class="n">05</span>임계값 — 실무에서 가장 어려운 부분</h2>
     <p>
-      모델이 유사도를 잘 내놓아도 <a href="similarity-threshold.html"><strong>어디서 자를 것인가</strong></a>가 남는다.
+      <a href="hard-negative-mining.html">어려운 음성 쌍</a>으로 학습한 모델도 <a href="open-set-ood.html">미등록 클래스</a>를 만날 수 있다. 모델이 유사도를 잘 내놓아도 <a href="similarity-threshold.html"><strong>어디서 자를 것인가</strong></a>가 남는다.
       그리고 이것이 대개 가장 손이 많이 가는 부분이다.
     </p>
     <p>
@@ -298,5 +298,5 @@ write(
     reading=READING,
     light=LIGHT,
     dark=DARK,
-    date="2026-08-11",
+    date="2026-12-12",
 )

@@ -1,0 +1,297 @@
+"""Generate practical lessons from checked, executable examples."""
+from dataclasses import dataclass
+from html import escape
+if __package__:
+    from .build import write
+else:
+    from build import write
+
+DATE = "2026-12-12"
+
+@dataclass(frozen=True)
+class Lesson:
+    slug: str
+    title: str
+    question: str
+    stage: str
+    tags: str
+    summary: str
+    when: str
+    start: str
+    mechanism: str
+    formula: str
+    example: str
+    code: str
+    bars: str
+    unit: str
+    protocol: str
+    risk: str
+    evidence: str
+    refs: str
+    related: str
+
+    def row(self):
+        return (self.title, self.question, "", self.slug, self.stage, self.summary, DATE, self.tags.split())
+
+LESSONS = [
+Lesson("ema-weights", "가중치 지수이동평균 · EMA", "마지막 스텝의 흔들림을 얼마나 남길까?", "train", "common training",
+"최근 가중치에 더 큰 비중을 주는 별도 모델을 유지한다. 갱신 주기와 감쇠율이 기억하는 시간을 직접 계산한다.",
+"옵티마이저 갱신 직후",
+"마지막 미니배치에 가려진 물체가 몰리면 그 배치가 밀어 준 방향으로 학습이 끝난다. 같은 모델을 한 벌 더 만들어 최근 경로를 부드럽게 따라가게 하면 어떨까? 온라인 모델은 계속 학습하고 평균 모델은 평가용으로 보관한다.",
+"처음에는 학습 모델을 복사한다. 스텝마다 기존 평균에 β, 새 파라미터에 1−β를 배정한다. k번 전 기여는 βᵏ 배로 줄어든다. β=0.99면 반감기는 약 69회다. 10스텝마다 한 번만 복사하면 같은 β로 반감기도 약 690스텝이 된다. 스텝 기준 감쇠를 유지하려면 10회 간격의 계수를 β¹⁰으로 바꾼다. 중간 관측을 건너뛰므로 경로까지 같아지지는 않는다.",
+"m₀ = θ₀  ·  mₜ = β mₜ₋₁ + (1−β) θₜ",
+"초깃값 2에서 두 번 갱신한 파라미터가 4와 3이다. β가 0.9라면 첫 평균은 2.2이고 다음 평균은 2.28이다. 마지막 값 3과 어느 쪽이 좋은지는 검증 데이터로 판단한다.",
+"""m = 2.0
+for weight in (4.0, 3.0):
+    m = 0.9 * m + 0.1 * weight
+assert round(m, 2) == 2.28""",
+"초깃값:2|첫 평균:2.2|둘째 평균:2.28|최종 원본:3","가중치 한 좌표",
+"검출 학습에서 같은 스텝의 원본과 EMA를 eval 모드로 평가한다. 전체 AP, 작은 물체 AP, 조명별 재현율을 같은 검증 세트로 비교한다. PyTorch의 AveragedModel과 get_ema_multi_avg_fn을 쓸 때는 실제 파라미터가 갱신된 뒤 update_parameters를 호출한다. 재시작 파일에는 평균과 갱신 횟수, β를 함께 저장한다.",
+"미세조정 직후에는 이전 도메인의 흔적이 오래 남을 수 있다. 짧은 학습에서는 β를 낮추거나 시작 시점을 늦춰 비교한다. BatchNorm 통계는 별도 버퍼다. 복사·평균·재추정 중 어떤 정책을 썼는지 고정한다. 정수 카운터까지 평균하지 않는다.",
+"EMA 연구는 평균 모델의 일반화와 교사 역할을 구분해 분석한다. DINO에서는 이 평균이 학생에게 학습 목표를 제공한다. 평가용 복사본만 유지하는 실험과 학습 과정 자체가 달라진다.",
+"ema torch dino byol swa","dino-self-distillation swa model-soups"),
+Lesson("swa", "확률적 가중치 평균 · SWA", "한 번의 학습에서 어느 시점을 모을까?", "train", "common training",
+"학습 후반의 여러 지점을 균등하게 평균한다. 저장 시점과 BatchNorm 재추정에 따라 달라지는 결과를 확인한다.",
+"학습 후반 → 평가 직전",
+"같은 학습에서 검증 점수가 비슷한 가중치 세 개를 얻었다. 마지막 것만 남기기 전에 세 점의 중심을 평가해 볼 수 있다. 한 번의 학습 안에서 해를 여러 개 모으므로 별도 모델 세 개를 다시 훈련할 필요가 없다.",
+"원 논문은 비교적 높은 고정 또는 주기적 학습률로 후반 경로를 탐색한다. 주기적 학습률이라면 매 주기의 같은 위상에서 표본을 모은다. 누적 개수 k와 현재 평균만 있으면 과거 체크포인트 전체를 메모리에 둘 필요가 없다.",
+"mₖ = mₖ₋₁ + (θₖ − mₖ₋₁) / k",
+"후반 세 지점의 한 좌표가 1, 5, 3.6이면 첫 두 값의 중심은 3이고 최종 평균은 3.2다. 매번 두 수를 반씩 섞으면 최종값은 3.3이다. 이때 마지막 표본의 비중은 1/2로, 의도한 1/3보다 크다.",
+"""m = 0.0
+for k, w in enumerate([1, 5, 3.6], 1):
+    m += (w - m) / k
+assert round(m, 2) == 3.2""",
+"첫 표본:1|둘째 표본:5|셋째 표본:3.6|SWA:3.2","가중치 한 좌표",
+"전체 학습 예산을 고정한다. 예를 들어 100에폭 가운데 마지막 20에폭에서 5에폭마다 갱신하고 같은 예산의 일반 학습과 비교한다. 평균 전후의 검증 손실과 AP를 기록한다. PyTorch에서는 SWALR로 학습률을 관리하고 통계가 필요한 모델은 update_bn으로 훈련용 입력을 다시 통과시킨다.",
+"학습률이 이미 거의 0이면 비슷한 점만 모인다. 반대로 초기의 덜 학습된 구간까지 포함하면 평균 성능이 나빠질 수 있다. 마지막 체크포인트의 BN 통계를 그냥 가져온 결과와 새로 추정한 결과를 나란히 기록하면 원인을 구분할 수 있다.",
+"Izmailov 등의 실험은 SGD 경로에서 표본을 모으는 방식이다. 평균이 낮은 손실 영역에 머무는지는 두 지점 사이를 보간해 검증 손실을 그려 보면 점검할 수 있다. 두 점의 결과만으로 전체 영역을 보장할 수는 없다.",
+"swa torch ema soup rebase","ema-weights model-soups backprop-optimizers"),
+Lesson("model-soups", "Model Soups", "여러 번의 미세조정 결과를 한 모델에 담을 수 있을까?", "align", "common training efficiency",
+"같은 초기 모델에서 출발한 후보를 균등 평균하거나 검증 성능에 따라 선별한다. 추론 한 번으로 얻는 결과와 앙상블의 차이를 살펴본다.",
+"미세조정 후보 선정 → 양자화 전",
+"같은 사전학습 모델로 학습률과 증강 강도만 바꿔 세 번 학습했다. 가장 좋은 모델만 배포하면 나머지 두 실험은 버려진다. 모델 수를 늘릴 여유가 없는 장비에서는 후보의 가중치를 미리 평균해 하나의 모델로 평가할 수 있다.",
+"Uniform soup은 모든 후보에 같은 비중을 준다. Greedy soup은 검증 점수순으로 시작해 다음 후보를 포함한 평균을 평가한다. 정한 기준을 만족하면 채택하고 채택 개수만 늘린다. 비선형 네트워크이므로 평균 가중치의 출력과 출력의 평균은 일반적으로 다르다.",
+"θ′ = θ̄ + (θ후보 − θ̄) / (채택 수 + 1)",
+"검증 AP가 42.0인 A로 시작한다. A와 B를 평균한 실제 평가값이 42.4라고 가정하면 B를 채택한다. 세 모델을 동일 비중으로 평균한 AP가 41.8이면 C를 제외한다. 아래 코드는 평가값을 미리 넣어 선택 절차만 재현한다.",
+"""kept, score = ["A"], 42.0
+for name, measured in [("B", 42.4), ("C", 41.8)]:
+    if measured > score:
+        kept.append(name)
+        score = measured
+assert kept == ["A", "B"]""",
+"A:42|A + B:42.4|A + B + C:41.8","가상 검증 AP · 0~100",
+"입력 정규화, 클래스 순서, 기반 체크포인트 해시를 먼저 확인한다. 평균은 FP32에서 계산하고 필요한 BN 통계를 다시 추정한다. 단독 최선, 균등 평균, 탐욕 선택, 출력 앙상블의 성능과 장비 지연을 비교한다. 선택 과정에 쓰지 않은 시험 세트로 마지막 한 번을 평가한다.",
+"ResNet과 RegNet처럼 구조가 다르면 좌표별 평균을 정의하기 어렵다. 같은 구조여도 서로 다른 초기화에서 시작하면 채널 대응이 바뀔 수 있다. 같은 기반 모델을 썼어도 두 모델의 중간점에서 손실이 치솟으면 해당 조합을 제외한다.",
+"Wortsman 등은 ICML 2022에서 미세조정한 ViT-G의 ImageNet Top-1 90.94%를 보고했다. 이 값은 특정 모델의 최종 정확도다. 검출 AP 개선 폭으로 옮겨 쓸 수 없다.",
+"soup swa rebase task ties","swa model-merging task-arithmetic weight-space-programming"),
+Lesson("task-arithmetic", "Task Arithmetic", "두 작업의 변화량을 더할 때 기준점은 어디인가?", "align", "common alignment training",
+"공통 기반 가중치를 빼서 작업별 차분을 만들고 덧셈과 감산을 비교한다. 계수에 따라 평균과 같아지는 조건을 계산한다.",
+"작업별 미세조정 후",
+"같은 백본에서 출발한 모델 A는 저조도 사진, B는 가려진 사진으로 미세조정했다. 각 결과에서 출발점을 빼면 학습으로 이동한 방향이 남는다. 이 방향을 얼마나 반영할지 계수로 정한다.",
+"각 작업 벡터는 미세조정된 텐서에서 공통 기반 텐서를 뺀 것이다. 두 계수가 각각 0.5면 기반 항이 상쇄돼 A와 B의 산술평균과 같다. 각각 1이면 기반에서 이동하는 거리가 달라진다. 음수 계수는 해당 방향과 반대로 이동시키는 실험이다.",
+"τᵢ = θᵢ − θ₀  ·  θ′ = θ₀ + ατᴬ + βτᴮ",
+"기준값 10에서 A가 14, B가 8이 됐다면 변화량은 +4와 −2다. 둘을 그대로 더하면 12, 반씩 더하면 11이다. 같은 가중치 두 개라도 계수에 따라 다른 결과가 생긴다.",
+"""base, a, b = 10, 14, 8
+def compose(u, v):
+    return base + u * (a - base) + v * (b - base)
+assert compose(1, 1) == 12
+assert compose(.5, .5) == (a + b) / 2""",
+"기반:10|A:14|B:8|합성:12|평균:11","가중치 한 좌표",
+"원본과 두 단독 모델을 먼저 평가한다. 검증 세트에서 α, β를 0, 0.5, 1로 바꾼 아홉 조합을 비교한다. 저조도와 가림 성능 외에 정상 조명의 회귀를 별도로 기록한다. 헤드 의미가 다르면 공유 백본만 합성하고 각 헤드를 고정해 평가한다.",
+"차분에는 학습 잡음과 원하지 않는 편향도 들어간다. 방향을 빼는 것만으로 데이터 삭제나 망각을 보장할 수 없다. 큰 계수에서 한 작업의 성능이 급락하면 변화량의 크기와 좌표별 부호 충돌을 본다.",
+"Ilharco 등의 연구는 사전학습 모델과 미세조정 모델의 차분으로 작업 추가와 억제를 실험했다. 어떤 정보를 어느 층에서 바꿀지 직접 제안하는 편집 실험과는 비교 기준을 따로 둔다.",
+"task ties soup rebase lora","model-merging model-soups weight-space-programming"),
+Lesson("model-merging", "Model Merging · TIES", "서로 반대로 움직인 가중치를 어떻게 합칠까?", "align", "common alignment efficiency",
+"작업 벡터의 작은 변화와 부호 충돌을 분리한다. TIES의 정리·부호 선택·선택 평균을 세 좌표로 계산한다.",
+"병합 후보 생성 → 작업별 검증",
+"두 분류기를 섞으면 첫 번째 작업의 이득이 사라지는 경우가 있다. 한 좌표를 두 작업이 서로 반대 방향으로 밀었다면 단순 평균에서 변화가 사라질 수 있다. TIES는 남길 방향을 먼저 정한다.",
+"공통 기반에서 뺀 각 벡터의 작은 절댓값을 제거한다(Trim). 남은 값의 합으로 좌표별 부호를 고른다(Elect). 그 부호와 일치하는 0이 아닌 값만 평균한다(Disjoint Merge). 마지막으로 병합 강도 λ를 곱해 기반에 더한다.",
+"sⱼ = sign(Σᵢ Δᵢⱼ)  ·  θ′ⱼ = θ₀ⱼ + λ mean(Δᵢⱼ | sⱼ Δᵢⱼ > 0)",
+"세 작업의 차분이 (4, 0.2, 1), (−2, 3, 0.1), (1, 2, −0.1)이다. 각각 절댓값 상위 두 개만 남긴다. 첫 좌표의 부호는 양수이므로 4와 1만 평균한다. 둘째 좌표는 3과 2, 셋째는 1만 남는다.",
+"""rows = [(4, .2, 1), (-2, 3, .1), (1, 2, -.1)]
+def trim(row):
+    cut = sorted(map(abs, row))[-2]
+    return [v if abs(v) >= cut else 0 for v in row]
+def elect(col):
+    keep = [v for v in col if v * sum(col) > 0]
+    return sum(keep) / len(keep) if keep else 0
+assert list(map(elect, zip(*map(trim, rows)))) == [2.5, 2.5, 1]""",
+"좌표 1:2.5|좌표 2:2.5|좌표 3:1","병합한 변화량 · λ 적용 전",
+"같은 모델과 데이터에서 단순 평균, 작업 벡터 합, TIES를 비교한다. 유지 비율과 λ는 검증 세트에서만 정한다. 평균 점수와 가장 크게 악화된 작업의 점수 차이를 함께 기록한다. 위 코드는 합이 0이면 변화량을 0으로 두며 경계 동률은 모두 유지한다.",
+"뉴런 순서가 다르면 부호 충돌 자체가 의미 없을 수 있다. 동일 초기화와 텐서 키, 출력 라벨 순서를 확인한다. LoRA는 같은 층의 실제 ΔW를 복원해 비교한다. 인자 A와 B를 따로 평균하면 원래 없던 교차항이 생긴다.",
+"TIES 연구는 작은 변화와 부호 충돌을 서로 다른 간섭 원인으로 다룬다. Git Re-Basin은 순열 대칭에 따른 뉴런 대응을 다룬다. 좌표를 맞추는 문제와 그 좌표에서 어떤 값을 남길지는 단계가 다르다.",
+"ties task rebase soup lora","task-arithmetic model-soups weight-space-learning lora"),
+Lesson("hard-negative-mining", "Hard Negative Mining", "가장 비슷한 오답이 언제 학습에 도움이 될까?", "train", "vision feature training",
+"배치 속 가까운 오답을 찾고, 너무 쉬운 쌍과 의심스러운 라벨을 구분한다. 검증 세트로 혼동 개선과 전체 성능을 함께 측정한다.",
+"임베딩 학습 · 배치 구성",
+"투명 용기에 든 오이와 애호박을 구분해야 하는데 배치에는 음료수만 잔뜩 있다면 대부분의 음성 쌍이 이미 멀다. 손실에 기여할 만한 오답을 배치 안에서 골라 학습 신호를 만든다.",
+"기준 샘플 a와 같은 정체성의 p, 다른 정체성의 n을 고른다. 거리가 작을수록 가깝다. d(a,n)이 d(a,p)보다 작으면 hard, 그보다 크면서 마진 안에 들면 semi-hard다. Batch-hard는 기준마다 가장 먼 양성과 가장 가까운 음성을 고른다. 자기 자신은 양성에서 제외한다.",
+"L = max(0, d(a,p) − d(a,n) + m)",
+"제곱 유클리드 거리로 양성이 0.30, 마진이 0.20이다. 음성 거리가 0.18이면 손실은 0.32, 0.42이면 0.08, 0.85이면 0이다. 가운데 사례가 semi-hard다. 거리 함수를 바꾸면 같은 마진의 의미도 달라진다.",
+"""positive, margin = .30, .20
+negatives = [.18, .42, .85]
+loss = [max(0, positive - n + margin) for n in negatives]
+assert [round(x, 2) for x in loss] == [.32, .08, 0]""",
+"Hard:0.32|Semi-hard:0.08|Easy:0","삼중항 손실",
+"예컨대 16개 품목을 4장씩 뽑으면 배치 64장에서 기준 하나당 양성 3개와 음성 60개가 생긴다. 촬영 세션을 섞고 동일 영상을 복사한 프레임은 제거한다. 무작위·semi-hard·batch-hard를 같은 배치 예산에서 비교한다. 혼동 품목의 Recall@1과 전체 FMR을 함께 기록한다.",
+"가장 가까운 음성은 라벨 오류일 수 있다. 포장 단위와 개별 상품을 같은 것으로 볼지 먼저 결정한다. 반복해서 뽑히는 상위 음성 쌍을 사람이 확인한다. 모든 음성을 쓰는 지도 대조학습에서는 온도가 어려운 음성에 주어지는 비중에도 영향을 준다.",
+"FaceNet은 온라인 삼중항 선택을, Hermans 등은 배치 내부에서 어려운 쌍을 고르는 전략을 다룬다. 논문 간 수치를 비교하기 전에 백본, 분할, 거리 정의와 평가 프로토콜부터 맞춘다.",
+"face hard supcon metric arc","metric-learning similarity-threshold open-set-ood"),
+Lesson("open-set-ood", "Open-set Recognition과 OOD", "처음 보는 물체와 낯선 촬영 조건을 구분할 수 있을까?", "eval", "vision feature safety",
+"미등록 클래스 거부와 입력 분포 변화 탐지를 분리한다. 알려진 물체를 얼마나 유지하면서 미지 입력을 거르는지 측정한다.",
+"검증 → 거부 임계값 설정",
+"학습에 없던 과일을 처음 본 경우와 익숙한 과일을 적외선 카메라로 찍은 경우를 생각해 보자. 앞은 클래스 집합이 바뀌었고 뒤는 촬영 분포가 달라졌다. 후자도 인식해야 하는 제품이라면 무조건 거부하는 정책은 손해다.",
+"개방집합 인식은 알려진 클래스를 분류하면서 미등록 클래스를 거부한다. OOD 탐지는 정해 둔 기준 분포에서 벗어났는지를 판단한다. 가장 단순한 기준선은 최대 소프트맥스 확률(MSP)이다. 임베딩에서는 등록 벡터와의 최대 코사인 유사도도 비교할 수 있다.",
+"수락 조건  maxₖ p(k | x) ≥ t  ·  미지 수락률 = 수락한 미지 수 / 전체 미지 수",
+"알려진 사진 100장 중 92장을 수락하고 그중 87장을 맞혔다. 미지 40장 중 8장도 통과했다. 알려진 입력 유지율은 92%, 알려진 입력의 정분류·수락률은 87%, 미지 수락률은 20%다. 수락된 알려진 입력만 보면 정확도는 약 94.6%로 보인다.",
+"""known, accepted, correct = 100, 92, 87
+unknown, leaked = 40, 8
+assert correct / known == .87
+assert round(correct / accepted, 3) == .946
+assert leaked / unknown == .2""",
+"알려진 입력 유지:92|정분류 및 수락:87|미지 입력 수락:20","비율(%) · 분모는 본문 참조",
+"기존 품목의 새 촬영 세션, 외형이 비슷한 미등록 품목, 완전히 다른 물체, 센서 변화 네 그룹을 분리한다. 검증에 쓴 미지 품목과 시험용 미지 품목도 겹치지 않게 한다. 알려진 입력 유지율을 같은 수준으로 맞춘 뒤 그룹별 미지 수락률과 검토 대기량을 비교한다.",
+"분포 밖에서도 softmax가 과신할 수 있다. 에너지 점수는 로짓의 절대 수준에도 반응한다. E = −T log Σ exp(zₖ/T)를 쓰면 보통 낮은 쪽을 분포 안으로 보며 점수 방향을 명시해야 한다. 갤러리 확장이나 양자화 후에는 임계값을 재검증한다.",
+"OpenMax는 열린 클래스 집합의 문제를 다루고, MSP·ODIN·에너지 기반 연구는 다른 점수와 입력 처리 전략을 비교한다. 어느 범위까지 정상으로 정의했는지에 따라 같은 사진의 정답이 달라진다.",
+"open msp odin energy oe","similarity-threshold hard-negative-mining evaluation-benchmarks"),
+Lesson("roofline", "Roofline 모델과 메모리 대역폭", "연산량을 절반으로 줄여도 지연이 그대로인 이유", "infer", "common on-device efficiency",
+"연산량과 이동 바이트를 나눠 병목을 추정한다. 가속기의 처리량 상한과 실행 시간 하한을 실제 프로파일과 비교한다.",
+"백본 선정 → 장비 프로파일링",
+"중간 특징 맵을 외부 메모리에 두 번 기록하는 경량 모델은 곱셈이 적어도 느릴 수 있다. 가속기가 계산할 수 있는 양과 데이터가 도착하는 속도 두 가지가 처리량을 제한한다.",
+"관찰할 메모리 경계를 먼저 정한다. 외부 DRAM을 기준으로 연산 수 F를 읽고 쓴 바이트 Q로 나눈 값이 연산 집약도 I다. 같은 정밀도에서 계산 상한 P와 지속 대역폭 B를 사용한다. P/B보다 왼쪽이면 대역폭 상한이 더 낮다.",
+"I = F / Q  ·  처리량 ≤ min(P, B I)  ·  시간 ≥ max(F / P, Q / B)",
+"가상 장비가 초당 4조 연산, 20 GB/s를 낸다고 하자. 연산 20억 회와 전송 40 MB는 각각 0.5 ms와 2 ms가 걸린다. 연산만 반으로 줄여도 하한은 2 ms다. 전송량만 10 MB로 줄이면 하한이 0.5 ms가 된다. 여기서는 십진 단위와 MAC당 2연산을 사용한다.",
+"""def bound_ms(ops, size):
+    return 1000 * max(ops / 4e12, size / 20e9)
+assert bound_ms(2e9, 40e6) == 2
+assert bound_ms(1e9, 40e6) == 2
+assert bound_ms(2e9, 10e6) == .5""",
+"원본:2|연산 절반:2|전송 ¼:0.5","시간 하한(ms)",
+"같은 입력 크기와 배치에서 준비 실행 후 장비 완료를 기다려 지연을 잰다. 연산자별 실행 위치와 DRAM 카운터를 수집하고, 융합 전후 쓰기 횟수와 p50·p95를 비교한다. 중간 결과가 SRAM에 남는다면 논리적 텐서 크기를 모두 더한 값보다 외부 트래픽이 작다.",
+"하한을 실측 지연으로 해석하지 않는다. 작은 커널, 코어 이용률, 동기화, 온도에 따른 클럭 제한이 남는다. INT8 TOPS와 FP16 연산 수를 섞거나 한쪽에서만 MAC을 두 번 세면 비교가 어긋난다.",
+"Williams 등의 Roofline은 연산 집약도에 따른 상한 모델이다. 모바일 CNN의 depthwise 연산은 채널 간 재사용이 제한되므로 실제 하드웨어에서 일반 합성곱과 비교할 가치가 있다.",
+"roof survey mobile mobile2 one","efficient-backbone mobile-runtime structural-reparameterization"),
+Lesson("structural-reparameterization", "Structural Re-parameterization", "학습용 세 갈래를 배포용 합성곱 하나로 바꾸기", "infer", "vision on-device arch",
+"RepVGG의 Conv–BN 접기와 병렬 커널 덧셈을 직접 계산한다. 변환 후 출력 일치와 정수 양자화 오차를 따로 점검한다.",
+"학습 완료 → 배포 그래프 변환",
+"같은 입력에 3×3 합성곱, 1×1 합성곱, 항등 경로를 각각 적용해 더한 뒤 ReLU를 통과시킨다. 각 경로의 BN 통계를 고정하면 합산 전에는 아핀 연산만 남는다. 이때 세 경로를 한 커널과 한 편향으로 합칠 수 있다.",
+"출력 채널마다 a = γ / √(분산 + ε)를 계산한다. Conv에는 a를 곱하고 편향에 평균과 β를 반영한다. 1×1 커널은 3×3 중앙에 놓고 나머지는 0으로 둔다. 항등 경로는 대응되는 입출력 채널의 중앙만 1인 커널로 표현한 뒤 BN을 접는다.",
+"W′ = a W  ·  b′ = a(b − μ) + β  ·  W배포 = Σ W′  ·  b배포 = Σ b′",
+"한 채널에서 중심 외 가중치를 0으로 두자. BN을 접은 세 경로가 2x+1, 3x−2, x라면 합은 6x−1이다. 입력 2에서는 각 경로가 5, 4, 2를 내며 합과 단일 경로가 모두 11이다.",
+"""def branches(x):
+    return (2*x + 1) + (3*x - 2) + x
+for x in [-2, 0, 2]:
+    assert branches(x) == 6*x - 1
+assert branches(2) == 11""",
+"3×3:5|1×1:4|항등:2|단일 커널:11","입력 2에서 활성화 전 출력",
+"원본을 eval 모드로 고정하고 복사본만 변환한다. 같은 실제 입력과 경계 픽셀 테스트에서 로짓의 최대 절대 오차를 확인한다. 허용 오차 안이면 배포 그래프를 내보낸 뒤 다시 비교한다. PTQ는 변환된 그래프에서 보정하고 장비의 커널 실행 수와 지연을 측정한다.",
+"합산 전 개별 ReLU가 있다면 선형 결합이 성립하지 않는다. stride·padding·group과 공간 정렬도 맞아야 한다. FP32에서 등가여도 반올림과 커널 범위 변화로 INT8에서는 오차가 커질 수 있다.",
+"RepVGG와 MobileOne은 학습 그래프와 추론 그래프를 다르게 설계한다. 일반 컴파일러의 연산자 융합은 중간 메모리 쓰기를 줄이면서도 내부 연산은 남길 수 있다. 두 방식의 실제 결과를 그래프와 프로파일에서 구분한다.",
+"rep one repq mobile2 jacob","efficient-backbone roofline quantization-error"),
+Lesson("quantization-error", "양자화 오차 분석과 혼합 정밀도", "한 층만 FP16으로 복구한다면 어디를 고를까?", "infer", "vision on-device efficiency",
+"출력 오차가 큰 층과 최종 정확도에 민감한 층을 구분한다. 한 층씩 복구한 결과와 실행 지연을 함께 비교한다.",
+"PTQ 보정 후 → 배포 검증",
+"층별 오차가 가장 큰 곳부터 FP16으로 바꾸면 정확도가 회복될까? 뒤쪽 연산이 잡음을 상쇄할 수도 있고 작은 차이가 두 클래스의 순위를 뒤집을 수도 있다. 오차 크기와 실제 성능 민감도를 별도로 측정한다.",
+"첫 실험에서는 동일한 FP 입력을 한 층에 넣고 양자화 후 복원한 출력과 비교한다. 둘째 실험에서는 누적 오차를 포함한 전체 INT8 모델에서 해당 층만 복구한다. 복원한 활성값의 축·스케일·영점을 맞춘 뒤 원소별 오차와 방향 변화를 계산한다.",
+"MSE = Σᵢ (yᵢ − ŷᵢ)² / n  ·  회복량 = AP복구 − AP전체INT8",
+"가상 기준선은 FP32 40.0 AP, INT8 38.0 AP다. 한 층씩 복구한 AP가 A 38.2, B 39.4, C 39.1이면 B의 회복량은 1.4%p다. 추가 지연 예산이 0.5 ms이고 B만 0.9 ms가 걸린다면 C가 더 좋은 후보일 수 있다.",
+"""trials = {"A": (38.2, .2), "B": (39.4, .9), "C": (39.1, .4)}
+valid = {k: ap for k, (ap, ms) in trials.items() if ms <= .5}
+assert max(valid, key=valid.get) == "C"
+assert round(valid["C"] - 38, 1) == 1.1""",
+"A:0.2|B:1.4|C:1.1","기준선 대비 AP 회복량(%p)",
+"보정 세트를 고정하고 검증 데이터에서 후보를 추린다. 임베딩은 코사인 유사도뿐 아니라 이웃 순위가 뒤집힌 비율도 기록한다. 층을 묶어 재컴파일한 후 입력 복사부터 후처리까지의 지연과 메모리를 다시 잰다. 최종 설정은 별도 시험 세트로 확인한다.",
+"개별 회복량의 합은 조합 효과를 보장하지 않는다. FP16 경계가 추가되면 변환 비용이 생기고 일부 연산은 CPU로 이동할 수 있다. 0 벡터의 코사인 값은 정의되지 않으므로 별도 집계한다.",
+"HAWQ 계열은 손실 곡률로 정밀도 배치의 민감도를 추정한다. 여기서 사용한 단일 층 복구는 직접 다시 평가하는 방식이다. 두 접근은 필요한 계산 예산이 다르다.",
+"jacob white hawq hawq2 obc","ondevice-quantization calibration structural-reparameterization qat"),
+]
+
+SOURCES = {
+    "ema": ("2411.18704", "Exponential Moving Average of Weights in Deep Learning"),
+    "torch": ("https://docs.pytorch.org/docs/main/generated/torch.optim.swa_utils.AveragedModel.html", "PyTorch · AveragedModel"),
+    "dino": ("2104.14294", "Emerging Properties in Self-Supervised Vision Transformers"),
+    "byol": ("2006.07733", "Bootstrap Your Own Latent"),
+    "swa": ("1803.05407", "Averaging Weights Leads to Wider Optima and Better Generalization"),
+    "soup": ("https://proceedings.mlr.press/v162/wortsman22a.html", "Model soups · ICML 2022"),
+    "rebase": ("2209.04836", "Git Re-Basin"),
+    "task": ("2212.04089", "Editing Models with Task Arithmetic"),
+    "ties": ("2306.01708", "TIES-Merging"),
+    "lora": ("2106.09685", "LoRA"),
+    "face": ("1503.03832", "FaceNet"),
+    "hard": ("1703.07737", "In Defense of the Triplet Loss for Person Re-Identification"),
+    "supcon": ("2004.11362", "Supervised Contrastive Learning"),
+    "metric": ("2003.08505", "A Metric Learning Reality Check"),
+    "arc": ("1801.07698", "ArcFace"),
+    "open": ("1511.06233", "Towards Open Set Deep Networks"),
+    "msp": ("1610.02136", "A Baseline for Detecting Misclassified and Out-of-Distribution Examples"),
+    "odin": ("1706.02690", "ODIN"),
+    "energy": ("2010.03759", "Energy-based Out-of-distribution Detection"),
+    "oe": ("1812.04606", "Deep Anomaly Detection with Outlier Exposure"),
+    "roof": ("https://doi.org/10.1145/1498765.1498785", "Roofline · Communications of the ACM"),
+    "survey": ("1703.09039", "Efficient Processing of Deep Neural Networks"),
+    "mobile": ("1704.04861", "MobileNets"),
+    "mobile2": ("1801.04381", "MobileNetV2"),
+    "one": ("2206.04040", "MobileOne"),
+    "rep": ("2101.03697", "RepVGG"),
+    "repq": ("2311.05317", "RepQ"),
+    "jacob": ("1712.05877", "Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference"),
+    "white": ("2106.08295", "A White Paper on Neural Network Quantization"),
+    "hawq": ("1905.03696", "HAWQ"),
+    "hawq2": ("1911.03852", "HAWQ-V2"),
+    "obc": ("2208.11580", "Optimal Brain Compression"),
+}
+
+def citation(key):
+    target, name = SOURCES[key]
+    if not target.startswith("https://"):
+        target = "https://arxiv.org/abs/" + target
+    return f'<a href="{target}">{escape(name)}</a>'
+
+def plot(item):
+    values = [pair.split(":") for pair in item.bars.split("|")]
+    ceiling = 100 if item.unit.startswith(("가상 검증", "비율")) else max(float(v) for _, v in values)
+    desc = escape(item.unit + " · " + item.bars.replace("|", ", "), quote=True)
+    rows = []
+    for i, (label, value) in enumerate(values):
+        width = 268 * float(value) / ceiling
+        rows.append(f'''<g transform="translate(0 {i*38+6})">
+          <text x="8" y="21">{escape(label)}</text>
+          <rect x="142" y="7" width="268" height="16" rx="3" fill="var(--rule)"/>
+          <rect x="142" y="7" width="{width:.2f}" height="16" rx="3" fill="var(--accent)"/>
+          <text x="470" y="21" text-anchor="end">{value}</text></g>''')
+    return f'''<figure><svg viewBox="0 0 480 {len(rows)*38+12}" role="img" aria-label="{desc}" style="width:100%;display:block">
+    <g fill="var(--ink)" font-size="15">{''.join(rows)}</g></svg>
+    <figcaption>설명용 예제 · {escape(item.unit)} · 막대는 0에서 시작한다.</figcaption></figure>'''
+
+def render(item, titles):
+    links = ' · '.join(f'<a href="{k}.html">{escape(titles[k])}</a>' for k in item.related.split())
+    parts = [
+        ("문제가 생기는 순간", f'<p>{item.start}</p>'),
+        ("계산 원리", f'<p>{item.mechanism}</p><div class="eq"><span class="cap">핵심 식</span>{escape(item.formula)}</div>'),
+        ("숫자로 확인하기", f'<p>{item.example}</p>{plot(item)}<details open><summary>Python 3으로 계산 확인</summary><pre class="eq" style="white-space:pre-wrap;overflow-wrap:anywhere">{escape(item.code)}</pre></details>'),
+        ("실험 설계와 실패 조건", f'<p>{item.protocol}</p><div class="note"><b>주의할 점</b> {item.risk}</div>'),
+        ("연구 결과의 해석", f'<p>{item.evidence}</p><p>이어서 읽기 · {links}</p>'),
+    ]
+    body = '\n'.join(f'<section><h2><span class="n">{i:02}</span>{name}</h2>{markup}</section>' for i, (name, markup) in enumerate(parts, 1))
+    colors = {"train": ("#24654c", "#8ad7b6"), "align": ("#6441a0", "#c7afff"),
+              "infer": ("#105c95", "#98ceff"), "eval": ("#92411d", "#ffb284")}
+    light, dark = colors[item.stage]
+    def palette(tokens):
+        return dict(zip("paper panel ink ink-soft ink-faint rule rule-strong accent accent-fill accent-line muted muted-fill warn".split(), tokens.split()))
+    write(item.slug + ".html", title=item.title, eyebrow="AI Concepts · 실무 노트", h1=escape(item.title),
+          subtitle=item.question, dek=item.summary, spec=[("적용 시점", item.when), ("예제", "Python 3 · 표준 문법"), ("근거", "원문과 가상 계산 구분")],
+          body=body, reading=[citation(k) for k in item.refs.split()], date=DATE,
+          light=palette(f"#fafaf7 #f1f1ed #1b2029 #374251 #53616a #d8ddd9 #aab3b5 {light} #e8eeee {light} #738088 #dee2e3 #99361c"),
+          dark=palette(f"#14171d #1e232a #f6f5f1 #cbd2da #a9b4bf #37414b #56646f {dark} #23313b {dark} #939ca4 #303844 #ffb180"))
+
+def generate(rows):
+    titles = {row[3]: row[0] for row in rows}
+    for lesson in LESSONS:
+        render(lesson, titles)
+
+if __name__ == "__main__":
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from catalog import DOCS
+    generate(DOCS)

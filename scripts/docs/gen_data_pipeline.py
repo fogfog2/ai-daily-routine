@@ -86,7 +86,7 @@ BODY = r"""
     <h2><span class="n">03</span>라벨은 정답이 아니다</h2>
     <p>
       라벨을 <em>객관적 사실</em>로 보면 곤란해진다.
-      사람이 붙인 것이므로 <strong>불일치가 반드시 생긴다</strong>.
+      사람이 붙인 것이므로 <strong>경계 사례에서 불일치가 생길 수 있다</strong>.
     </p>
     <p>
       같은 이미지를 여러 명에게 주면 답이 갈린다.
@@ -283,5 +283,5 @@ write(
     reading=READING,
     light=LIGHT,
     dark=DARK,
-    date="2026-08-11",
+    date="2026-12-12",
 )

@@ -5,6 +5,8 @@
 겹침이 거의 없고, 순서 자체가 읽는 순서가 된다.
 """
 
+from docs.gen_practice import LESSONS
+
 STAGES = [
     {
         "id": "basics",
@@ -173,7 +175,7 @@ DOCS = [
      ["vision", "on-device", "arch"]),
     ("경량 백본", "휴대폰에서 도는 신경망",
      "", "efficient-backbone", "arch",
-     "공간과 채널을 분리해 8~9배를 아끼는 법, 그리고 FLOPs 를 줄여도 안 빨라지는 이유.", "2026-08-11",
+     "공간과 채널을 분리해 8~9배를 아끼는 법, 그리고 FLOPs 를 줄여도 안 빨라지는 이유.", "2026-12-12",
      ["vision", "on-device", "arch"]),
     ("Graph Neural Networks", "격자도 수열도 아닌 데이터",
      "", "graph-neural-networks", "arch",
@@ -199,11 +201,11 @@ DOCS = [
      "판별자를 손실 함수로 쓴 발상, 그리고 확산 모델에 자리를 내준 이유.", "2026-08-10", ["vision", "generative", "training"]),
     ("메트릭 러닝", "같은 것은 가깝게, 다른 것은 멀게",
      "", "metric-learning", "train",
-     "클래스가 정해지지 않은 세계에서 거리 자체를 학습한다. 삼중항에서 각도 마진까지.", "2026-08-11",
+     "클래스가 정해지지 않은 세계에서 거리 자체를 학습한다. 삼중항에서 각도 마진까지.", "2026-12-12",
      ["vision", "feature", "training"]),
     ("DINO 와 자기증류", "라벨 없이 배운 시각 특징",
      "", "dino-self-distillation", "train",
-     "교사가 학생의 과거 평균인데도 붕괴하지 않는 이유. 센터링과 샤프닝의 균형에서 DINOv3까지.", "2026-08-12",
+     "교사가 학생의 과거 평균인데도 붕괴하지 않는 이유. 센터링과 샤프닝, DINOv3, 임베딩 검색과 경량화 실험.", "2026-12-12",
      ["vision", "feature", "training"]),
     ("ControlNet", "말로 못 하는 것을 그림으로",
      "", "controlnet", "train",
@@ -268,10 +270,10 @@ DOCS = [
 
     ("Weight-Space Programming", "LLM이 신경망 가중치를 읽고 고친다",
      "", "weight-space-programming", "align",
-     "직접 가중치 편집의 원리, Qwen 반복 억제 사례와 평가 한계, 선형 예제.", "2026-11-06", ["common", "alignment", "training", "efficiency"]),
+     "직접 가중치 편집의 원리, Qwen 반복 억제 사례와 평가 한계, 선형 예제와 비전 모델 대조 실험 설계.", "2026-12-12", ["common", "alignment", "training", "efficiency"]),
     ("LoRA", "얼린 가중치 옆에 샛길을 내다",
      "dfdb6442-a674-4514-8fd7-9347669eca80", "lora", "align",
-     "ΔW를 저랭크로 쪼개 학습 파라미터를 0.06%로 줄이는 법.", "2026-08-07", ["common", "alignment", "efficiency"]),
+     "4,096 × 4,096 행렬에서 랭크 8의 학습 비율 0.39%를 계산하고 병합 비용을 구분한다.", "2026-12-12", ["common", "alignment", "efficiency"]),
     ("RLHF", "선호를 손실 함수로 번역하다",
      "8cbf3343-09a7-4c84-a2eb-cdb53ee864b2", "rlhf", "align",
      "선호 쌍을 보상으로 바꾸고, 끝내 보상 모델을 소거해 버린 DPO의 유도까지.", "2026-08-08", ["llm", "alignment"]),
@@ -309,11 +311,11 @@ DOCS = [
      "4비트에서도 버티는 이유는 목표를 바꿨기 때문. GPTQ와 AWQ.", "2026-08-09", ["common", "efficiency", "on-device"]),
     ("온디바이스 양자화", "INT8 로 실제 굴리기",
      "", "ondevice-quantization", "infer",
-     "가중치만이 아니라 활성값까지. per-channel 이 필요한 이유를 단계 수로 보인다.", "2026-08-11",
+     "W8A8 정수 내적과 채널별 스케일, INT32 편향 범위 및 실제 장비의 실행 경로를 확인한다.", "2026-12-12",
      ["vision", "on-device", "efficiency"]),
     ("캘리브레이션", "보지 못한 입력의 범위를 정하기",
      "", "calibration", "infer",
-     "활성값 범위를 몇백 장으로 추정한다. 최댓값을 쓸 것인가 잘라낼 것인가.", "2026-08-11",
+     "활성값 범위 추정과 보정 데이터 규모별 수렴 실험.", "2026-12-12",
      ["vision", "on-device", "efficiency"]),
     ("QAT", "깎일 것을 알고 자라게 하기",
      "", "qat", "infer",
@@ -332,7 +334,7 @@ DOCS = [
      "데이터·텐서·파이프라인 병렬의 분담과 통신량. ZeRO가 줄인 중복.", "2026-08-10", ["common", "systems", "training"]),
     ("데이터 파이프라인", "모델보다 오래 걸리는 일",
      "", "data-pipeline", "infra",
-     "수집·라벨링·검수는 일방향이 아니라 순환이다. 라벨 불일치를 활용하는 법.", "2026-08-11",
+     "수집·라벨링·검수는 일방향이 아니라 순환이다. 라벨 불일치를 활용하는 법.", "2026-12-12",
      ["common", "systems", "training"]),
     ("실험 관리", "재현할 수 없는 개선은 개선이 아니다",
      "", "experiment-tracking", "infra",
@@ -382,7 +384,7 @@ DOCS = [
      ["common", "feature", "systems"]),
     ("모바일 추론 런타임", "모델과 기기 사이",
      "", "mobile-runtime", "apply",
-     "연산자 지원이 모델을 정한다. 그래프 분할과 전처리 불일치, 그리고 발열.", "2026-08-11",
+     "연산자 지원이 모델을 정한다. 그래프 분할과 전처리 불일치, 그리고 발열.", "2026-12-12",
      ["vision", "on-device", "systems"]),
     ("LLM 서빙 — 배칭과 스케줄링", "한 장비에 여러 요청을 태우다",
      "", "llm-serving", "apply",
@@ -391,10 +393,10 @@ DOCS = [
     # ---- 08 평가·안전 ----
     ("평가와 벤치마크", "무엇을 재고 있는가",
      "", "evaluation-benchmarks", "eval",
-     "점수가 오르는 것과 능력이 오르는 것의 차이. 오염과 포화, 그리고 대안.", "2026-08-10", ["common", "safety"]),
+     "데이터 오염과 포화, 추론 예산과 성공당 비용을 비교하는 법.", "2026-12-12", ["common", "safety"]),
     ("유사도 임계값", "어디서 자를 것인가",
      "", "similarity-threshold", "eval",
-     "두 분포는 반드시 겹친다. 규모가 커지면 같은 임계값이 무너지는 이유까지.", "2026-08-11",
+     "FMR과 정밀도의 분모, 1:N 검색의 기대 오수락 건수와 FPIR을 계산한다.", "2026-12-12",
      ["vision", "feature", "safety"]),
     ("화질 평가 지표", "무엇을 재고 있는가",
      "", "image-quality-metrics", "eval",
@@ -476,11 +478,16 @@ DOCS = [
      ["vision", "detection", "efficiency"]),
     ("＋ YOLOv5 (심화)", "격자 위에 앵커를 놓다",
      "e3fde2cf-aa7d-4998-9403-e20e893e89bd", "yolov5", "detect",
-     "앵커 디코딩 공식, 이웃 칸까지 쓰는 정적 라벨 할당, 그리고 모델 스케일링.", "2026-08-06", ["vision", "detection", "on-device"]),
+     "기존 v7.0의 앵커 디코딩과 라벨 할당을 살펴보고 YOLOv5u의 출력 후보 수와 비교한다.", "2026-12-12", ["vision", "detection", "on-device"]),
     ("＋ YOLOX (심화)", "앵커를 걷어내고 머리를 나누다",
      "8cbd9ed8-0e68-4ee9-aa7f-83b014652264", "yolox", "detect",
      "성능을 끌어올린 것이 왜 백본이 아니라 라벨 할당이었는지.", "2026-08-06", ["vision", "detection", "on-device"]),
 ]
+
+# Preserve ordering within each stage for previous/next navigation.
+for lesson in LESSONS:
+    position = max(i for i, row in enumerate(DOCS) if row[4] == lesson.stage)
+    DOCS.insert(position + 1, lesson.row())
 
 ARCHIVE_URL = "https://claude.ai/code/artifact/1d524519-2d1c-4a35-83b1-a64eddcae541"
 

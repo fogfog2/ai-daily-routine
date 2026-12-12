@@ -1,5 +1,14 @@
 # DOCS-BACKLOG — 문서 후보 목록
 
+## 2026-12-12 검토 후 우선순위
+
+등록한 실무 노트는 EMA, SWA, Model Soups, Task Arithmetic, TIES, Hard Negative Mining, Open-set/OOD, Roofline, 구조 재매개변수화, 양자화 오차 분석이다. 과거 후보표보다 현재 카탈로그를 먼저 확인한다.
+
+1. 학습 데이터와 적응 · Test-Time Adaptation, Continual Learning, Long-tailed Recognition, Pseudo Labeling, Domain Adaptation. Active Learning은 데이터 파이프라인의 기존 절을 확장한다.
+2. 비전 · 지도 대조학습, 세부 분류, 영상 객체 분할과 시간적 일관성. ArcFace와 CosFace는 메트릭 러닝의 기존 설명과 연결한다.
+3. 장비 · NPU의 SRAM·MAC, 연산자 융합, ONNX 그래프 최적화, 장비별 프로파일링과 Hardware-aware NAS.
+4. 추론과 에이전트 · Test-Time Compute, Process Reward Model, Context Compression, Prefix Caching, Agent Memory와 Evaluation, Multimodal Reasoning, World Models. LLM 심판은 기존 평가 문서에 보완한다.
+
 **매일 1편**을 여기서 골라 씁니다. 절차는 [ROUTINE.md](ROUTINE.md) `[B]` 를 따릅니다.
 
 > **고르는 원칙.** 가장 좋은 후보는 **기존 문서가 여러 번 언급했는데 전용 문서가 없는 것**입니다.

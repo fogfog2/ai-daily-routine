@@ -4,6 +4,7 @@
 
 | 날짜 | 결과 | 건수 | 분류 구성 / 비고 |
 |---|---|---|---|
+| 2026-12-12 | 기술 문서 검토 | 101 → 111편 | 기존 12편 수정, 실무 노트 10편, 실험 8종, 출처·계산 검증 추가. [검토 기록](REVIEW-2026-12-12.md) |
 | 2026-12-12 | 두 트랙 뉴스·공개 벤치마크 확인 | 기술3·제품2 / 최근24시간2·최근7일 미게시3 | 원문12-10 연구3건·12-11 Astra/캐시 과금 예고2건, 확인일KST12-12. WSP 개념제거·픽셀 프로그램/동결 diffusion·KV 재사용/4비트 저장·기기 조건·weights 공개 상태 구분. Astra persistent vs max 공식 내부 평가1개 추가, 기존AA/사용자 비교표 보존·비용null. AA 평가게시일/조건·Nano3/Transcribe1 비교표·Qwen4 MTP 정량 평가 대기, 다음 실행 재확인. build-news/build-benchmarks·benchmark검사16개·ship89문서/링크/유출검사 통과. 양쪽main 게시·Pages48924219300 성공·공개JSON byte일치·Chromium 신규5기사/비교2평가/비용null/모바일 검증 통과. script의 문서공백 변경은 원본 복구해 docs/media 보존. |
 | 2026-12-11 | GitHub 대체 경로 뉴스 수집·게시 | 4건 / 최근24시간 4건·누락 0건 | 한국시간 확인. 원문 12-10 Codex 0.176.0·Code 2.1.345, 12-09 REA 7.1.0·GenAI SDK 3.9.0. 도구4건. 승인 기본값/예외·effort 설정/모델 성능·fast credit/조건부 모델 전환·summary/delivery/retry 호환·정적 검사/악성 판정·cache 쓰기/읽기/provider·repr/serialization 구분. 기존 중복 제외·사용자 변경 보존. Cloud/명령 실패·웹 도구 부재로 GitHub 원문 한정, build/ship 실제 실행·공개 HTTP/기사 화면 최종 검증 미완료. 양쪽 main 게시·readback 일치·Pages run 48668437794의 build/deploy/report 성공. |
 | 2026-12-10 | GitHub 대체 경로 뉴스 수집·게시 | 4건 / 최근 24시간 3건·누락 1건 | 한국시간 확인. 원문 12-09 Code 2.1.341·Codex 0.175.0·ADK 2.16.1, 누락 12-08 vLLM 0.35.0. 도구 3·시스템 1. effort/fast 설정·예약 작업·Cloud 실패/명령 이행·mTLS 복구·Live 코드/모델 GA·조건별 자체 속도/agent 성능 구분. 기존 중복 제외·사용자 변경 보존. 환경 시작 실패·웹 도구 미제공으로 GitHub 원문 범위 한정, build/ship 실제 실행·공개 HTTP/기사 화면 검증 미완료. 양쪽 main 게시·Pages run 48426910829의 build/deploy/report 성공·저장소 readback 일치. |
