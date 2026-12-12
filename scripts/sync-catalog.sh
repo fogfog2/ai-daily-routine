@@ -15,6 +15,30 @@ PAGES="$ROOT/site-pages"
 
 cd "$ROOT/scripts"
 
+# 뉴스 회차에는 기술 문서·영상 목록·추천·네비를 재생성하지 않는다.
+if [[ "${1:-}" == "--news-only" ]]; then
+    [[ -d "$PAGES/data" ]] || { echo "  site-pages/data 가 없습니다: $PAGES" >&2; exit 1; }
+    python3 build-news.py
+    python3 build-benchmarks.py
+    # 기존 문서의 실험 플래그만 맞춘다. 본문·영상·추천은 재생성하지 않는다.
+    python3 - "$PAGES" <<'PY'
+import json, pathlib, sys
+from docs.experiments import lab_slugs
+pages = pathlib.Path(sys.argv[1])
+path = pages / "data/artifacts.json"
+data = json.loads(path.read_text(encoding="utf-8"))
+labs = lab_slugs(pages)
+for index, item in enumerate(data["items"]):
+    item.pop("hasLab", None)
+    if item["slug"] in labs:
+        data["items"][index] = {"hasLab": True, **item}
+text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+if path.read_text(encoding="utf-8") != text:
+    path.write_text(text, encoding="utf-8")
+PY
+    exit 0
+fi
+
 # 1) 카탈로그 검증 (중복 slug·미정의 단계·빈 단계를 여기서 잡는다)
 python3 catalog.py
 python3 docs/gen_practice.py

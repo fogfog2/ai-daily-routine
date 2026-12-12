@@ -11,8 +11,15 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PAGES="$ROOT/site-pages"
 DRY=0
+NEWS_ONLY=0
 
-if [[ "${1:-}" == "--dry-run" ]]; then DRY=1; shift; fi
+while [[ "${1:-}" == "--dry-run" || "${1:-}" == "--news-only" ]]; do
+    case "$1" in
+        --dry-run) DRY=1 ;;
+        --news-only) NEWS_ONLY=1 ;;
+    esac
+    shift
+done
 MSG="${1:-기술문서 갱신}"
 
 cd "$ROOT"
@@ -53,8 +60,32 @@ fi
 echo "── 1. 카탈로그 검증"
 python3 scripts/catalog.py || fail "카탈로그 검증 실패"
 
-echo "── 2. 동기화 (artifacts.json · 네비 주입)"
-./scripts/sync-catalog.sh >/dev/null || fail "동기화 실패"
+if [[ $NEWS_ONLY -eq 1 ]]; then
+    echo "── 2. 뉴스·벤치마크 동기화 (문서·영상·추천 보존)"
+    ./scripts/sync-catalog.sh --news-only >/dev/null || fail "동기화 실패"
+    while IFS= read -r change; do
+        case "${change:3}" in
+            data/news.json|data/benchmarks.json) ;;
+            data/artifacts.json)
+                python3 - "$PAGES" <<'PY' || fail "뉴스 전용 배포에서 실험 플래그 외 목록 변경"
+import json, pathlib, subprocess, sys
+pages = pathlib.Path(sys.argv[1])
+old = json.loads(subprocess.check_output(["git", "show", "HEAD:data/artifacts.json"], cwd=pages))
+new = json.loads((pages / "data/artifacts.json").read_text(encoding="utf-8"))
+for data in (old, new):
+    for item in data["items"]:
+        item.pop("hasLab", None)
+if old != new:
+    raise SystemExit(1)
+PY
+                ;;
+            *) fail "뉴스 전용 배포 범위 밖 변경: ${change:3}" ;;
+        esac
+    done < <(git -C "$PAGES" status --porcelain)
+else
+    echo "── 2. 동기화 (artifacts.json · 네비 주입)"
+    ./scripts/sync-catalog.sh >/dev/null || fail "동기화 실패"
+fi
 
 echo "── 3. 문서 점검 (태그·테마·SVG 접근성·미정의 변수)"
 ( cd scripts/docs && python3 check.py ../../site-pages/docs/*.html >/tmp/ai-docs-check.txt 2>&1 ) || {
