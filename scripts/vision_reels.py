@@ -155,6 +155,10 @@ LESSON_SERIES = {item["episode"]: item for items in CANDIDATES.values() for item
                  if item["kind"] == "lesson" and item.get("episode") in range(34, 56)}
 
 
+SENSOR_SERIES = {item["episode"]: item for items in CANDIDATES.values() for item in items
+                 if item["kind"] == "lesson" and item.get("episode") in range(58, 68)}
+
+
 def validate_media(pages):
     """Check both local media and tracked MP4s omitted by a sparse checkout."""
     media = pages / "media/vision"
@@ -207,10 +211,14 @@ def candidate_panel(item):
         label = f"{number}편 본편 · {item['duration']}"
     if number in LESSON_SERIES:
         links += '<a href="../videos.html?series=34-55">34–55편 모아보기</a>'
+    if number in SENSOR_SERIES:
+        links += '<a href="../videos.html?series=58-67">58–67편 모아보기</a>'
+        links += '<a href="#experiment">웹 실험</a><a href="#downloads">실험 자료</a>'
     if item.get("sourceUrl"):
         links += f'<a href="{escape(item["sourceUrl"], quote=True)}">참고 자료</a>'
-    if number in LESSON_SERIES:
-        if next_lesson := LESSON_SERIES.get(number + 1):
+    series = SENSOR_SERIES if number in SENSOR_SERIES else LESSON_SERIES
+    if number in series:
+        if next_lesson := series.get(number + 1):
             next_url = escape(next_lesson["document"]) + ".html#" + candidate_anchor(next_lesson)
             links += f'<a href="{next_url}">다음 편 · {escape(next_lesson["topic"])}</a>'
     return f'''<details class="vision-reel vr-candidate" id="{candidate_anchor(item)}">
@@ -243,6 +251,8 @@ def gallery_html():
             caption = f"{number}편 · {caption}"
         if number in LESSON_SERIES:
             series = ' data-series="34-55"'
+        elif number in SENSOR_SERIES:
+            series = ' data-series="58-67"'
         return f'''<article class="video-card" data-kind="{kind}"{series}{"" if kind == "lesson" else " hidden"}><a class="video-thumb" href="{link}" tabindex="-1" aria-hidden="true">{thumb}</a>
           <small>{escape(caption)}</small><h2><a href="{link}">{escape(title)}</a></h2>
           <p>{escape(method)}</p>{vote_controls(path)}</article>'''

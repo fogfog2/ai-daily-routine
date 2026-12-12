@@ -1,0 +1,112 @@
+<style>
+.sensor-study {padding:clamp(.7rem,2vw,1.3rem);background:var(--panel);border:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.sensor-study [role=group] {display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.85rem}
+.sensor-study button {font:inherit;font-size:.9rem;color:var(--ink);background:var(--paper);border:1px solid var(--rule-strong);padding:.5rem .7rem;cursor:pointer}
+.sensor-study button[aria-pressed=true] {color:var(--paper);background:var(--accent);border-color:var(--accent);font-weight:700}
+.sensor-study canvas {cursor:crosshair;display:block;width:100%;height:auto;background:white}
+.sensor-study label {display:flex;align-items:center;gap:1rem;margin-top:.9rem}
+.sensor-study input {width:100%;height:32px;min-width:0;accent-color:var(--accent);flex:1}
+.sensor-study .lineout {border-top:1px solid var(--rule);margin-top:.65rem;padding-top:.65rem;font-size:.95rem}
+.sensor-study output {display:block;font-size:1rem;color:var(--accent);font-weight:650;min-height:2rem}
+.sensor-study .hint {color:var(--ink-soft);font-size:.86rem;margin-top:.8rem}
+</style>
+<div class="sensor-study" data-source="__SOURCE__">
+<div role="group" aria-label="실험 조건">__BUTTONS__</div>
+<canvas width="1210" height="706" role="img" aria-label="__TITLE__"></canvas>
+<label><span>__AXIS__</span><input disabled type="range" min="0" max="100" value="50"></label>
+<div class="lineout" aria-live="polite"><output>실험 기록을 불러오는 중입니다.</output><div class="metric"></div></div>
+<p class="hint">__HINT__</p>
+</div>
+<script>
+(async()=>{
+ const m=__META__, n=m.no, root=document.querySelector('.sensor-study');
+ const canvas=root.querySelector('canvas'), pen=canvas.getContext('2d');
+ const slider=root.querySelector('input'), out=root.querySelector('output'), buttons=[...root.querySelectorAll('button')];
+ const colors=['#be491e','#00796e','#803f98','#1557a4'], navy='#132f40', muted='#587484';
+ let d, j=1;
+ try {
+   const r=await fetch(root.dataset.source);
+   if(!r.ok)throw new Error('Unreachable');
+   d=await r.json();
+ } catch(e){
+   out.textContent='자료를 불러오지 못했습니다. 아래 도판과 내려받기 자료에서 결과를 확인할 수 있습니다.';
+   return;
+ }
+ const scatter=n===62||n===64, x=d.x, [x0,x1,y0,y1]=m.bounds;
+ slider.max=x.length-1;
+ slider.value=({58:60,59:100,60:105,61:21,62:75,63:166,64:185,65:105,66:31,67:250})[n];
+ slider.disabled=false;
+ const px=v=>145+(v-x0)*1000/(x1-x0),py=v=>580-(v-y0)*451/(y1-y0);
+ const path=(pts,col,w=4,dash=[],fill=false)=>{
+   pen.beginPath();
+   pts.forEach(([x,y],i)=>i?pen.lineTo(x,y):pen.moveTo(x,y));
+   if(fill){pen.closePath();pen.fillStyle=col;pen.fill()}
+   else{pen.strokeStyle=col;pen.lineWidth=w;pen.setLineDash(dash);pen.stroke();pen.setLineDash([])}
+ };
+ const dot=(a,b,r,c)=>{pen.beginPath();pen.arc(a,b,r,0,Math.PI*2);pen.fillStyle=c;pen.fill()};
+ const text=(s,a,b,c=navy,align='left',size=34)=>{
+   pen.fillStyle=c;pen.font='600 '+size+'px "Noto Sans KR", sans-serif';pen.textAlign=align;pen.fillText(s,a,b);
+ };
+ const trace=ys=>ys.map((v,i)=>[px(x[i]),py(v)]);
+ const number=v=>Number(v.toFixed(3)).toString();
+ function draw(){
+   const i=+slider.value, r=d.ref, v=d.y[j], c=colors[j];
+   pen.fillStyle='white';pen.fillRect(0,0,1210,706);
+   if(n===63||n===65){const x=px(n===63?2000:2);pen.fillStyle='#e7f2ee';pen.fillRect(x,129,1145-x,451)}
+   text(m.ylabel,42,66);
+   const legend={
+     58:j?'점선은 기준 · 실선은 추정':'점선은 기준 · 실선은 센서 원본',
+     59:'점은 관측 · 점선은 기준 · 띠는 ±2σ',
+     61:'점선은 기준 · 실선은 복원',
+     62:'색은 군집 번호',
+     64:'주황은 변경 기록 · 검은 원은 상위 20건',
+     67:'주황은 구간 밖 · 청록은 구간 안'
+   };
+   text(legend[n]||'검은 점선은 기준 · 실선은 예측',1145,66,navy,'right',31);
+   for(let k=0;k<5;k++){
+     const a=x0+(x1-x0)*k/4,b=y0+(y1-y0)*k/4;
+     path([[145,py(b)],[1145,py(b)]],'#ccd7d9',2);
+     text(number(a),px(a),633,muted,'center',32);text(number(b),121,py(b)+10,muted,'right',32);
+   }
+   text(m.xlabel,640,690,navy,'center',34);
+   pen.save();pen.beginPath();pen.rect(139,121,1014,468);pen.clip();
+   if(scatter){
+     x.forEach((a,k)=>{
+       if(n===64&&v[k]<=20)dot(px(a),py(r[k]),15,navy);
+       dot(px(a),py(r[k]),n===64?9:11,n===62?colors[v[k]]:d.labels[k]?colors[0]:'#89a5b3');
+     });
+   }else{
+     if(n===59||n===67){
+       const widths=n===59?d.sd[j].map(q=>2*q):v.map(()=>d.radii[j]);
+       path([...trace(v.map((q,k)=>q+widths[k])),...trace(v.map((q,k)=>q-widths[k])).reverse()],'#c9ede9',0,[],true);
+     }
+     path(trace(v),n===67?navy:c,8);
+     if(n===67)x.forEach((a,k)=>dot(px(a),py(d.targets[j][k]),5,d.covered[j][k]?colors[1]:colors[0]));
+     else path(trace(r),navy,5,[12,10]);
+     if(n===59)d.obs.forEach(([a,b])=>{dot(px(a),py(b),10,'white');dot(px(a),py(b),7,navy)});
+     path([[px(x[i]),129],[px(x[i]),580]],muted,3);
+   }
+   pen.restore();
+   const mark=scatter?r[i]:n===67?d.targets[j][i]:v[i];
+   dot(px(x[i]),py(mark),18,navy);dot(px(x[i]),py(mark),11,'white');dot(px(x[i]),py(mark),6,c);
+   const axis=m.xlabel.split(' (')[1].slice(0,-1),unit=m.ylabel.split(' (')[1].slice(0,-1);
+   const start=number(x[i])+' '+axis+' · ';
+   const label=n===58?(j?'추정 ':'관측 '):n===61?'복원 ':'예측 ';
+   if(n===62)out.textContent=start+number(r[i])+' A · 군집 '+(v[i]+1)+' · 생성 조건 '+('ABC'[d.labels[i]]);
+   else if(n===64)out.textContent=start+number(r[i])+' A · 이상 순위 '+v[i]+'위 · '+(d.labels[i]?'변경 기록':'정상 기록');
+   else if(n===67)out.textContent=start+number(mark)+' W · 구간 '+number(v[i]-d.radii[j])+' ~ '+number(v[i]+d.radii[j])+' W · '+(d.covered[j][i]?'포함':'벗어남');
+   else out.textContent=start+'기준 '+number(r[i])+' '+unit+' · '+label+number(v[i])+' '+unit+' · 절대 차이 '+Math.abs(r[i]-v[i]).toFixed(n===65?5:3)+' '+unit+(n===59?' · 표준편차 '+number(d.sd[j][i])+' µm':'');
+   root.querySelector('.metric').textContent=m.metric+'   '+d.scores[j].toFixed(m.precision)+m.unit+(n===63?' · 범위 밖 MAE '+d.extrapolation[j].toFixed(2)+' W':'');
+ }
+ buttons.forEach((b,k)=>b.addEventListener('click',()=>{
+   j=k;buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn===b)));draw();
+ }));
+ slider.addEventListener('input',draw);
+ canvas.addEventListener('click',e=>{
+    const z=canvas.getBoundingClientRect(),a=(e.clientX-z.left)*1210/z.width,b=(e.clientY-z.top)*706/z.height;
+    const dist=x.map((v,k)=>(px(v)-a)**2+(scatter?(py(d.ref[k])-b)**2:0));
+    slider.value=dist.indexOf(Math.min(...dist));draw();
+ });
+ draw();
+})();
+</script>

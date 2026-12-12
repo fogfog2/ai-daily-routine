@@ -58,6 +58,21 @@ class VisionReelsTest(unittest.TestCase):
                     self.assertEqual(gallery.count(group), 1)
                     self.assertIn(f'docs/{slug}.html#{candidate_anchor(item)}', gallery)
 
+    def test_sensor_lessons_are_a_separate_playable_sequence(self):
+        lab = {item["episode"]: item for group in CANDIDATES.values() for item in group
+               if item.get("episode") in range(58, 68)}
+        self.assertEqual(sorted(lab), list(range(58, 68)))
+        self.assertEqual(gallery_html().count('data-series="58-67"'), 10)
+        for number, item in lab.items():
+            page = insert(ARTICLE, item["document"])
+            self.assertIn('videos.html?series=58-67', page)
+            self.assertIn('href="#experiment"', page)
+            self.assertNotIn('series=34-55', page)
+            if number < 67:
+                self.assertIn(candidate_anchor(lab[number+1]), page)
+            else:
+                self.assertNotIn("다음 편 ·", page)
+
     def test_series_preserves_all_full_lessons_and_captions(self):
         lessons = [item for group in CANDIDATES.values() for item in group if item.get("episode") in range(34, 56)]
         self.assertEqual(sorted(item["episode"] for item in lessons), list(range(34, 56)))

@@ -1,0 +1,292 @@
+{
+  "58": {
+    "slug": "kalman-filter",
+    "topic": "칼만 필터",
+    "en": "Kalman Filter",
+    "title": "위치 센서가 흔들릴 때 어디까지 믿을까?",
+    "rig": "직선 이송대",
+    "xlabel": "시간 (초)",
+    "ylabel": "위치 (mm)",
+    "bounds": [
+      0,
+      8,
+      -20,
+      20
+    ],
+    "names": [
+      "센서 원본",
+      "작은 변동",
+      "큰 변동"
+    ],
+    "metric": "위치 RMSE",
+    "unit": "mm",
+    "precision": 2,
+    "steps": "위치와 속도|예상 위치|관측과의 차이|칼만 이득|수정한 상태",
+    "method": "왕복 궤적을 0.05초 간격으로 모사하고 위치 센서에 잡음을 더해 두 필터의 추적 오차를 비교했습니다.",
+    "paper": "https://cs-www.cs.yale.edu/homes/yry/readings/general/Kalman1960.pdf",
+    "author": "Kalman (1960) · A New Approach to Linear Filtering and Prediction Problems",
+    "code": "https://filterpy.readthedocs.io/en/latest/kalman/KalmanFilter.html",
+    "library": "FilterPy · KalmanFilter"
+  },
+  "59": {
+    "slug": "gaussian-process-regression",
+    "topic": "가우시안 과정 회귀",
+    "en": "Gaussian Process Regression",
+    "title": "금속판에서 다시 측정할 곳을 어떻게 고를까?",
+    "rig": "표면 측정기",
+    "xlabel": "위치 (mm)",
+    "ylabel": "높이 (µm)",
+    "bounds": [
+      0,
+      100,
+      -15,
+      15
+    ],
+    "names": [
+      "길이 4 mm",
+      "길이 15 mm",
+      "길이 60 mm"
+    ],
+    "metric": "미관측 위치 RMSE",
+    "unit": "µm",
+    "precision": 2,
+    "steps": "높이 기록|두 위치의 거리|커널 행렬|예측 평균|불확실성",
+    "method": "가상 표면의 열세 지점을 측정하고, 커널의 길이 척도 세 가지로 예측선과 불확실성을 계산했습니다.",
+    "paper": "https://gaussianprocess.org/gpml/chapters/RW2.pdf",
+    "author": "Rasmussen & Williams · Gaussian Processes for Machine Learning, Ch. 2",
+    "code": "https://scikit-learn.org/stable/modules/gaussian_process.html",
+    "library": "scikit-learn · Gaussian processes"
+  },
+  "60": {
+    "slug": "fourier-features",
+    "topic": "푸리에 특징",
+    "en": "Fourier Features",
+    "title": "신경망이 놓친 미세한 가공 무늬를 되찾을 수 있을까?",
+    "rig": "표면 측정기",
+    "xlabel": "위치 (mm)",
+    "ylabel": "높이 (µm)",
+    "bounds": [
+      0,
+      100,
+      -12,
+      12
+    ],
+    "names": [
+      "좌표만",
+      "느린 성분 추가",
+      "빠른 성분 추가"
+    ],
+    "metric": "시험 위치 RMSE",
+    "unit": "µm",
+    "precision": 2,
+    "steps": "위치 좌표|주파수 선택|사인과 코사인|다층 신경망|예측 높이",
+    "method": "주기가 다른 굴곡을 합성하고 동일한 신경망 세 개에 서로 다른 주파수를 입력해 학습 과정을 비교했습니다.",
+    "paper": "https://bmild.github.io/fourfeat/",
+    "author": "Tancik et al. (2020) · Fourier Features",
+    "code": "https://github.com/tancik/fourier-feature-networks",
+    "library": "저자 구현 · Fourier feature networks"
+  },
+  "61": {
+    "slug": "principal-component-analysis",
+    "topic": "주성분 분석 (PCA)",
+    "en": "Principal Component Analysis",
+    "title": "보의 흔들림을 숫자 두 개로 기록할 수 있을까?",
+    "rig": "양단 지지 보",
+    "xlabel": "위치 (mm)",
+    "ylabel": "변위 (mm)",
+    "bounds": [
+      0,
+      1000,
+      -4,
+      2
+    ],
+    "names": [
+      "주성분 1개",
+      "주성분 2개",
+      "주성분 16개"
+    ],
+    "metric": "복원 RMSE",
+    "unit": "mm",
+    "precision": 3,
+    "steps": "센서 65개|평균 빼기|주성분에 투영|점수로 조합|평균 복원",
+    "method": "두 굽힘 모양과 센서 잡음으로 기록 240장을 만들고, 남긴 주성분 수에 따른 복원 오차를 계산했습니다.",
+    "paper": "https://zenodo.org/records/1430636",
+    "author": "Pearson (1901) · On Lines and Planes of Closest Fit",
+    "code": "https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html",
+    "library": "scikit-learn · PCA"
+  },
+  "62": {
+    "slug": "k-means-clustering",
+    "topic": "K-평균 군집화",
+    "en": "K-Means Clustering",
+    "title": "모터의 운전 조건을 이름표 없이 구분할 수 있을까?",
+    "rig": "전동기",
+    "xlabel": "회전수 (rpm)",
+    "ylabel": "전류 (A)",
+    "bounds": [
+      500,
+      2100,
+      0,
+      5
+    ],
+    "names": [
+      "원 단위 3개",
+      "표준화 3개",
+      "표준화 4개"
+    ],
+    "metric": "조정 랜드 지수",
+    "unit": "",
+    "precision": 3,
+    "steps": "센서 기록|중심 초기화|가까운 중심에 배정|평균으로 이동|배정 반복",
+    "method": "세 운전 조건의 합성 기록을 군집화하고 표준화와 군집 수에 따라 분류가 어떻게 달라지는지 비교했습니다.",
+    "paper": "https://web.stanford.edu/class/ee398a/handouts/papers/Lloyd%20-%20Least%20Squares%20Q%20in%20PCM.pdf",
+    "author": "Lloyd (1982) · Least Squares Quantization in PCM",
+    "code": "https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html",
+    "library": "scikit-learn · KMeans"
+  },
+  "63": {
+    "slug": "random-forest-regression",
+    "topic": "랜덤 포레스트 회귀",
+    "en": "Random Forest Regression",
+    "title": "모터의 회전수만 알면 소비 전력을 예측할 수 있을까?",
+    "rig": "전동기",
+    "xlabel": "회전수 (rpm)",
+    "ylabel": "전력 (W)",
+    "bounds": [
+      600,
+      2400,
+      40,
+      240
+    ],
+    "names": [
+      "직선 회귀",
+      "나무 1개",
+      "나무 100개"
+    ],
+    "metric": "학습 범위 안 MAE",
+    "unit": "W",
+    "precision": 2,
+    "steps": "학습 기록|복원 추출|회전수 분할|잎의 평균|나무 전체 평균",
+    "method": "전력 변화가 급격한 가상 모터를 만들고, 세 회귀 모델이 학습 범위 안팎에서 보인 차이를 계산했습니다.",
+    "paper": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf",
+    "author": "Breiman (2001) · Random Forests",
+    "code": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestRegressor.html",
+    "library": "scikit-learn · RandomForestRegressor"
+  },
+  "64": {
+    "slug": "isolation-forest",
+    "topic": "아이솔레이션 포레스트",
+    "en": "Isolation Forest",
+    "title": "회전수도 전류도 평범한데 왜 이상할까?",
+    "rig": "전동기",
+    "xlabel": "회전수 (rpm)",
+    "ylabel": "전류 (A)",
+    "bounds": [
+      500,
+      2100,
+      0,
+      5
+    ],
+    "names": [
+      "회전수만",
+      "전류만",
+      "두 센서 함께"
+    ],
+    "metric": "상위 20건에서 발견",
+    "unit": "건",
+    "precision": 0,
+    "steps": "정상 기록|무작위 분할|경로 길이|이상 점수|점검 순위",
+    "method": "가상 센서 기록 20건의 관계를 바꾸고 세 가지 입력 조건에서 탐지한 기록과 놓친 기록을 비교했습니다.",
+    "paper": "https://doi.org/10.1109/ICDM.2008.17",
+    "author": "Liu, Ting & Zhou (2008) · Isolation Forest",
+    "code": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.IsolationForest.html",
+    "library": "scikit-learn · IsolationForest"
+  },
+  "65": {
+    "slug": "neural-ode",
+    "topic": "신경 미분방정식",
+    "en": "Neural ODE",
+    "title": "같은 신경망인데 진동이 왜 더 커질까?",
+    "rig": "직선 이송대",
+    "xlabel": "시간 (초)",
+    "ylabel": "변위 (mm)",
+    "bounds": [
+      0,
+      6,
+      -16,
+      16
+    ],
+    "names": [
+      "오일러 0.1초",
+      "오일러 0.02초",
+      "RK4 0.1초"
+    ],
+    "metric": "2초 이후 위치 MAE",
+    "unit": "mm",
+    "precision": 4,
+    "steps": "위치와 속도|가속도 추정|수치 적분|다음 상태|오차 역전파",
+    "method": "가상 감쇠 진동에서 가속도 함수를 학습한 뒤, 같은 신경망을 세 가지 적분 조건으로 실행했습니다.",
+    "paper": "https://arxiv.org/abs/1806.07366",
+    "author": "Chen et al. (2018) · Neural Ordinary Differential Equations",
+    "code": "https://github.com/rtqichen/torchdiffeq",
+    "library": "저자 구현 · torchdiffeq"
+  },
+  "66": {
+    "slug": "deep-operator-network",
+    "topic": "딥오넷 (DeepONet)",
+    "en": "DeepONet",
+    "title": "하중이 달라질 때 보의 처짐을 어떻게 예측할까?",
+    "rig": "양단 지지 보",
+    "xlabel": "위치 (mm)",
+    "ylabel": "처짐 (mm)",
+    "bounds": [
+      0,
+      1000,
+      -0.5,
+      3.5
+    ],
+    "names": [
+      "측정 1곳",
+      "측정 2곳",
+      "측정 7곳"
+    ],
+    "metric": "시험 하중 MAE",
+    "unit": "mm",
+    "precision": 3,
+    "steps": "하중 표본|입력 함수 특징|위치 특징|두 벡터 내적|한 점의 처짐",
+    "method": "가상 보의 하중과 처짐을 480쌍 생성하고 하중 센서 수를 바꿔 세 신경망의 예측 오차를 비교했습니다.",
+    "paper": "https://arxiv.org/abs/1910.03193",
+    "author": "Lu et al. · DeepONet",
+    "code": "https://github.com/lululxvi/deeponet",
+    "library": "저자 구현 · DeepONet"
+  },
+  "67": {
+    "slug": "conformal-prediction",
+    "topic": "컨포멀 예측",
+    "en": "Conformal Prediction",
+    "title": "90% 예측 구간에 왜 85%만 들어왔을까?",
+    "rig": "전동기",
+    "xlabel": "회전수 (rpm)",
+    "ylabel": "전력 (W)",
+    "bounds": [
+      700,
+      2000,
+      40,
+      240
+    ],
+    "names": [
+      "고정 폭",
+      "보정한 폭",
+      "추가 부하"
+    ],
+    "metric": "시험 구간 포함률",
+    "unit": "%",
+    "precision": 1,
+    "steps": "예측 모델 고정|보정용 오차|크기순 정렬|순위로 폭 선택|새 기록의 구간",
+    "method": "전력 예측 오차 199개로 구간을 보정하고, 같은 시험 기록에 추가 부하를 가했을 때의 포함률을 계산했습니다.",
+    "paper": "https://arxiv.org/abs/1604.04173",
+    "author": "Lei et al. · Distribution-Free Predictive Inference for Regression",
+    "code": "https://mapie.readthedocs.io/en/stable/",
+    "library": "MAPIE · Conformal prediction"
+  }
+}
