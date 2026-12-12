@@ -125,6 +125,7 @@ TAGS = [
 #   slug — 공개 사이트의 파일명이자 URL. docs/<slug>.html
 #   태그 — 도메인 1개 + 주제 1~3개. TAGS 의 id 를 쓴다.
 DOCS = [
+    ("UnWSP", "단어를 막는 것과 개념을 지우는 것은 다르다", "", "unwsp", "align", "가중치 패치와 생성 결과 피드백으로 개념 억제·보존·화질의 균형을 찾는 방법.", "2026-12-13", ["vision", "generative", "alignment"]),
     ("Tokenization", "글자와 단어 사이에서 타협하다",
      "f8f8805b-7531-4174-b236-967c0df9bb60", "tokenization", "basics",
      "BPE가 빈도만 세어 형태소를 찾아내는 과정, 그리고 한국어가 비싼 구조적 원인.", "2026-08-09", ["common", "training"]),

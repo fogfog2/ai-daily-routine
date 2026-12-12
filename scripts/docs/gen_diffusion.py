@@ -240,6 +240,7 @@ BODY = r"""
 """
 
 READING = [
+    '<a href="unwsp.html">UnWSP</a> — 단어 차단과 개념 억제를 구분하는 가중치 편집 사례.',
     "Ho et al., <em>Denoising Diffusion Probabilistic Models</em> (arXiv:2006.11239) — DDPM. 단순화된 손실이 여기서 유도된다.",
     "Song et al., <em>Denoising Diffusion Implicit Models</em> (arXiv:2010.02502) — DDIM. 결정론적 역과정과 단계 건너뛰기.",
     "Rombach et al., <em>High-Resolution Image Synthesis with Latent Diffusion Models</em> (arXiv:2112.10752) — Stable Diffusion의 근간.",
