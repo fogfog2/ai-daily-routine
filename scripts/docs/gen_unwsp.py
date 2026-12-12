@@ -3,6 +3,19 @@
 from build import write
 from gen_weight_space import LIGHT, DARK
 
+
+from pathlib import Path
+import importlib.util, json
+
+def lab():
+    folder=Path(__file__).resolve().parents[1]/'vision-reels/art/unwsp'
+    spec=importlib.util.spec_from_file_location('unwsp_experiment',folder/'experiment.py')
+    exp=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(exp)
+    entries=exp.generate()['rows']
+    data=[[[[round(x,6) for x in row[key]['value']] for key in ('name','related','shift')] for row in entries[mode]] for mode in ('diagonal','protected')]
+    return (folder/'probe.html').read_text('utf8').replace('__DATA__',json.dumps(data,separators=(',',':')))
+
 BODY = '''
 <section>
 <h2><span class="n">01</span>자전거라는 말이 안 통한다면, 모델은 자전거를 잊은 걸까?</h2>
@@ -29,7 +42,7 @@ BODY = '''
 <div class="eq"><span class="cap">설명용 단일 방향 예제 · 실제 패치 복제 아님</span><div class="line">u = (I − RRᵀ)c / ‖(I − RRᵀ)c‖　 (잔차가 0이 아닐 때)</div><div class="line">W′<sub>V</sub> = (I − αuuᵀ)W<sub>V</sub>　(입력 쪽 조건 행 벡터에 적용)</div><div class="line">0 ≤ α ≤ 1 · R의 열은 보존할 방향의 직교정규 기저.</div></div>
 <p>조건 벡터 c=(1, 1), 보존 방향 r=(1, 0)으로 단순화하면, r 방향을 빼고 남는 목표 방향은 u=(0, 1)이다. W<sub>V</sub>=I, α=0.75라면 c의 value는 (1, 1)에서 (1, 0.25)로 바뀌고, r의 value는 (1, 0)을 유지한다. α=1이면 이 모형의 u 성분은 0이 된다. 이 보존은 해당 행렬에서만 성립하며, 이미지 품질이나 실제 오토바이 생성 성공을 보장하지 않는다. 목표 방향이 전부 보존 공간에 들어 있으면 정규화할 잔차가 없으므로 다른 가설이 필요하다.</p>
 </section>
-<section>
+''' + lab() + '''<section>
 <h2><span class="n">03</span>가설을 어떻게 찾아서 버리는가?</h2>
 <p>연구에서 GPT-5가 두 역할을 맡는다. <strong>Editor</strong>는 지속되는 Python 세션에서 구조와 가중치 텐서를 조사하고, 변경된 가중치로 이미지를 생성할 수 있는 요청을 제한된 횟수만큼 쓴다. \"텍스트 임베딩만 억제해 보자\"처럼 가설을 세우고, tensor shape·방향·레이어를 정해 직접 변환한다. 타깃 모델 가중치에 역전파 기반 학습을 수행하지는 않는다.</p>
 <p><strong>Tester</strong>는 생성된 그림을 보고 목표가 남았는지, 유사한 개념과 무관한 개념이 살아 있는지, 그림이 망가지지 않았는지에 대한 피드백을 준다. 자전거 그림이 없어도 도로 전체가 찌그러지면 억제만 성공한 후보다. 이 평가자는 편집자와 역할이 분리됐지만, 탐색 중 여러 피드백을 이미 편집자가 받았으므로 이를 최종 평가나 독립 재현으로 부르지 않는다.</p>

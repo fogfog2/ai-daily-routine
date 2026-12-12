@@ -1,0 +1,112 @@
+<section id="experiment">
+<style>
+#video-explainer .vr-candidate video {width:min(100%,40.5vh);height:auto;aspect-ratio:9 / 16;max-height:72vh;margin-inline:auto}
+#experiment,#downloads {scroll-margin-top:5rem}
+.uw-tools {display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.8rem 0}
+.uw-tools button,.uw-tools a {font:inherit;font-size:.9rem;padding:.45rem .7rem;border-radius:.35rem;color:var(--ink);background:var(--panel);border:1px solid var(--rule-strong);cursor:pointer}
+.uw-tools button:hover,.uw-tools button:focus-visible {color:var(--accent);border-color:currentColor}
+#uw-box {border-block:1px solid var(--rule);padding:1rem 0;margin-top:1rem}
+#uw-box input {accent-color:#00857c}
+#uw-box input[type=range]{width:100%;display:block;margin:.6rem 0 1rem;min-height:2rem;cursor:pointer}
+#uw-box output{font:600 1.2rem monospace;color:var(--accent)}
+#uw-graphs {display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+#uw-graphs figure {background:#f6f6f2;margin:0;padding:.7rem .65rem;color:#142d3c;border-radius:.4rem}
+#uw-graphs svg {display:block;width:100%;height:auto}
+#uw-graphs figcaption {color:#142d3c;font-size:.92rem;font-variant-numeric:tabular-nums;line-height:1.7}
+#uw-graphs figcaption div{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:.2rem}
+#uw-graphs figcaption b{font-weight:600}
+#uw-graphs figcaption div:first-child {color:#a63f16}
+#uw-graphs figcaption div:last-child {color:#006f6b}
+#uw-summary {margin:.7rem 0 0;font-size:1rem;min-height:3em}
+#uw-figs{display:grid;grid-template-columns:repeat(3,1fr);gap:1em;margin:1em 0}
+#uw-figs img{width:100%;height:auto;display:block;margin-bottom:.3em}
+#uw-figs a{font-size:.9rem}
+@media(max-width:610px){#uw-graphs,#uw-figs {grid-template-columns:1fr}#uw-graphs svg{max-height:14rem}}
+</style>
+<h2><span class="n">실험</span>자전거 신호를 같은 만큼 줄이면, 오토바이도 그대로일까?</h2>
+<p>본편 1분 43초부터 나오는 두 벡터를 직접 움직여 보자. 왼쪽 방식은 자전거 방향 전체를, 오른쪽 방식은 오토바이와 겹치는 방향을 뺀 잔차만 약화한다. 좁은 화면에서는 위아래로 표시된다. 두 그림의 축과 눈금은 같다.</p>
+<div id="uw-box">
+<label for="uw-strength">편집 강도 α　<output id="uw-value" for="uw-strength">0.75</output></label>
+<input type="range" min="0" max="100" value="75" id="uw-strength" step="1">
+<div><label><input type="checkbox" id="uw-shift"> 오토바이의 문맥을 바꾸기　(1, 0) → (1, 0.4)</label></div>
+<div class="uw-tools"><button type="button" data-alpha="0">원본</button><button type="button" data-alpha="75">영상과 같은 강도</button><button type="button" data-alpha="100">최대 강도</button></div>
+<div id="uw-graphs"><figure><strong>대각선 전체 약화</strong><svg viewBox="0 0 320 275" role="img" aria-label="대각선 편집 전후 좌표"></svg><figcaption></figcaption></figure>
+<figure><strong>세로축만 약화</strong><svg viewBox="0 0 320 275" role="img" aria-label="세로축 편집 전후 좌표"></svg><figcaption></figcaption></figure></div>
+<p id="uw-summary" aria-live="polite"></p></div>
+<p>가로는 공유 성분, 세로는 목표 성분으로 설정했다. 회색 점선은 원본, 주황색 원은 자전거, 청록색 사각형은 오토바이다. 강도 1에서는 영벡터가 원점에 표시된다. 좌표에는 단위가 없다. 합성 조건 네 개를 사용한 단일 행렬 계산이므로 이미지 생성 확률로 읽을 수 없다.</p>
+<div id="downloads"><h3>본편과 실험 자료</h3>
+<div class="uw-tools">
+<a href="../media/vision/unwsp/overview.mp4?v=8bc0616106" download>본편 MP4</a>
+<a href="../media/vision/unwsp/ko.vtt" download>한국어 자막</a>
+<a href="../media/vision/unwsp/script.txt">시간표와 대본</a>
+<a href="../media/vision/unwsp/unwsp.pdf">인쇄용 PDF</a>
+<a href="../media/vision/unwsp/experiment.zip" download>코드와 계산값 ZIP</a>
+</div><div id="uw-figs">
+<a href="../media/vision/unwsp/figure-1.png"><img loading="lazy" width="3000" height="1670" src="../media/vision/unwsp/figure-1.png" alt="가상 자전거와 오토바이의 축간 거리">01　대상과 입력</a>
+<a href="../media/vision/unwsp/figure-2.png"><img loading="lazy" width="3000" height="1670" src="../media/vision/unwsp/figure-2.png" alt="토큰 행 편집과 밸류 투영의 차이">02　두 가지 편집 위치</a>
+<a href="../media/vision/unwsp/figure-3.png"><img loading="lazy" width="3000" height="1670" src="../media/vision/unwsp/figure-3.png" alt="합성 입력 네 개의 편집 전후 값">03　수치와 실패 조건</a>
+</div></div>
+<script>
+(()=>{
+ const get=id=>document.getElementById('uw-'+id);
+ const slider=get('strength'),shift=get('shift'),graph=get('graphs');
+ const samples=__DATA__;
+ const fmt=x=>String(Number(x.toFixed(3)));
+ function update(){
+   const a=+slider.value, j=shift.checked?2:1;
+   get('value').value=(a/100).toFixed(2);
+   const pt=([x,y])=>[56+156*x,182-156*y];
+   graph.querySelectorAll('figure').forEach((fig,m)=>{
+      const svg=fig.querySelector('svg'),cap=fig.querySelector('figcaption');
+      svg.replaceChildren();cap.replaceChildren();
+      function draw(tag,props,text){
+       const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+       for(const [key,v] of Object.entries(props))node.setAttribute(key,v);
+       if(text)node.textContent=text;svg.appendChild(node);
+      }
+      function line([x1,y1],[x2,y2],stroke,w,dash='none'){
+        draw('line',{x1,y1,x2,y2,stroke,'stroke-width':w,'stroke-dasharray':dash});
+      }
+      for(const k of [0,.5,1]){
+        line(pt([k,-.5]),pt([k,1]),'#c7d1d3',1);
+        line(pt([0,k]),pt([1.2,k]),'#c7d1d3',1);
+        draw('text',{x:pt([k,0])[0]-4,y:250,'font-size':13,fill:'#36515d'},fmt(k));
+        if(k)draw('text',{x:23,y:pt([0,k])[1]+5,'font-size':13,fill:'#36515d'},fmt(k));
+      }
+      line([56,11],[56,263],'#657785',1.5);line([36,182],[298,182],'#657785',1.5);
+      draw('text',{x:8,y:264,'font-size':13,fill:'#36515d'},'−0.5');
+      for(const k of [0,j]){
+        const input=samples[0][0][k],v=samples[m][a][k],color=k?'#007d78':'#c84c21';
+        line(pt([0,0]),pt(input),'#879699',2,'5 4');
+        line(pt([0,0]),pt(v),color,4);
+        const [x,y]=pt(v);
+        if(k)draw('rect',{x:x-5,y:y-5,width:10,height:10,fill:color});
+        else draw('circle',{cx:x,cy:y,r:6,fill:color});
+        const row=document.createElement('div'),name=document.createElement('b'),coord=document.createElement('span');
+        name.textContent=k?'오토바이':'자전거';coord.textContent='('+v.map(fmt).join(', ')+')';
+        row.append(name,coord);cap.appendChild(row);
+      }
+   });
+   const y=samples[1][a][j][1];
+   get('summary').textContent='세로축만 약화했을 때 오토바이의 세로 성분은 '+fmt(samples[1][0][j][1])+' → '+fmt(y)+'. '+(!a?'원본과 같은 상태다.':shift.checked?'보호한 방향 밖의 성분은 함께 줄어든다.':'가로축 위의 오토바이는 그대로 유지된다.');
+ }
+ slider.addEventListener('input',update);shift.addEventListener('change',update);
+ document.querySelectorAll('#uw-box [data-alpha]').forEach(b=>b.onclick=()=>{slider.value=b.dataset.alpha;update()});
+ update();
+ const video=document.querySelector('#video-explainer video');
+ if(video){
+    const nav=document.createElement('div');nav.className='uw-tools';
+    for(const [time,name] of [[0,'첫 질문'],[49.16,'교차 어텐션'],[103.69,'두 방식 비교'],[155.29,'실패 조건'],[208.3,'논문 수치']]){
+      const b=document.createElement('button');b.type='button';
+      b.textContent=Math.floor(time/60)+':'+String(Math.floor(time%60)).padStart(2,'0')+' '+name;
+      b.onclick=()=>{video.currentTime=time?time+.06:0;video.play().catch(()=>{});video.scrollIntoView({block:'center'})};
+      nav.appendChild(b);
+    }
+    for(const [h,label] of [['#experiment','웹 실험'],['#downloads','자료 받기']]){
+      const link=document.createElement('a');link.href=h;link.textContent=label;nav.appendChild(link);
+    }
+    video.after(nav);
+ }
+})();
+</script>
+</section>

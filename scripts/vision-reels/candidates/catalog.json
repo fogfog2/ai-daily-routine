@@ -458,9 +458,11 @@
     "topic": "가중치 편집",
     "title": "UnWSP · 단어를 막는 것과 개념을 지우는 것은 다르다",
     "file": "unwsp/overview.mp4",
-    "duration": "2:52",
-    "method": "논문 수치와 설명용 도식 · Pillow/FFmpeg · Supertonic 3 F2 한국어 해설",
+    "duration": "4분 27초",
+    "method": "3D 자전거와 오토바이로 두 편집 방식을 비교합니다. 2차원 계산과 논문 결과를 구분해 Supertonic 3 한국어 F2로 해설했습니다.",
     "preview": true,
-    "transcript": true
+    "transcript": true,
+    "revision": "8bc0616106",
+    "sourceUrl": "https://arxiv.org/html/2612.16657v1"
   }
 ]

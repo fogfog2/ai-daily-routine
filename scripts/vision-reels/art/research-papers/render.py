@@ -150,6 +150,8 @@ def draw_frame(topic, story, cue, scene_no, scene_line, nlines):
     return im
 
 def render(topic, model, work, output):
+    if topic == "unwsp":
+        return subprocess.run([sys.executable, HERE.parent / "unwsp" / "build.py", model, work, output], check=True)
     story=json.loads((HERE/f"{topic}.json").read_text("utf8"))
     narrate(model,work,story)
     cues=json.loads((work/"timeline.json").read_text("utf8"))

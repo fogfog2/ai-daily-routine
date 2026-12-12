@@ -75,6 +75,13 @@ def register(slug, day):
     episodes.append(dict(kind="lesson",document=slug,topic=topic,title=title+" · "+sub,
                          file=slug+"/overview.mp4",duration=f"{round(duration)//60}:{round(duration)%60:02}",method="논문 수치와 설명용 도식 · Pillow/FFmpeg · Supertonic 3 F2 한국어 해설",
                          preview=True,transcript=True))
+    if slug == "unwsp":
+        import hashlib
+        blob = (media / "overview.mp4").read_bytes()
+        revision = hashlib.sha1(b"blob " + str(len(blob)).encode() + b"\x00" + blob).hexdigest()[:10]
+        episodes[-1].update(method="3D 자전거와 오토바이로 두 편집 방식을 비교합니다. 2차원 계산과 논문 결과를 구분해 Supertonic 3 한국어 F2로 해설했습니다.", revision=revision,
+                            duration=f"{round(duration)//60}분 {round(duration)%60:02}초",
+                            sourceUrl="https://arxiv.org/html/2612.16657v1")
     cpath.write_text(json.dumps(episodes,ensure_ascii=False,indent=2)+"\n","utf8")
     (ROOT/"recommendation.json").write_text(json.dumps(dict(date=day,slug=slug,title=title,reason=reason),ensure_ascii=False,indent=2)+"\n","utf8")
     print(slug,duration)
