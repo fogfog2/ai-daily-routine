@@ -1,5 +1,18 @@
 [
   {
+    "document": "physics-informed-neural-networks",
+    "topic": "물리 정보 신경망 (PINN)",
+    "file": "physics-informed-neural-networks/overview.mp4",
+    "title": "온도계가 꺼진 뒤에도 온도를 예측할 수 있을까?",
+    "method": "가상 열전도 장치를 3D로 만들고, 신경망 세 종류를 다섯 번씩 학습해 온도 예측을 해석해와 비교했습니다. Supertonic 3 한국어 F2로 해설했습니다.",
+    "kind": "lesson",
+    "episode": 57,
+    "sourceUrl": "https://arxiv.org/abs/1711.10561",
+    "duration": "5분 6초",
+    "preview": true,
+    "transcript": true
+  },
+  {
     "document": "weight-space-learning",
     "topic": "Weight Space Learning",
     "file": "weight-space-learning/overview.mp4",

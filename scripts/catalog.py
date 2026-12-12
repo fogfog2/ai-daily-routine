@@ -225,6 +225,11 @@ DOCS = [
      "", "curriculum-data-quality", "train",
      "중복 제거와 필터링이 파라미터를 늘리는 것보다 싸게 먹히는 구간.", "2026-08-10", ["common", "training"]),
 
+    ("물리 정보 신경망 (PINN)", "온도계가 꺼진 뒤에도 온도를 예측할 수 있을까?",
+     "", "physics-informed-neural-networks", "train",
+     "열전도 방정식을 학습에 넣는 법을 알아본다. 금속 막대의 온도 기록 18개로 세 모델을 훈련해 열확산율에 따른 오차를 비교한다.", "2026-12-12",
+     ["common", "training"]),
+
     ("Weight Space Learning", "가중치만 보고 구멍의 모양을 알아낼 수 있을까?",
      "", "weight-space-learning", "train",
      "가상 금속판 600개의 형상을 신경망에 기록하고, 뉴런 순서를 바꿔 가며 가중치를 읽는 두 분류기를 비교한다.", "2026-12-12",

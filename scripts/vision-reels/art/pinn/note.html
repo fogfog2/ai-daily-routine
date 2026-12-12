@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8">
+<title>물리 정보 신경망 · 온도계가 꺼진 뒤의 열전도 예측</title>
+<style>
+@page {size:A4; margin:0}
+* {box-sizing:border-box}
+body {margin:0;color:#142d3c;font:10.8pt/1.63 "Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;letter-spacing:-.18pt}
+section {position:relative;width:210mm;height:296.9mm;padding:13mm 16mm 15mm;break-after:page}
+section:last-child {break-after:auto}
+header,footer {display:flex;justify-content:space-between;align-items:center;color:#00736e;font:bold 10pt Consolas,monospace;letter-spacing:0.25pt}
+footer {position:absolute;bottom:10mm;left:16mm;right:16mm;padding-top:3mm;border-top:1px solid #bbcccd;font-size:9pt;color:#455e70}
+header {border-bottom:2px solid #142d3c;padding-bottom:3mm}
+h1 {margin:6mm 0 2.5mm;font-size:22.5pt;letter-spacing:-1.2pt;line-height:1.35}
+h2 {font-size:13pt;margin:4mm 0 1mm;color:#00736e;letter-spacing:-.4pt}
+p {margin:0 0 2.5mm}
+.lead {color:#395363;font-size:11.4pt}
+img {width:calc(100% + 9mm);display:block;margin:4mm -4.5mm 0}
+aside {padding:3.2mm 5mm;background:#e9f3f1;border-left:1mm solid #007d78;font-size:10.3pt;line-height:1.6;margin:4mm 0}
+a {color:#006a67;text-decoration:underline;text-underline-offset:2px}
+.refs {font-size:9.4pt;line-height:1.65;color:#48616f}
+.formula {font:12pt/1.45 Consolas,monospace;margin-bottom:1mm}
+</style>
+<section>
+<header>AI CONCEPTS &nbsp; / &nbsp; 57 <span>HEAT DIFFUSION &nbsp; 01</span></header>
+<h1>온도계가 꺼진 뒤에도 온도를 예측할 수 있을까?</h1>
+<p class="lead">처음 6초까지 얻은 온도 기록으로 20초가 된 순간의 온도를 알아본다. 물리 정보 신경망(PINN)이 관측과 방정식을 어떻게 함께 쓰는지 살펴볼 수 있도록 실제 정답을 아는 가상 실험을 설계했다.</p>
+<img src="figure-1.png" alt="가상 막대와 세 온도 센서의 위치, 시간에 따라 달라지는 기준 온도장">
+<h2>측정 지점과 나중에 평가할 지점을 구분한다</h2>
+<p>길이 100 mm의 균일한 막대 양 끝을 20°C로 고정했다. 옆면은 단열하고 내부 열원은 없다고 가정했다. 시작 시각에 10 mm 간격으로 안쪽 아홉 곳을 읽고, 2초·4초·6초에는 20, 50, 80 mm의 세 곳만 읽었다. 잡음을 넣지 않은 합성 관측값 18개다. 이후의 온도는 모델에 알려 주지 않았다.</p>
+<h2>열이 퍼져도 어떤 지점은 더 뜨거워진다</h2>
+<p>한가운데는 처음 70.0°C에서 6초 뒤 51.1°C로 식었다. 반면 80 mm 지점은 32.3°C에서 4초 뒤 36.6°C로 더 뜨거워졌다. 이 구간에서는 왼쪽에서 들어오는 열이 오른쪽으로 빠져나가는 열보다 많았다. 같은 막대라도 위치에 따라 온도가 변하는 방향이 다르다.</p>
+<aside><b>같은 질문을 세 모델에 던진다.</b>　위치와 시간을 넣으면 온도를 출력한다. 각 모델에는 같은 초기 온도 기록과 경계 조건을 준다. 학습 때 열전도 방정식을 검사할지, 열확산율은 무엇으로 둘지만 바꾼다.</aside>
+<footer><span>AI CONCEPTS &nbsp; / &nbsp; 2026.12.12</span><span>01 &nbsp; / &nbsp; 03</span></footer></section>
+<section>
+<header>AI CONCEPTS &nbsp; / &nbsp; 57 <span>PHYSICS-INFORMED NEURAL NETWORKS &nbsp; 02</span></header>
+<h1>온도 기록이 없을 때는 변화율을 비교한다</h1>
+<p class="lead">열전도 방정식은 한 점에서 시간에 따라 온도가 변하는 속도와 그 주변 온도 곡선이 휘는 정도를 연결한다. 신경망이 예측한 온도 함수를 미분하면 두 값을 구할 수 있다.</p>
+<img src="figure-2.png" alt="검사점 256개의 분포와 신경망 미분으로 구한 잔차">
+<h2>신경망의 예측을 스스로 검사하는 방법</h2>
+<p>온도를 T, 위치를 x, 시간을 t, 열확산율을 α라고 쓰자. 시간 변화율에서 열확산율과 공간 이차 미분의 곱을 빼면 방정식의 잔차 r이 된다. 그림 B에서 두 변화율은 모두 음수다. 이 지점이 식는 속도를 두 방식으로 계산했더니 초당 약 0.0055°C 차이가 났다.</p>
+<aside><div class="formula">r = ∂T/∂t − α · ∂²T/∂x²</div>
+학습에서는 위치를 100 mm, 시간을 20초, 양 끝 온도에 대한 온도차를 50°C로 나눴다. 이때 α가 80 mm²/s이면 방정식의 무차원 계수는 0.16이다.</aside>
+<h2>잔차가 0이어도 온도를 틀릴 수 있다</h2>
+<p>모든 지점에서 항상 20°C를 출력하면 잔차는 0이고 양 끝 온도도 맞는다. 하지만 시작 시각의 기록과 어긋난다. 이 실험은 무차원 관측 오차의 평균 제곱과 무차원 잔차의 평균 제곱에 0.1을 곱한 값을 더해 학습했다. 양 끝은 모델의 출력 식으로 고정했다.</p>
+<footer><span>AI CONCEPTS &nbsp; / &nbsp; 2026.12.12</span><span>02 &nbsp; / &nbsp; 03</span></footer></section>
+<section>
+<header>AI CONCEPTS &nbsp; / &nbsp; 57 <span>CONTROLLED COMPARISON &nbsp; 03</span></header>
+<h1>예측을 돕는 법칙도 물성이 틀리면 빗나간다</h1>
+<p class="lead">20초가 되었을 때 막대 가운데의 기준 온도는 30.31°C였다. 첫 실행에서 관측만 쓴 모델은 21.68°C, 방정식에 알맞은 열확산율을 쓴 모델은 30.32°C, 절반으로 잘못 넣은 모델은 40.30°C를 예측했다.</p>
+<img src="figure-3.png" alt="세 모델의 중앙 온도와 미래 구간의 절대 오차">
+<h2>한 번의 예측과 다섯 번의 평균을 구분한다</h2>
+<p>첫 실행에서 선택한 한 지점 외에도 6.2초부터 20초까지 0.2초 간격으로 안쪽 99곳을 비교했다. 각 실행의 절대 오차 6,930개를 평균한 뒤, 시작 가중치를 바꾼 다섯 실행의 평균을 구했다. 관측만 썼을 때 2.81°C, 올바른 물성으로 0.016°C, 잘못된 물성으로 5.30°C였다.</p>
+<aside><b>적용 범위</b>　이 실험에서는 정확한 식으로 기준값을 계산할 수 있다. 물리 정보 신경망은 미래 구간에도 방정식을 적용했다. 실제 재료의 불균일성이나 옆면의 열 손실, 센서의 잡음은 별도로 시험해야 한다.</aside>
+<h2>원 논문과 실험 자료</h2>
+<p class="refs"><a href="https://arxiv.org/abs/1711.10561">Raissi, Perdikaris &amp; Karniadakis, Physics Informed Deep Learning I</a> · 방정식 잔차와 해의 근사<br>
+<a href="https://proceedings.neurips.cc/paper/2021/hash/df438e5206f31600e6ae4af72f2725f1-Abstract.html">Krishnapriyan 외, Characterizing possible failure modes in PINNs</a> · 학습이 어려워지는 조건<br>
+<a href="https://deepxde.readthedocs.io/en/stable/demos/pinn_forward/heat.html">DeepXDE 열전도 예제</a>　/　<a href="https://fogfog2.github.io/ai-concepts/docs/physics-informed-neural-networks.html">한국어 본편과 실험 자료</a></p>
+<footer><span>AI CONCEPTS &nbsp; / &nbsp; 2026.12.12</span><span>03 &nbsp; / &nbsp; 03</span></footer></section>
+</html>

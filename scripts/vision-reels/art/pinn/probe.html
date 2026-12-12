@@ -1,0 +1,105 @@
+<style>
+.pinn-lab{padding:clamp(12px,2.2vw,24px);background:var(--panel);border:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.pinn-lab .modes{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.pinn-lab button{background:var(--paper);border:1px solid var(--rule-strong);font-size:.91rem;color:var(--ink);padding:.65rem;cursor:pointer}
+.pinn-lab button[aria-pressed=true]{background:var(--accent);color:var(--paper);border-color:var(--accent);font-weight:700}
+.pinn-lab canvas{display:block;width:100%;height:auto;background:white;cursor:crosshair}
+.pinn-lab .temperatures{display:flex;justify-content:space-around;text-align:center;padding:1em 0;gap:6px;font-size:.88rem}
+.pinn-lab output{display:block;font-size:clamp(.88rem,3.8vw,1.35rem);font-weight:700;color:var(--accent);white-space:nowrap}
+.pinn-lab label{display:grid;grid-template-columns:2.4rem minmax(0,1fr) 5rem;gap:.45rem;align-items:center}
+.pinn-lab label span{text-align:right}
+.pinn-lab input{accent-color:var(--accent);height:30px;width:100%}
+.pinn-lab .hint{border-top:1px solid var(--rule);margin-top:12px;padding-top:10px;font-size:.88rem;color:var(--ink-soft)}
+</style>
+<div class="pinn-lab">
+<strong>20초가 된 순간, 막대 가운데의 예측 온도는?</strong>
+<div class="modes" role="group" aria-label="학습에 사용한 조건">
+<button type="button" aria-pressed="false">관측만</button>
+<button type="button" aria-pressed="true">올바른 물성</button>
+<button type="button" aria-pressed="false">잘못된 물성</button>
+</div>
+<canvas width="1200" height="714" role="img" aria-label="0초부터 20초까지 선택한 위치에서의 기준 온도와 신경망 예측. 6초 이후의 배경에 색을 표시했습니다."></canvas>
+<div class="temperatures" aria-live="polite">
+<div>기준 온도<output></output></div><div>예측 온도<output></output></div><div>절대 오차<output></output></div>
+</div>
+<label>위치<input type="range" min="0" max="100" value="50" step="1"><span></span></label>
+<label>시각<input type="range" min="0" max="20" value="20" step="0.2"><span></span></label>
+<p class="hint"></p>
+</div>
+<script>
+(() => {
+ const nets = __MODEL__;
+ const root = document.querySelector('.pinn-lab');
+ const all = tag => [...root.querySelectorAll(tag)];
+ const [pos,time]=all('input'), controls=all('button'), chart=root.querySelector('canvas');
+ const ctx=chart.getContext('2d'), colors=['#bf4519','#00706a','#793e93'];
+ let method=1;
+ function predict(x,t){
+   let y=[x/50-1,t/10-1];
+   const layers=nets[[0,80,40][method]];
+   for (let layer=0;layer<3;layer++) {
+     const [w,b]=layers[layer];
+     y=w.map((row,j)=>{
+       let a=b[j];
+       for(let k=0;k<row.length;k++)a+=row[k]*y[k];
+       return layer<2?Math.tanh(a):a;
+     });
+   }
+   return 20+200*(x/100)*(1-x/100)*y[0];
+ }
+ function exact(x,t){
+   const w=Math.PI*x/100, d=.008*Math.PI**2*t;
+   return 20+50*Math.sin(w)*Math.exp(-d)+18*Math.sin(2*w)*Math.exp(-4*d);
+ }
+ function path(points,color,width,dash=[]) {
+   ctx.beginPath();
+   points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+   ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([]);
+ }
+ function label(text,x,y,color='#385566',size=36,align='center'){
+   ctx.fillStyle=color;ctx.textAlign=align;ctx.font='600 '+size+'px "Noto Sans KR",sans-serif';ctx.fillText(text,x,y);
+ }
+ function draw(){
+   const x=Number(pos.value), t=Number(time.value);
+   const base=exact(x,t), pred=predict(x,t), color=colors[method], navy='#132d41';
+   const X=v=>108+51.5*v,Y=v=>603-(v-20)*7.55;
+   ctx.fillStyle='white';ctx.fillRect(0,0,chart.width,chart.height);
+   ctx.fillStyle='#eaf1f0';ctx.fillRect(X(6),Y(80),X(20)-X(6),453);
+   label('°C',37,79);
+   path([[150,63],[235,63]],navy,7,[12,8]);label('기준',313,76,navy);
+   path([[425,63],[511,63]],color,10);label('예측',589,76,color);
+   label('관측 종료 후',884,128,'#486060',31);
+   for(let j=20;j<=80;j+=20){
+     label(j,52,Y(j)+11);
+     path([[108,Y(j)],[1138,Y(j)]],'#c0cecf',2);
+   }
+   for(let j=0;j<=20;j+=2)label(j,X(j),655,'#3c5765',34);
+   label('시간 (초)',611,702,navy,33);
+   path([[X(6),Y(80)],[X(6),Y(20)]],'#668484',3,[14,9]);
+   const curve=fn=>Array.from({length:101},(_,j)=>[X(j/5),Y(fn(x,j/5))]);
+   path(curve(predict),color,13);
+   path(curve(exact),navy,6,[14,9]);
+   path([[X(t),Y(80)],[X(t),Y(20)]],color,4);
+   for(const [val,c,r] of [[pred,color,16],[base,navy,9]]){
+     ctx.beginPath();ctx.arc(X(t),Y(val),r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill();
+   }
+   all('output').forEach((e,i)=>e.textContent=[base,pred,Math.abs(base-pred)][i].toFixed(3)+'°C');
+   all('label span').forEach((s,i)=>s.textContent=[x+' mm',t.toFixed(1)+'초'][i]);
+   root.querySelector('.hint').textContent=[
+     '두 끝의 온도를 고정하고 관측값 18개만 맞췄습니다.',
+     '열확산율 80 mm²/s로 방정식을 검사했습니다. 두 선이 거의 겹칩니다.',
+     '열확산율을 절반인 40 mm²/s로 놓고 다시 학습했습니다.'
+   ][method]+' 첫 실행의 결과입니다. 그래프에서 시각을 선택할 수 있습니다.';
+ }
+ chart.addEventListener('click',e=>{
+   const r=chart.getBoundingClientRect();
+   time.value=((e.clientX-r.left)*1200/r.width-108)/51.5;
+   draw();
+ });
+ controls.forEach((el,j)=>el.addEventListener('click',()=>{
+   method=j;controls.forEach(b=>b.setAttribute('aria-pressed',String(el===b)));draw();
+ }));
+ [pos,time].forEach(slider=>slider.addEventListener('input',draw));
+ draw();
+})();
+</script>
