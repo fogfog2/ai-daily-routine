@@ -2884,6 +2884,52 @@
           ]
         }
       ]
+    },
+    {
+      "id": "openai-gpt-6-3-astra-persistent-internal-2026-12-11",
+      "date": "2026-12-11",
+      "observed": "2026-12-12",
+      "title": "GPT-6.3 Astra persistent vs max — 공급사 내부 평가",
+      "publisher": "OpenAI",
+      "kind": "official",
+      "source": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "conditions": "동일 GPT-6.3 Astra의 max effort와 persistent mode를 구분합니다. persistent는 문제당 최대24시간 예산입니다. OpenAI 내부 평가이며 세부 하네스·평가 버전·fallback·독립 재현·작업당 USD 비용은 미공개입니다. 다른 회사·AA 평가·기존 출시 비교와 합산하지 않습니다.",
+      "models": [
+        "GPT-6.3 Astra · max effort",
+        "GPT-6.3 Astra · persistent (최대24시간/문제)"
+      ],
+      "metrics": [
+        {
+          "name": "어려운 수학 연구 문제 (내부·버전 미공개)",
+          "unit": "%",
+          "conditions": "처음 제기될 당시 미해결이었던 어려운 수학 연구 문제 집합. 동일 집합의 max vs persistent 공급사 보고이며 계산 예산이 다릅니다.",
+          "values": [
+            {
+              "score": 67.3,
+              "cost": null
+            },
+            {
+              "score": 78.5,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "KernelGen 1P (내부·버전 미공개)",
+          "unit": "%",
+          "conditions": "전용 AI hardware의 정확하고 빠른 kernel 작성 평가. max vs persistent (문제당 최대24시간) 공급사 보고입니다.",
+          "values": [
+            {
+              "score": 60.8,
+              "cost": null
+            },
+            {
+              "score": 76.5,
+              "cost": null
+            }
+          ]
+        }
+      ]
     }
   ]
 }
