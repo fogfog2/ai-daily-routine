@@ -225,6 +225,11 @@ DOCS = [
      "", "curriculum-data-quality", "train",
      "중복 제거와 필터링이 파라미터를 늘리는 것보다 싸게 먹히는 구간.", "2026-08-10", ["common", "training"]),
 
+    ("Weight Space Learning", "가중치만 보고 구멍의 모양을 알아낼 수 있을까?",
+     "", "weight-space-learning", "train",
+     "가상 금속판 600개의 형상을 신경망에 기록하고, 뉴런 순서를 바꿔 가며 가중치를 읽는 두 분류기를 비교한다.", "2026-12-12",
+     ["common", "training", "feature"]),
+
     ("Weight-Space Programming", "LLM이 신경망 가중치를 읽고 고친다",
      "", "weight-space-programming", "align",
      "직접 가중치 편집의 원리, Qwen 반복 억제 사례와 평가 한계, 선형 예제.", "2026-11-06", ["common", "alignment", "training", "efficiency"]),

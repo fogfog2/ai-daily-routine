@@ -1,5 +1,18 @@
 [
   {
+    "document": "weight-space-learning",
+    "topic": "Weight Space Learning",
+    "file": "weight-space-learning/overview.mp4",
+    "title": "가중치만 보고 구멍의 모양을 알아낼 수 있을까?",
+    "method": "금속판을 설계 치수로 3D 렌더링하고, 신경망 600개를 직접 학습해 가중치와 거리장의 변화를 시각화했습니다. Supertonic 3 한국어 F2로 해설했습니다.",
+    "kind": "lesson",
+    "episode": 56,
+    "sourceUrl": "https://arxiv.org/abs/2603.10090",
+    "duration": "4분 30초",
+    "preview": true,
+    "transcript": true
+  },
+  {
     "document": "cnn-basics",
     "topic": "CNN 합성곱",
     "file": "conv-filter-pair/overview.mp4",
