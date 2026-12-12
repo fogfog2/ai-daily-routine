@@ -55,13 +55,74 @@ def draw_frame(topic, story, cue, scene_no, scene_line, nlines):
     labels=story[scene_no]["labels"]
     scene=story[scene_no]["scene"]
     if scene=="score":
-        data=(27.5,81.8) if topic=="unwsp" else (69.90,79.88)
+        comparison = (("무피드백","피드백 적용"), (27.5,81.8), "EMMA 물체 · HM")
+        if topic=="unwsp" and scene_line==1:
+            comparison = (("UnWSP","MACE"), (81.8,86.1), "EMMA 물체 · HM")
+        if topic=="unwsp" and scene_line==2:
+            comparison = (("무피드백","피드백 적용"), (80.20,95.51), "EMMA 화풍 · FID ↓ · HM 63.1 → 66.0")
+        names,data,metric = comparison if topic=="unwsp" else (labels[:2],(69.90,79.88),labels[2])
         for i,(y,v) in enumerate(zip((235,293),data)):
-            tx(48,y+16,labels[i],17,MUTED,width=156)
+            tx(48,y+16,names[i],17,MUTED,width=156)
             d.rounded_rectangle((215,y,785,y+32),9,fill=PANEL)
             d.rounded_rectangle((215,y,215+570*v/100,y+32),9,fill=ACCENT if i else "#50727a")
-            tx(904,y+16, f"{v:.1f}" if topic=="unwsp" else f"{v:.2f}",27,ACCENT if i else INK,anchor="rm",bold=True)
-        tx(48,363,labels[2]+" · 논문 저자 보고",18,GOLD)
+            tx(904,y+16, f"{v:.1f}" if topic=="unwsp" and scene_line!=2 else f"{v:.2f}",27,ACCENT if i else INK,anchor="rm",bold=True)
+        tx(48,363,metric+" · 논문 저자 보고",18,GOLD)
+    elif topic=="unwsp" and scene in {"bicycle","flow","compare","branches"}:
+        def box(x1,y1,x2,y2, active=False):
+            d.rounded_rectangle((x1,y1,x2,y2),10,fill=PANEL,outline=ACCENT if active else "#40565b",width=2)
+        def arrow(x1,y1,x2,y2):
+            d.line((x1,y1,x2,y2),fill=ACCENT,width=2)
+            a=math.atan2(y2-y1,x2-x1)
+            d.polygon([(x2,y2),(x2-9*math.cos(a-.5),y2-9*math.sin(a-.5)),(x2-9*math.cos(a+.5),y2-9*math.sin(a+.5))],fill=ACCENT)
+        def bicycle(x,y,color):
+            for cx in (x-47,x+47):
+                d.ellipse((cx-22,y-22,cx+22,y+22),outline=color,width=3)
+            pts=[(x-47,y),(x-12,y-33),(x+3,y),(x-47,y)]
+            d.line(pts,fill=color,width=4)
+            d.line([(x+3,y),(x+29,y-32),(x+47,y),(x-12,y-33)],fill=color,width=4)
+            d.line((x-23,y-38,x-5,y-38),fill=color,width=4)
+            d.line((x+29,y-32,x+22,y-44,x+34,y-44),fill=color,width=4)
+        if scene=="bicycle":
+            for i,line in enumerate(["‘자전거를 그려 줘’","‘페달 달린 두 바퀴 탈것’"]):
+                y=224+64*i
+                box(48,y,438,y+53,i==min(scene_line,1))
+                tx(67,y+27,line,21)
+                arrow(445,y+26,505,y+26)
+            box(518,223,904,341,True)
+            if scene_line==0:
+                d.line((552,298,866,298),fill=MUTED,width=3)
+                tx(711,268,"빈 도로",22,MUTED,anchor="mm")
+            else:
+                bicycle(720,302,ACCENT)
+                tx(720,243,"묘사만으로 자전거가 나왔다면?",17,GOLD,anchor="mm")
+        if scene=="flow":
+            for i,(label,sub) in enumerate(zip(labels,["E[token]","C · 토큰마다 벡터","K와 V · U-Net"])):
+                x=48+297*i
+                box(x,225,x+264,318,i==scene_line)
+                tx(x+132,253,label,23,anchor="mm",bold=True)
+                tx(x+132,292,sub,19,ACCENT,anchor="mm")
+                if i<2:
+                    arrow(x+269,269,x+291,269)
+            tx(904,341,"Q = 현재 이미지 특징",16,GOLD,anchor="rm")
+        if scene=="compare":
+            box(48,225,456,340,scene_line==0)
+            box(502,225,904,340,scene_line>=1)
+            tx(68,250,labels[0],22,bold=True); tx(522,250,labels[1],22,bold=True)
+            tx(68,297,"bicycle, bike → 0",26,ACCENT)
+            tx(522,297,"(1, 1) → (1, 0.25)",26,ACCENT,bold=True)
+            tx(68,325,"선택한 토큰 행만",16,MUTED)
+            tx(522,325,"첫 축 보존 · 두 번째 축 약화",16,MUTED)
+        if scene=="branches":
+            for i,label in enumerate(["Editor · 패치","SD · 생성 이미지","Tester · 평가"]):
+                x=48+297*i
+                box(x,225,x+264,284,i==min(scene_line+1,2))
+                tx(x+132,253,label,22,anchor="mm",bold=True)
+                if i<2:
+                    arrow(x+269,254,x+291,254)
+            d.line((778,286,778,319,180,319),fill=ACCENT,width=2)
+            arrow(180,319,180,288)
+            tx(475,339,"피드백 · 강도 수정 또는 원본에서 새 분기",18,GOLD,anchor="mm")
+        tx(48,367,"설명용 도식 · 그림 6의 후보는 최종 해결책이 아님",17,GOLD)
     else:
         for i,label in enumerate(labels):
             x=48+296*i

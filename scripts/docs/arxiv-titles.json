@@ -75,6 +75,7 @@
   "1706.04599": "On Calibration of Modern Neural Networks",
   "1706.05587": "Rethinking Atrous Convolution for Semantic Image Segmentation",
   "1706.06083": "Towards Deep Learning Models Resistant to Adversarial Attacks",
+  "1706.08500": "GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium",
   "1707.02921": "Enhanced Deep Residual Networks for Single Image Super-Resolution",
   "1707.06347": "Proximal Policy Optimization Algorithms",
   "1708.02002": "Focal Loss for Dense Object Detection",
@@ -299,6 +300,7 @@
   "2302.12173": "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection",
   "2303.03846": "Larger language models do in-context learning differently",
   "2303.05499": "Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection",
+  "2303.07345": "Erasing Concepts from Diffusion Models",
   "2303.08896": "SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection for Generative Large Language Models",
   "2303.15343": "Sigmoid Loss for Language Image Pre-Training",
   "2303.17951": "FP8 versus INT8 for efficient deep learning inference",
@@ -333,6 +335,7 @@
   "2307.08691": "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning",
   "2308.03688": "AgentBench: Evaluating LLMs as Agents",
   "2308.06721": "IP-Adapter: Text Compatible Image Prompt Adapter for Text-to-Image Diffusion Models",
+  "2308.14761": "Unified Concept Editing in Diffusion Models",
   "2309.00071": "YaRN: Efficient Context Window Extension of Large Language Models",
   "2309.00267": "RLAIF vs. RLHF: Scaling Reinforcement Learning from Human Feedback with AI Feedback",
   "2309.06180": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
@@ -360,6 +363,7 @@
   "2402.01306": "KTO: Model Alignment as Prospect Theoretic Optimization",
   "2402.03300": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
   "2403.02310": "Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve",
+  "2403.06135": "MACE: Mass Concept Erasure in Diffusion Models",
   "2403.07691": "ORPO: Monolithic Preference Optimization without Reference Model",
   "2403.19887": "Jamba: A Hybrid Transformer-Mamba Language Model",
   "2404.04475": "Length-Controlled AlpacaEval: A Simple Way to Debias Automatic Evaluators",
@@ -386,6 +390,8 @@
   "2503.14476": "DAPO: An Open-Source LLM Reinforcement Learning System at Scale",
   "2508.10104": "DINOv3",
   "2510.09653": "Ultralytics YOLO Evolution: An Overview of YOLO27, YOLO26, YOLO11, YOLOv8, and YOLOv5 Object Detectors for Computer Vision and Pattern Recognition",
+  "2512.17320": "EMMA: Concept Erasure Benchmark with Comprehensive Semantic Metrics and Diverse Categories",
   "2603.10090": "A Survey of Weight Space Learning: Understanding, Representation, and Generation",
-  "2610.18083": "AReaL-RSI: Adaptive Scaling and Coordination of Recursive Self-Improvement"
+  "2610.18083": "AReaL-RSI: Adaptive Scaling and Coordination of Recursive Self-Improvement",
+  "2612.16657": "UnWSP: Discovering Concept Unlearning Interventions through Weight-Space Programming"
 }

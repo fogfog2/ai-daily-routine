@@ -41,7 +41,7 @@ def register(slug, day):
         ]
     else:
         edits=[
-            ("gen_unwsp.py","reading=[",'\'<a href="code-as-pixels.html">Code as Pixels</a> — 가중치 대신 생성 중 픽셀을 편집하는 대조 사례.\', '),
+            ("gen_unwsp.py","READING = [",'\n    \'<a href="code-as-pixels.html">Code as Pixels</a> — 가중치 대신 생성 중 픽셀을 편집하는 대조 사례.\','),
             ("gen_diffusion.py","READING = [",'\n    \'<a href="code-as-pixels.html">Code as Pixels</a> — 생성 중 잠재 상태를 디코딩하고 코드로 편집하는 방법.\','),
         ]
     for name,marker,link in edits:
