@@ -21,6 +21,21 @@ class SnapshotTests(unittest.TestCase):
     def test_published_snapshot_valid(self):
         build.validate(self.data)
 
+    def test_release_precision_preserves_small_score_differences(self):
+        metric = self.data['release_comparisons'][0]['metrics'][0]
+        metric['decimals'] = 2
+        metric['values'][0]['score'] = 3.92
+        build.validate(self.data)
+        self.assertEqual(metric['values'][0]['score'], 3.92)
+
+    def test_invalid_release_display_precision_rejected(self):
+        metric = self.data['release_comparisons'][0]['metrics'][0]
+        for decimals in (-1, 5, 1.5, '2', True, None):
+            with self.subTest(decimals=decimals):
+                metric['decimals'] = decimals
+                with self.assertRaises(ValueError):
+                    build.validate(self.data)
+
     def test_two_efforts_same_model_are_distinct(self):
         build.validate(self.data)
         rows = [r for r in self.data['results'] if r['model'] == 'gpt-6-astra']

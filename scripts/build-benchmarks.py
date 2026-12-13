@@ -90,6 +90,8 @@ def validate(data):
             raise ValueError('release comparison needs metrics')
         for metric in entry['metrics']:
             unit = metric['unit']
+            if 'decimals' in metric and (type(metric['decimals']) is not int or not 0 <= metric['decimals'] <= 4):
+                raise ValueError('release metric decimals must be an integer from 0 to 4')
             if not metric['name'] or unit not in ('%', 'Elo', '점') or len(metric['values']) != len(names):
                 raise ValueError('metric labels, units and model columns must match')
             for value in metric['values']:
