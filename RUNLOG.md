@@ -4,6 +4,7 @@
 
 | 날짜 | 결과 | 건수 | 분류 구성 / 비고 |
 |---|---|---|---|
+| 2026-12-14 | 두 트랙 뉴스·공개평가 누락 보강 | 기술3·제품2 / 최근24시간0·최근7일 보강5 | 원문12-10 영상motion/mask/WAM/Transcribe·12-08 Lyria종료예고, KST확인12-14. 표6 Opus5.5 단일pass5effort 독립연구평가1개 추가·두척도/비용null·다른하네스/review제외·기존4비교/AA보존. 원날짜·측정조건·분당비가정/요율·종료예정/실제종료 구분. AAarticles timeout·전사WER/Nano3/QwenMTP 비교표 다음실행 재확인. 검사·공개배포 결과 후속기록. |
 | 2026-12-14 | 기술 문서 검토 | 113 → 114편 | [테스트 시점 적응](https://fogfog2.github.io/ai-concepts/docs/test-time-adaptation.html) 추가 및 OOD 연결. QAT의 LSQ 기울기와 반올림, 가지치기의 OBS 근사와 2:4 저장량 검증. arXiv 제목 7건 추가. |
 | 2026-12-13 | 두 트랙 뉴스 확인·누락 보강 | 기술3·제품2 / 최근24시간0·최근7일 보강5 | 원문12-10 DASH/SMDC/LoopExit·12-09 Claude async·12-08 Nano3 GA. KST확인12-13·원 날짜 유지. head/전체지연·학습/동결·prefill/decode·저자/독립·API/app·token/장당 비용 구분. 신규 benchmark 조건/비교표 미확인으로 기존4개 비교·AA 전체 보존, Nano3/Transcribe1/AA게시일/QwenMTP 다음 실행 재확인. 선택적 news-only 배포로 문서/영상 보존, 기존UnWSP hasLab 누락만 복구해 lesson검사 재통과. 목록의 다른 필드 변경 거부 검증. 생성/benchmark16·lesson3·112문서/링크/유출·범위 guard 통과. 양쪽main 게시·Pages49038724083 성공·공개3JSON byte일치·Chromium 신규5기사/기존4비교/모바일 검증 완료. |
 | 2026-12-12 | 기술 문서 검토 | 101 → 111편 | 기존 12편 수정, 실무 노트 10편, 실험 8종, 출처·계산 검증 추가. [검토 기록](REVIEW-2026-12-12.md) |
