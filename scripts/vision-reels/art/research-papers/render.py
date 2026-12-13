@@ -15,7 +15,8 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "vit"))
 from speech import narrate  # shared Korean narration and speech-driven cue sheet
-from voice import PROFILE
+from voice import PROFILE, stamp
+from timer_art import panels
 
 W, H = 960, 540
 INK = "#e6eee8"
@@ -46,7 +47,7 @@ def draw_frame(topic, story, cue, scene_no, scene_line, nlines):
         d.line((x,0,x,H),fill="#14232a")
     for y in range(0,H,32):
         d.line((0,y,W,y),fill="#14232a")
-    subtitle, name, source = ("가중치 편집으로 개념 제거 탐색","UnWSP","arXiv:2612.16657 · Fig. 6, Table 1") if topic=="unwsp" else ("코드로 구조를, 확산으로 질감을","Code as Pixels","arXiv:2612.17346 · Fig. 6, Appendix C")
+    subtitle, name, source = ("가중치 편집으로 개념 제거 탐색","UnWSP","arXiv:2612.16657 · Fig. 6, Table 1") if topic=="unwsp" else ("코드로 구조를, 확산으로 질감을","Code as Pixels","arXiv:2612.17346 · Fig. 6, Table 1, Appendix B")
     tx(48,36,"AI CONCEPTS  /  RESEARCH",15,ACCENT,bold=True)
     tx(912,36,f"{scene_no+1:02} / {len(story):02}",15,MUTED,anchor="rm")
     tx(48,84,name,43,bold=True)
@@ -60,13 +61,39 @@ def draw_frame(topic, story, cue, scene_no, scene_line, nlines):
             comparison = (("UnWSP","MACE"), (81.8,86.1), "EMMA 물체 · HM")
         if topic=="unwsp" and scene_line==2:
             comparison = (("무피드백","피드백 적용"), (80.20,95.51), "EMMA 화풍 · FID ↓ · HM 63.1 → 66.0")
-        names,data,metric = comparison if topic=="unwsp" else (labels[:2],(69.90,79.88),labels[2])
+        names,data,metric = comparison if topic=="unwsp" else (labels[:2],(13.60,42.00),labels[2])
         for i,(y,v) in enumerate(zip((235,293),data)):
             tx(48,y+16,names[i],17,MUTED,width=156)
             d.rounded_rectangle((215,y,785,y+32),9,fill=PANEL)
             d.rounded_rectangle((215,y,215+570*v/100,y+32),9,fill=ACCENT if i else "#50727a")
-            tx(904,y+16, f"{v:.1f}" if topic=="unwsp" and scene_line!=2 else f"{v:.2f}",27,ACCENT if i else INK,anchor="rm",bold=True)
-        tx(48,363,metric+" · 논문 저자 보고",18,GOLD)
+            tx(904,y+16, f"{v:.1f}" if topic=="unwsp" and scene_line!=2 else f"{v:.2f}"+("%" if topic=="code-as-pixels" else ""),27,ACCENT if i else INK,anchor="rm",bold=True)
+        tx(48,363,metric+(" · 1,000건 · VLM 채점" if topic=="code-as-pixels" else "")+" · 저자 보고",18,GOLD)
+    elif topic=="code-as-pixels" and scene in {"question","loop","weights"}:
+        src,wrong,draft,mask,merged,protected = panels()
+        if scene=="question":
+            flow=[(src,"원본 00:24"),(wrong,"단독 모델 사례 00:20"),(draft,"목표 00:04")]
+            active=1+scene_line
+            note="논문 그림 6의 타이머를 설명용 도식으로 재구성"
+        elif scene=="loop":
+            flow=[(src,"① 원본"),(draft,"② 코드 초안"),(mask,"③ 픽셀 차이 마스크")]
+            active=1 if scene_line==0 else 2
+            note=["24 − 20 = 4 · 숫자만 고쳐 쓰기","밝은 획: 원본과 초안의 차이","옅은 영역: 경계까지 포함하도록 확장"][scene_line]
+        else:
+            flow=[(draft,"① 코드 초안"),(mask,"② 국소 처리 범위"),(merged,"③ 원본과 합성")]
+            active=min(scene_line+1,2)
+            note=["마스크 안: 질감·조명 정리의 개념도",f"이 도식의 알파 0인 픽셀 {protected:,}개 모두 원본과 일치","밝기 예시: 120 × 0.5 + 130 × 0.5 = 125"][scene_line]
+        for i,(panel,label) in enumerate(flow):
+            x=48+296*i
+            if scene=="question" and scene_line==0 and i==2:
+                d.rounded_rectangle((x,205,x+272,338),10,fill=PANEL,outline="#40565b",width=2)
+                tx(x+136,270,"?",54,MUTED,anchor="mm",bold=True)
+                continue
+            d.rounded_rectangle((x,205,x+272,338),10,fill=PANEL,outline=ACCENT if i==active else "#40565b",width=2)
+            im.paste(panel.resize((224,112),Image.Resampling.LANCZOS),(x+24,212))
+            tx(x+136,349,label,18,ACCENT if i==active else MUTED,anchor="mm",bold=i==active)
+            if i<2:
+                tx(x+284,263,"›",24,ACCENT,anchor="mm")
+        tx(48,378,note,17,GOLD)
     elif topic=="unwsp" and scene in {"bicycle","flow","compare","branches"}:
         def box(x1,y1,x2,y2, active=False):
             d.rounded_rectangle((x1,y1,x2,y2),10,fill=PANEL,outline=ACCENT if active else "#40565b",width=2)
@@ -149,6 +176,20 @@ def draw_frame(topic, story, cue, scene_no, scene_line, nlines):
     tx(48,510,source,15,MUTED)
     return im
 
+def write_full_script(story, cues, path):
+    scenes={s["scene"]:s for s in story}
+    lines=[]
+    last=None
+    for cue in cues:
+        scene=scenes[cue["scene"]]
+        if cue["scene"] != last:
+            lines.extend(["", scene["title"]])
+            last=cue["scene"]
+        start=stamp(round(cue["start"] * 1000))
+        end=stamp(round(cue["end"] * 1000))
+        lines.append(f"{start}–{end}  {scene['lines'][cue['index']][0]}")
+    path.write_text("\n".join(lines).strip()+"\n","utf8")
+
 def render(topic, model, work, output):
     if topic == "unwsp":
         return subprocess.run([sys.executable, HERE.parent / "unwsp" / "build.py", model, work, output], check=True)
@@ -177,8 +218,8 @@ def render(topic, model, work, output):
         montage.paste(img,((i%2)*480,(i//2)*270))
     montage.save(work/"check.jpg",quality=88)
     (work/"frames.txt").write_text("\n".join(concat)+"\n","utf8")
-    for name in ("ko.vtt","script.txt"):
-        shutil.copyfile(work/name,output/name)
+    shutil.copyfile(work/"ko.vtt",output/"ko.vtt")
+    write_full_script(story,cues,output/"script.txt")
     subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-f","concat","-safe","0","-i",str(work/"frames.txt"),
                     "-i",str(work/"voice.wav"),"-vf","fps=24,format=yuv420p","-c:v","libx264","-preset","fast","-crf","23",
                     "-af",PROFILE["audioFilter"],"-ar",str(PROFILE["sampleRate"]),"-c:a","aac","-b:a",PROFILE["bitrate"],

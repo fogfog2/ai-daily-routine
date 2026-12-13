@@ -78,6 +78,7 @@ BODY = '''
 '''
 
 READING = [
+    '<a href="code-as-pixels.html">Code as Pixels</a> — 가중치 대신 생성 중 픽셀을 편집하는 대조 사례.',
     '<a href="https://arxiv.org/html/2612.16657v1">Ranjan et al., UnWSP · 프리프린트</a> — 방법 3절, 실험 4절, 표 1·그림 6·7.',
     '<a href="https://arxiv.org/abs/2112.10752">Rombach et al., Latent Diffusion Models</a> — 잠재 공간의 텍스트 조건과 교차 어텐션.',
     '<a href="https://arxiv.org/abs/2512.17320">Wei et al., EMMA</a> — 다양한 표현에서 억제와 보존을 분리하는 벤치마크.',

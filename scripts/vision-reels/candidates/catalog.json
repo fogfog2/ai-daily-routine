@@ -464,5 +464,17 @@
     "transcript": true,
     "revision": "8bc0616106",
     "sourceUrl": "https://arxiv.org/html/2612.16657v1"
+  },
+  {
+    "kind": "lesson",
+    "document": "code-as-pixels",
+    "topic": "이미지 생성·편집",
+    "title": "Code as Pixels · 정확한 구조는 코드로, 자연스러운 질감은 모델로",
+    "file": "code-as-pixels/overview.mp4",
+    "duration": "2:31",
+    "method": "타이머의 코드 초안·차이 마스크·원본 합성을 계산 도식으로 보여 줍니다. Supertonic 3 한국어 F2 해설.",
+    "preview": true,
+    "transcript": true,
+    "sourceUrl": "https://arxiv.org/html/2612.17346v1"
   }
 ]

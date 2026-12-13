@@ -11,4 +11,5 @@ UnWSP는 [공학 해설 본편](../unwsp/README.md)으로 제작합니다. 아�
    ./scripts/ship-docs.sh --dry-run
    ```
 
-3. 런타임의 `check.jpg`(UnWSP는 `cut-check.jpg`)로 프레임과 자막을 검수합니다. 영상·대본·자막 간 시간, 음량, All-Pairs Correlation 기준 영상 대비 발음·전환을 확인합니다. 문서와 영상 보관함의 재생·평가 버튼을 확인한 뒤 `ship-docs.sh`로 양쪽 main을 발행합니다. 클라우드에 Git 인증이 없으면 연결된 GitHub 도구로 동일한 변경만 fast-forward 반영합니다. 생성된 검수 프레임·모델·임시 음성 파일은 게시하지 않습니다.
+3. Code as Pixels 타이머는 `timer_art.py`로 재현한 설명용 도식이지 논문 모델 출력이 아닙니다. RGB 차이와 알파 합성은 실제 계산하고, 알파가 0인 픽셀을 합성 전후 비교합니다. 편집 정확도와 생성 점수는 구분합니다. 작화·해설은 Dot에서 작성했으며 Astra xhigh 실행으로 기록하지 않습니다.
+4. 런타임의 `check.jpg`(UnWSP는 `cut-check.jpg`)로 프레임과 자막을 검수합니다. 영상·대본·자막 간 시간, 음량, All-Pairs Correlation 기준 영상 대비 발음·전환을 확인합니다. 문서와 영상 보관함의 재생·평가 버튼을 확인한 뒤 `ship-docs.sh`로 양쪽 main을 발행합니다. 클라우드에 Git 인증이 없으면 연결된 GitHub 도구로 동일한 변경만 fast-forward 반영합니다. 생성된 검수 프레임·모델·임시 음성 파일은 게시하지 않습니다.

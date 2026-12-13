@@ -125,6 +125,7 @@ TAGS = [
 #   slug — 공개 사이트의 파일명이자 URL. docs/<slug>.html
 #   태그 — 도메인 1개 + 주제 1~3개. TAGS 의 id 를 쓴다.
 DOCS = [
+    ("Code as Pixels", "정확한 구조는 코드로, 자연스러운 질감은 모델로", "", "code-as-pixels", "train", "픽셀 초안과 차이 마스크를 이용해 동결된 모델로 수정 지역만 자연스럽게 다듬는 방법.", "2026-12-14", ["vision", "generative", "training"]),
     ("UnWSP", "단어를 막는 것과 개념을 지우는 것은 다르다", "", "unwsp", "align", "가중치 패치와 생성 결과 피드백으로 개념 억제·보존·화질의 균형을 찾는 방법.", "2026-12-13", ["vision", "generative", "alignment"]),
     ("Tokenization", "글자와 단어 사이에서 타협하다",
      "f8f8805b-7531-4174-b236-967c0df9bb60", "tokenization", "basics",

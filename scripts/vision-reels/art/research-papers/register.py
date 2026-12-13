@@ -75,6 +75,9 @@ def register(slug, day):
     episodes.append(dict(kind="lesson",document=slug,topic=topic,title=title+" · "+sub,
                          file=slug+"/overview.mp4",duration=f"{round(duration)//60}:{round(duration)%60:02}",method="논문 수치와 설명용 도식 · Pillow/FFmpeg · Supertonic 3 F2 한국어 해설",
                          preview=True,transcript=True))
+    if slug == "code-as-pixels":
+        episodes[-1].update(method="타이머의 코드 초안·차이 마스크·원본 합성을 계산 도식으로 보여 줍니다. Supertonic 3 한국어 F2 해설.",
+                            sourceUrl="https://arxiv.org/html/2612.17346v1")
     if slug == "unwsp":
         import hashlib
         blob = (media / "overview.mp4").read_bytes()
