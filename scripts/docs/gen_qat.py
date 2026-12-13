@@ -19,7 +19,7 @@ BODY = r"""
     <h2><span class="n">01</span>PTQ 가 안 될 때</h2>
     <p>
       <a href="calibration.html">캘리브레이션</a>을 아무리 잘 해도
-      정확도가 회복되지 않는 경우가 있다. 그때 남는 선택이 <strong>QAT</strong>다 —
+      정확도가 회복되지 않는 경우가 있다. 이때 검토할 방법이 <strong>QAT</strong>다 —
       <em>학습 과정에 양자화를 넣는 것</em>이다.
     </p>
     <p>
@@ -39,18 +39,18 @@ BODY = r"""
       오차가 생기는 것은 같지만 그 오차를 전제로 나머지가 조정된다.
     </p>
     <div class="note">
-      <b>QAT 를 먼저 시도하지 않는 이유.</b> 학습 파이프라인을 다시 세워야 하고,
-      데이터·라벨·GPU 시간이 든다. <a href="calibration.html">PTQ</a> 는 라벨 없는 수백 장과 순전파 몇 분이면 끝난다.
-      <em>비용 차이가 크므로</em> PTQ 로 되는지 먼저 확인하고, 안 될 때만 올라간다.
-      대개 <strong>경량 모델·낮은 비트·민감한 과제</strong>에서 QAT 가 필요해진다.
+      <b>어디서 오차가 커졌을까?</b> 같은 검증 입력으로 원본과 PTQ 출력을 비교한다.
+      <a href="quantization-error.html">층별 오차 분석</a>에서 특정 층만 민감하다면
+      그 층의 정밀도를 높이거나 스케일을 다시 정해 본다. 목표 장치에서 허용하는 연산과
+      메모리 예산 안에서 정확도가 부족할 때 학습 비용을 들여 QAT를 시험한다.
     </div>
   </section>
 
   <section>
-    <h2><span class="n">02</span>round 는 미분할 수 없다</h2>
+    <h2><span class="n">02</span>반올림의 기울기로 학습할 수 있을까?</h2>
     <p>
       학습에 양자화를 넣으려면 문제가 하나 있다.
-      <strong>반올림은 미분 가능하지 않다.</strong>
+      <strong>반올림은 거의 모든 곳에서 기울기가 0이고, 값이 뛰는 경계에서는 미분할 수 없다.</strong>
     </p>
     <div class="eq">
       <span class="cap">round 의 기울기 — 쓸 수가 없다</span>
@@ -66,38 +66,35 @@ BODY = r"""
       <em>순전파에서는 반올림하고, 역전파에서는 반올림이 없었던 셈 친다.</em>
     </p>
     <div class="eq">
-      <span class="cap">STE — 순전파와 역전파가 다른 함수를 쓴다</span>
-      <div class="line">순전파:&nbsp; q = round(x / s) · s&nbsp;&nbsp;&nbsp;&nbsp;// 실제로 양자화한다</div>
-      <div class="line">역전파:&nbsp; ∂L/∂x := ∂L/∂q&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// 그대로 통과시킨다</div>
-      <div class="line">&nbsp;</div>
-      <div class="line">// 수학적으로 옳은 그래디언트가 아니라 <em>근사</em>다</div>
-      <div class="line">// 그런데 실제로 잘 작동한다</div>
+      <span class="cap">순전파 · 정수 코드 q와 복원값 x̂</span>
+      <div class="line">q = clip(round(x / s) + z, qₘᵢₙ, qₘₐₓ)</div>
+      <div class="line">x̂ = s · (q − z)</div>
     </div>
     <p>
-      정당화는 사후적이다. 양자화를 <em>작은 노이즈</em>로 보면
-      항등 함수가 그 기댓값의 그럴듯한 근사가 된다는 설명이 흔히 쓰인다.
-      엄밀하지는 않지만 <strong>QAT 를 가능하게 한 실용적 트릭</strong>이고,
-      다른 이산 연산에서도 널리 재사용된다.
+      s는 양의 스케일, z는 정수 영점이다. <a href="https://onnx.ai/onnx/operators/onnx__QuantizeLinear.html#quantizelinear-21">ONNX QuantizeLinear 버전 21</a>에서
+      INT8 범위는 [−128, 127]이고 정확히 중간이면 짝수 쪽으로 반올림한다.
+      <strong>역전파</strong>에서는 반올림의 기울기를 1로 간주하는 STE를 쓸 수 있다.
+      이 근사와 경계 처리 방법은 학습 알고리즘이 정한다. ONNX의 순전파 명세와 구분한다.
     </p>
     <div class="note">
-      <b>클리핑 구간에서는 예외를 둔다.</b> 값이 표현 범위를 넘어 잘리는 구간에서는
-      그래디언트를 <em>0으로</em> 만드는 것이 보통이다.
-      이미 포화된 값을 더 밀어봐야 출력이 바뀌지 않기 때문이다.
-      그래디언트를 그대로 통과시키면 가중치가 계속 바깥으로 밀려나 학습이 불안정해진다.
+      <b>설명용 계산 · INT8, s = 0.25, z = −3.</b>
+      x = 0.625이면 x/s = 2.5가 2로 반올림된다. 그 뒤 영점을 더하면 q = −1, 복원값은 0.5다.
+      영점을 먼저 더하고 반올림하면 −0.5가 0이 되어 결과가 달라진다.
+      x = 40이면 160 − 3 = 157이 127로 포화되고 복원값은 32.5다.
     </div>
   </section>
 
   <section>
     <h2><span class="n">03</span>가짜 양자화 — 학습은 실수로 한다</h2>
     <p>
-      QAT 라고 해서 정수로 학습하는 것이 아니다.
+      아래는 INT8 배포를 가정한 예다.
       <strong>fp32 로 학습하되 양자화 오차만 흉내</strong>낸다.
       이것을 <em>fake quantization</em> 이라 부른다.
     </p>
 
     <figure>
       <div class="plate">
-        <svg viewBox="0 0 700 234" role="img" aria-label="가짜 양자화 노드의 동작. 학습 중에는 fp32 값을 양자화했다가 곧바로 되돌려 오차만 남기고, 그래디언트는 STE로 통과시킨다. 배포 시에는 이 노드가 실제 정수 연산으로 대체된다.">
+        <svg viewBox="0 0 700 234" role="img" aria-label="가짜 양자화 노드의 동작. 학습 중에는 fp32 값을 양자화했다가 곧바로 되돌려 오차만 남기고, 범위 안에서 STE로 기울기를 전달한다. 아래는 정수 커널로 변환된 예다.">
           <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
             <defs>
               <marker id="qa-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -131,11 +128,11 @@ BODY = r"""
 
             <path d="M272 78 L158 78" stroke="var(--warn)" stroke-width="1.4" marker-end="url(#qa-g)"/>
             <path d="M150 78 L60 78" stroke="var(--warn)" stroke-width="1.4" marker-end="url(#qa-g)"/>
-            <text x="200" y="94" text-anchor="middle" font-size="8" fill="var(--warn)">역전파 — STE 로 그대로 통과</text>
+            <text x="200" y="94" text-anchor="middle" font-size="8" fill="var(--warn)">역전파 — 범위 안에서 STE 적용</text>
 
             <line x1="24" y1="110" x2="674" y2="110" stroke="var(--rule)" stroke-width="1"/>
 
-            <text x="24" y="130" font-size="9.5" letter-spacing="1.2" fill="var(--accent)">배포 시 — 노드가 사라지고 정수 연산으로</text>
+            <text x="24" y="130" font-size="9.5" letter-spacing="1.2" fill="var(--accent)">배포 예시 — 정수 커널로 변환된 경우</text>
 
             <rect x="24" y="144" width="60" height="26" fill="var(--accent)" opacity="0.35" stroke="var(--accent-line)" stroke-width="1.1"/>
             <text x="54" y="161" text-anchor="middle" font-size="8" fill="var(--ink)">INT8</text>
@@ -146,11 +143,11 @@ BODY = r"""
             <rect x="232" y="144" width="80" height="26" fill="var(--accent)" opacity="0.35" stroke="var(--accent-line)" stroke-width="1.1"/>
             <text x="272" y="161" text-anchor="middle" font-size="8" fill="var(--ink)">INT32 누산</text>
 
-            <text x="340" y="155" font-size="8" fill="var(--accent)">학습 때 시뮬레이션한 그대로</text>
-            <text x="340" y="167" font-size="8" fill="var(--ink-faint)">실제 정수 파이프라인이 된다</text>
+            <text x="340" y="155" font-size="8" fill="var(--accent)">변환 후 실제 정밀도와</text>
+            <text x="340" y="167" font-size="8" fill="var(--ink-faint)">누산기 동작을 확인한다</text>
 
             <line x1="24" y1="186" x2="674" y2="186" stroke="var(--rule)" stroke-width="1"/>
-            <text x="24" y="206" font-size="8.5" fill="var(--ink-soft)">핵심: 학습과 배포의 <tspan fill="var(--accent)">수치 동작이 일치</tspan>해야 한다 — 어긋나면 QAT 의 의미가 없다</text>
+            <text x="24" y="206" font-size="8.5" fill="var(--ink-soft)">핵심: 학습과 배포의 <tspan fill="var(--accent)">수치 동작이 일치</tspan>해야 한다 — 경계값과 포화값으로 확인한다</text>
             <text x="24" y="222" font-size="8" fill="var(--warn)">런타임의 반올림 방식·연산자 융합까지 시뮬레이션이 따라가야 정확히 재현된다</text>
           </g>
         </svg>
@@ -160,114 +157,84 @@ BODY = r"""
         가짜 양자화 노드는 <strong>양자화했다가 곧바로 되돌린다</strong>.
         값은 여전히 fp32 지만 <em>INT8 로 표현 가능한 값만</em> 남으므로,
         모델은 그 제약 아래에서 최선을 찾도록 학습된다.
-        배포할 때 이 노드가 실제 정수 연산으로 대체된다.
+        배포 후에는 <a href="mobile-runtime.html">런타임</a>에서 실제 정수 커널이 선택됐는지 확인한다.
       </figcaption>
     </figure>
 
     <p>
-      <strong>학습과 배포의 일치</strong>가 QAT 의 전제다.
-      시뮬레이션이 런타임의 실제 동작과 다르면 — 반올림 방식이 다르거나,
-      런타임이 합성곱과 배치정규화를 융합하는데 학습에서는 안 했다면 —
-      QAT 로 얻은 이득이 배포에서 사라진다.
-      그래서 <em>BN 융합을 학습 그래프에도 반영</em>하는 것이 표준 절차다.
+      <strong>제품 검증안.</strong> 동일한 카메라 프레임을 가짜 양자화 모델, 내보낸 그래프, NPU에 순서대로 넣는다.
+      첫 불일치가 생기는 층에서 채널 축, 스케일, 영점, 포화 비율을 확인한다.
+      합성곱과 BN을 합쳤다면 <a href="structural-reparameterization.html">융합 후 가중치</a>를 기준으로 비교한다.
+      야간 영상에서만 오차가 크다면 조명별로 검출 재현율과 오탐 수를 나눠 본다.
     </p>
   </section>
 
   <section>
     <h2><span class="n">04</span>스케일도 학습한다</h2>
     <p>
-      초기 QAT 는 스케일을 <a href="calibration.html">캘리브레이션</a>처럼 통계로 정하고 고정했다.
-      그런데 <strong>스케일 자체를 학습 파라미터로</strong> 두면 더 나아진다는 것이 밝혀졌다.
-    </p>
-    <p>
-      스케일은 <em>클리핑 범위</em>를 정하는 값이다.
-      어디서 자를지를 사람이 정한 규칙이 아니라 <strong>손실이 정하게</strong> 하는 것이다.
-      <a href="calibration.html">캘리브레이션 문서</a>에서 본 클리핑·반올림 오차의 균형점을
-      경사하강이 직접 찾는 셈이다.
+      <a href="https://openreview.net/pdf?id=rkgO66VKDS">LSQ (ICLR 2020, 식 1–5)</a>는
+      손실을 줄이는 방향으로 양자화 간격 s를 학습한다. 간격을 줄이면 작은 값은 세밀하게 표현하지만
+      큰 값이 더 쉽게 잘린다. 이 논문의 b비트 가중치는 [−2<sup>b−1</sup>, 2<sup>b−1</sup>−1],
+      부호 없는 활성값은 [0, 2<sup>b</sup>−1]을 사용한다. 4비트라면 각각 [−8, 7]과 [0, 15]다.
     </p>
     <div class="eq">
-      <span class="cap">학습되는 스케일 (LSQ 계열)</span>
-      <div class="line">q = clip( round(x/s), −Q, Q ) · s&nbsp;&nbsp;&nbsp;// s 도 학습 대상</div>
-      <div class="line">&nbsp;</div>
-      <div class="line">∂q/∂s 를 유도해 s 에도 그래디언트를 흘린다</div>
-      <div class="line">→ 층마다 최적 범위를 <strong>손실 기준으로</strong> 찾는다</div>
+      <span class="cap">LSQ의 근사 기울기 · 아래와 위 정수 한계를 l, u로 표기</span>
+      <div class="line">r = x/s　·　x̂ = s round(clip(r, l, u))</div>
+      <div class="line">l &lt; r &lt; u　→　∂x̂/∂x ≈ 1,　∂x̂/∂s ≈ round(r) − r</div>
+      <div class="line">r ≤ l 또는 r ≥ u　→　∂x̂/∂x ≈ 0,　∂x̂/∂s ≈ l 또는 u</div>
     </div>
     <p>
-      이 방향이 잘 통한 이유는 앞 문서들과 이어진다.
-      <a href="calibration.html">캘리브레이션</a>의 MSE·KL 기준은 <em>텐서 하나의 오차</em>를 줄이는
-      대리 지표였다. 스케일을 학습하면 <strong>최종 손실을 직접</strong> 줄이게 되므로,
-      대리 지표와 진짜 목표 사이의 간극이 사라진다.
+      <strong>설명용 계산.</strong> 4비트 가중치에 s = 0.25를 쓴다.
+      x = 0.5625면 r = 2.25라서 복원값은 0.5, 스케일에 대한 기울기는 −0.25다.
+      x = 2면 r = 8이 7로 잘려 복원값은 1.75다. 이때 입력 기울기는 0이지만
+      스케일 기울기는 7이다. 포화된 값도 표현 범위를 바꾸는 학습 신호를 줄 수 있다.
     </p>
-    <div class="note">
-      <b>4비트 이하에서 차이가 커진다.</b> INT8 은 PTQ 로도 대체로 충분하지만,
-      비트가 내려갈수록 표현 가능한 값이 급격히 줄어 오차가 커진다.
-      <em>학습된 스케일 + QAT</em> 조합이 저비트에서 특히 유효하다는 결과가 반복 보고됐다.
-    </div>
+    <p>
+      실제 업데이트에는 위 기울기에 상류 기울기 ∂L/∂x̂를 곱해 합산한다.
+      논문은 한 층의 가중치 N개가 간격을 공유할 때 그 합에 1/√(N·u)를 곱해 업데이트 크기를 조절한다.
+    </p>
   </section>
 
   <section>
     <h2><span class="n">05</span>실무에서의 QAT</h2>
     <p>
-      QAT 는 처음부터 학습하지 않는다. <strong>이미 학습된 모델에서 출발</strong>해
-      짧게 미세조정하는 것이 표준이다.
+      <strong>논문 조건.</strong> LSQ의 ImageNet 실험은 같은 구조로 학습한 부동소수점 모델을 미세조정했다.
+      8비트는 1에폭, 2·3·4비트는 90에폭을 사용했고 첫 층과 마지막 층은 8비트로 유지했다.
+      필요한 기간은 정밀도와 초기 모델에 따라 검증해야 한다.
     </p>
-    <div class="eq">
-      <span class="cap">통상적 절차</span>
-      <div class="line">1) fp32 로 정상 학습을 마친다</div>
-      <div class="line">2) 가짜 양자화 노드를 삽입한다</div>
-      <div class="line">3) <strong>낮은 학습률</strong>로 몇 에폭 미세조정 (전체의 5~10% 수준)</div>
-      <div class="line">4) BN 통계를 고정하거나 재추정한다</div>
-      <div class="line">5) 정수 모델로 변환해 <strong>수치 일치를 검증</strong>한다</div>
-    </div>
-    <p>
-      3번의 학습률이 중요하다. 원래 학습률로 돌리면
-      <em>양자화 적응이 아니라 재학습</em>이 되어 원래 성능을 잃을 수 있다.
-      이미 좋은 해 근처에 있으므로 <strong>살짝만 움직이게</strong> 한다.
-    </p>
-
     <div class="scroller">
       <table class="data">
-        <thead>
-          <tr><th></th><th>PTQ</th><th>QAT</th></tr>
-        </thead>
+        <thead><tr><th>방법</th><th>바꾸는 대상</th><th>먼저 확인할 것</th></tr></thead>
         <tbody>
-          <tr><td>필요한 것</td><td class="hi">라벨 없는 수백 장</td><td>학습 데이터 + 라벨 + GPU</td></tr>
-          <tr><td>소요</td><td class="hi">수 분</td><td>수 시간 ~ 수 일</td></tr>
-          <tr><td>INT8 정확도</td><td>대체로 충분</td><td class="hi">더 나음</td></tr>
-          <tr><td>4비트 이하</td><td>손실이 큼</td><td class="hi">유효</td></tr>
-          <tr><td>경량 모델</td><td class="hi">취약 (depthwise)</td><td class="hi">회복 가능</td></tr>
+          <tr><td>통계 기반 PTQ</td><td>스케일·영점</td><td>보정 입력의 대표성</td></tr>
+          <tr><td>재구성 기반 PTQ</td><td>층·블록별 반올림이나 스케일</td><td>보정 세트 밖의 오차</td></tr>
+          <tr><td>LSQ 방식 QAT</td><td>가중치와 양자화 간격</td><td>과제 손실과 배포 후 품질</td></tr>
         </tbody>
       </table>
     </div>
     <p>
-      마지막 줄이 실무의 흔한 상황이다.
-      <a href="efficient-backbone.html">MobileNet 계열</a>은 PTQ 에서 유독 손실이 크고,
-      QAT 로 상당 부분 회복된다.
-      <em>작게 만들수록 양자화에 취약해지는</em> 역설이 있어,
-      경량 구조와 양자화를 함께 쓸 때는 QAT 를 염두에 두는 편이 안전하다.
+      <strong>PTQ에서도 최적화를 할 수 있다.</strong> AdaRound는 반올림 방향을,
+      BRECQ는 블록 출력의 재구성을 다룬다.
+      <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Hwang_LS-ViT_Least-Squares_Hessian_Based_Block_Reconstruction_for_Low-Bit_Post-Training_Quantization_of_Vision_Transformers_CVPR_2026_paper.pdf">LS-ViT (CVPR 2026, 표 1)</a>는
+      여러 보정 입력에서 블록 출력 변화와 기울기의 관계를 최소제곱으로 근사해 어떤 오차에 더 큰 비용을 줄지 정한다.
+      <a href="https://github.com/hhh7748/LS-ViT">저자 구현</a>의 <code>utils/block_recon.py</code>에서 확인할 수 있다.
     </p>
     <div class="note">
-      <b>대안도 있다.</b> QAT 가 부담스러우면 중간 지점이 있다 —
-      <em>층별로 소량의 데이터만 써서 재구성 오차를 줄이는</em> 방식(AdaRound·BRECQ 계열)이다.
-      전체 역전파 없이 층 단위로 최적화하므로 PTQ 에 가까운 비용으로 QAT 에 근접한다.
-      선택지가 <strong>PTQ 냐 QAT 냐의 이분법이 아니다</strong>.
+      <b>논문 결과 · ImageNet-1K, DeiT-S, 가중치와 활성값 각각 3비트.</b>
+      보정 이미지 1,024장, 배치 32, 최적화 20,000회 조건에서 재구성 지표만 바꾼
+      FIMA-Q*와 LS-ViT의 Top-1은 각각 69.13%와 69.41%였다. 차이는 0.28%p다.
+      두 방법 모두 PTQ다. 이 수치로 QAT의 개선 폭이나 모바일 장치의 지연을 추정할 수 없다.
     </div>
-    <p>
-      정리하면 QAT 는 <em>"양자화가 있다는 사실을 모델에게 알려주는"</em> 것이다.
-      PTQ 가 <strong>끝난 뒤 깎는</strong> 것이라면 QAT 는 <strong>깎일 것을 알고 자라게</strong> 하는 것이고,
-      그 차이가 저비트·경량 모델에서 크게 벌어진다.
-      다만 비용이 크므로 <a href="calibration.html">PTQ</a> 로 안 될 때 올라가는 순서를 지키는 것이 낫다.
-    </p>
   </section>
 """
 
 READING = [
     "Jacob et al., <em>Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference</em> (arXiv:1712.05877) — 가짜 양자화와 QAT 의 표준 형식.",
-    "Bengio et al., <em>Estimating or Propagating Gradients Through Stochastic Neurons</em> (arXiv:1308.3432) — STE 의 출처.",
+    "Bengio et al., <em>Estimating or Propagating Gradients Through Stochastic Neurons for Conditional Computation</em> (프리프린트, arXiv:1308.3432) — STE 의 출처.",
     "Esser et al., <em>Learned Step Size Quantization</em> (arXiv:1902.08153) — 스케일을 학습 파라미터로.",
     "Nagel et al., <em>Up or Down? Adaptive Rounding for Post-Training Quantization</em> (arXiv:2004.10568) — AdaRound. PTQ 와 QAT 사이의 절충.",
     "Li et al., <em>BRECQ: Pushing the Limit of Post-Training Quantization by Block Reconstruction</em> (arXiv:2102.05426) — 블록 단위 재구성.",
-    "Nagel et al., <em>A White Paper on Neural Network Quantization</em> (arXiv:2106.08295) — PTQ·QAT 선택 기준 정리.",
+    "Nagel et al., <em>A White Paper on Neural Network Quantization</em> (백서·프리프린트, arXiv:2106.08295) — PTQ·QAT 선택 기준 정리.",
 ]
 
 write(
@@ -277,10 +244,9 @@ write(
     h1="QAT",
     subtitle="깎일 것을 알고 자라게 하기 — 학습에 양자화를 넣는다",
     dek=(
-        "PTQ 는 학습이 <em>끝난 뒤</em> 깎는다. 모델은 양자화될 줄 모른 채 학습됐다. "
-        "QAT 는 학습 중에 양자화를 시뮬레이션해 "
-        "<strong>양자화가 있는 상태에서 최선인 가중치</strong>를 찾는다. "
-        "문제는 반올림이 미분 불가라는 것 — 그래디언트가 0이라 학습 신호가 아예 안 흐른다."
+        "정수 모델에서 사라진 정확도를 학습으로 되찾을 수 있을까? "
+        "QAT는 순전파에서 반올림과 포화를 흉내 내고 역전파에서는 근사 기울기를 쓴다. "
+        "<strong>값이 잘려도 양자화 간격은 학습할 수 있는 이유</strong>를 계산해 본다."
     ),
     spec=[
         ("PTQ 와 차이", "양자화를 알고 학습"),
@@ -293,5 +259,5 @@ write(
     reading=READING,
     light=LIGHT,
     dark=DARK,
-    date="2026-08-11",
+    date="2026-12-14",
 )

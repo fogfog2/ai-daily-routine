@@ -321,14 +321,14 @@ DOCS = [
      ["vision", "on-device", "efficiency"]),
     ("QAT", "깎일 것을 알고 자라게 하기",
      "", "qat", "infer",
-     "반올림은 미분 불가다. STE 로 우회해 양자화를 학습에 넣는 방법.", "2026-08-11",
+     "INT8 반올림과 포화, LSQ의 입력·스케일 기울기를 계산하고 블록 재구성 PTQ와 비교한다.", "2026-12-14",
      ["common", "on-device", "training"]),
     ("Knowledge Distillation", "큰 모델의 판단을 옮겨 담다",
      "", "knowledge-distillation", "infer",
      "정답 대신 큰 모델의 확률 분포를 배우게 하는 것이 왜 더 나은가.", "2026-08-10", ["common", "efficiency", "on-device"]),
     ("Pruning & Sparsity", "쓰지 않는 연결을 잘라내다",
      "", "pruning-sparsity", "infer",
-     "비정형 희소성이 이론상 이득을 실제 속도로 바꾸지 못하는 이유. 2:4 구조적 희소성.", "2026-08-10", ["common", "efficiency", "on-device"]),
+     "OBD와 OBS의 손실 근사, 2:4 희소성의 축과 저장량, 채널 제거 후 실행 커널을 확인한다.", "2026-12-14", ["common", "efficiency", "on-device"]),
 
     # ---- 06 학습 인프라 ----
     ("분산 학습 — DP·TP·PP", "한 장에 담기지 않을 때",

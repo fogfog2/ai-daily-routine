@@ -29,9 +29,10 @@ class Lesson:
     evidence: str
     refs: str
     related: str
+    date: str = DATE
 
     def row(self):
-        return (self.title, self.question, "", self.slug, self.stage, self.summary, DATE, self.tags.split())
+        return (self.title, self.question, "", self.slug, self.stage, self.summary, self.date, self.tags.split())
 
 LESSONS = [
 Lesson("ema-weights", "가중치 지수이동평균 · EMA", "마지막 스텝의 흔들림을 얼마나 남길까?", "train", "common training",
@@ -153,7 +154,7 @@ assert leaked / unknown == .2""",
 "기존 품목의 새 촬영 세션, 외형이 비슷한 미등록 품목, 완전히 다른 물체, 센서 변화 네 그룹을 분리한다. 검증에 쓴 미지 품목과 시험용 미지 품목도 겹치지 않게 한다. 알려진 입력 유지율을 같은 수준으로 맞춘 뒤 그룹별 미지 수락률과 검토 대기량을 비교한다.",
 "분포 밖에서도 softmax가 과신할 수 있다. 에너지 점수는 로짓의 절대 수준에도 반응한다. E = −T log Σ exp(zₖ/T)를 쓰면 보통 낮은 쪽을 분포 안으로 보며 점수 방향을 명시해야 한다. 갤러리 확장이나 양자화 후에는 임계값을 재검증한다.",
 "OpenMax는 열린 클래스 집합의 문제를 다루고, MSP·ODIN·에너지 기반 연구는 다른 점수와 입력 처리 전략을 비교한다. 어느 범위까지 정상으로 정의했는지에 따라 같은 사진의 정답이 달라진다.",
-"open msp odin energy oe","similarity-threshold hard-negative-mining evaluation-benchmarks"),
+"open msp odin energy oe","similarity-threshold hard-negative-mining evaluation-benchmarks test-time-adaptation", date="2026-12-14"),
 Lesson("roofline", "Roofline 모델과 메모리 대역폭", "연산량을 절반으로 줄여도 지연이 그대로인 이유", "infer", "common on-device efficiency",
 "연산량과 이동 바이트를 나눠 병목을 추정한다. 가속기의 처리량 상한과 실행 시간 하한을 실제 프로파일과 비교한다.",
 "백본 선정 → 장비 프로파일링",
@@ -204,9 +205,48 @@ assert round(valid["C"] - 38, 1) == 1.1""",
 "개별 회복량의 합은 조합 효과를 보장하지 않는다. FP16 경계가 추가되면 변환 비용이 생기고 일부 연산은 CPU로 이동할 수 있다. 0 벡터의 코사인 값은 정의되지 않으므로 별도 집계한다.",
 "HAWQ 계열은 손실 곡률로 정밀도 배치의 민감도를 추정한다. 여기서 사용한 단일 층 복구는 직접 다시 평가하는 방식이다. 두 접근은 필요한 계산 예산이 다르다.",
 "jacob white hawq hawq2 obc","ondevice-quantization calibration structural-reparameterization qat"),
+Lesson("test-time-adaptation", "테스트 시점 적응 · TTA", "어두워진 카메라에서 모델의 확신을 높이면 정답도 늘까?", "align", "common training safety",
+"정답이 없는 입력으로 모델을 갱신하는 Tent의 순서를 따라간다. 오답의 엔트로피도 줄어드는 이유를 계산하고, 연속 영상에서 적응을 멈출 조건을 설계한다.",
+"배포 후 · 입력 분포가 바뀔 때",
+"""조명이 바뀐 뒤 카메라가 토마토를 자꾸 사과라고 판단한다. 같은 토마토가 여러 프레임에 걸쳐 화면을 채운다. 비슷한 오답을 반복해서 학습하면 어떻게 될까?</p>
+    <p>테스트 시점 적응(Test-Time Adaptation)은 배포 후 들어온 데이터로 모델의 상태나 일부 파라미터를 바꾼다. 여기서는 학습 원본과 정답 라벨을 쓰지 않는 온라인 분류를 다룬다. 여러 변환을 거친 사진의 예측을 평균하는 테스트 시점 증강(Test-Time Augmentation)도 TTA로 줄여 쓰므로, 먼저 다음 입력에 무엇이 남는지 확인하자.</p>
+    <p>조명만 달라졌다면 기존 품목을 잘 구별하는 것이 목표다. 처음 보는 품목이라면 <a href="open-set-ood.html">미등록 입력의 거부</a>부터 검토한다. 분류기에 없는 정답을 기존 클래스 중 하나로 확신하게 만들 위험이 있다.""",
+"""Tent는 한 배치에 들어온 B개 입력 각각의 클래스 확률 pᵢₖ로 엔트로피를 구한 뒤 평균한다. 예측이 한 클래스에 몰릴수록 그 입력의 엔트로피가 낮아진다. 배치 전체의 평균 확률을 먼저 구하면 다른 목적함수가 된다. 예를 들어 두 장이 서로 다른 클래스를 확률 1로 예측하면 각 엔트로피는 0이지만 두 분포의 평균은 (0.5, 0.5)라서 엔트로피가 ln 2다.</p>
+    <p><strong>저자 구현의 한 스텝.</strong> <a href="https://github.com/DequanWang/tent/blob/master/tent.py">tent.py</a>의 <code>configure_model</code>은 BatchNorm2d가 현재 배치 통계를 사용하게 하고, 학습 대상은 해당 층의 배율 γ와 편향 β로 제한한다. <code>forward_and_adapt</code>는 현재 배치의 로짓을 구하고 손실을 역전파해 파라미터를 갱신한 뒤, 처음 구했던 로짓을 반환한다.</p>
+    <p>따라서 <code>steps=1</code>이고 상태를 유지하면 현재 배치의 통계는 지금 예측에 쓰이고, 새 γ와 β는 다음 배치부터 쓰인다. 같은 배치를 갱신 뒤 다시 추론하면 연산량과 평가 조건이 달라진다. 매번 원상 복구하는 옵션도 구분해서 기록한다.""",
+"L = −(1/B) Σᵢ Σₖ pᵢₖ ln pᵢₖ　·　(γ, β) ← (γ, β) − η ∇L　(단순 경사하강 예시)",
+"""<strong>설명용 가정.</strong> 실제 정답은 토마토다. 두 번의 예측에서 (사과, 토마토) 확률을 (0.60, 0.40)과 (0.95, 0.05)로 가정한다. 두 번 모두 틀렸지만 엔트로피는 0.673에서 0.199로 줄었다. 정답의 음의 로그 확률은 오히려 0.916에서 2.996으로 커졌다. 자연로그를 썼으며 단위는 nat이다. 두 확률은 임의로 고른 값이다.</p>
+    <p>왜 이런 방향이 가능할까? 사과와 토마토의 로짓 차이를 d, 사과 확률을 p = sigmoid(d)라 하면 dH/dd = −d·p(1−p)다. 사과를 더 선호하는 d &gt; 0에서 d를 직접 경사하강으로 갱신하면 d가 더 커진다. 실제 Tent에서는 여러 입력이 γ와 β를 공유하므로 개별 입력이 항상 이렇게 움직이지는 않는다. 아래 정답 손실은 사후 평가에만 쓴다.""",
+"""from math import log
+
+def scores(p_apple):
+    p_tomato = 1 - p_apple
+    entropy = -sum(p * log(p) for p in (p_apple, p_tomato))
+    return entropy, -log(p_tomato)
+
+h0, nll0 = scores(0.60)
+h1, nll1 = scores(0.95)
+assert h1 < h0 and nll1 > nll0
+assert [round(x, 3) for x in (h0, h1, nll0, nll1)] == [
+    0.673, 0.199, 0.916, 2.996
+]""",
+"엔트로피 A:0.673|엔트로피 B:0.199|정답 손실 A:0.916|정답 손실 B:2.996","자연로그 손실(nat) · A와 B는 가정한 두 예측",
+"""<strong>제품 적용 가설.</strong> 조명 변화에는 배치 통계만 바꿔도 도움이 될 수 있지만, 한 품목이 오래 보이면 그 통계가 해당 품목에 치우칠 수 있다. 주간 → 야간 → 같은 물체의 연속 프레임 → 주간 순서로 촬영한 세션을 보존한다. 학습률과 중단 기준을 고를 세션과 최종 평가 세션을 분리한다.</p>
+    <p>같은 초기 모델로 ① 완전 고정, ② 현재 배치 통계만 사용, ③ 통계와 γ·β를 함께 갱신하는 세 조건을 비교한다. ①과 ②의 차이에서 통계 효과를, ②와 ③의 차이에서 파라미터 갱신 효과를 본다. 조건을 바꿀 때 모델과 옵티마이저를 함께 초기화한다. 각 실험 안에서는 장면이 바뀌어도 상태를 유지한 결과와 세션마다 초기화한 결과를 구분한다.</p>
+    <p>배치 크기와 프레임 간격을 고정하고, 시간순 예측을 저장한 뒤에만 정답과 대조한다. 야간 정확도, 주간 복귀 후 품목별 재현율, 미등록 수락률을 따로 집계한다. 장치·정밀도·배치를 명시하고 프레임을 모으는 시간과 전처리, 추론, 역전파, 후처리를 포함한 p95 지연 및 최대 메모리를 잰다. BN을 합성곱에 접은 추론 전용 NPU 그래프라면 통계와 γ·β를 갱신할 수 있는 경로가 있는지 먼저 확인한다.""",
+"한 클래스의 예측 비중이 급증해도 실제로 같은 물체를 오래 보고 있을 수 있다. 검증 세션에서 정한 쏠림 기준을 연속해서 넘으면 갱신을 멈추고 동결 모델로 복귀하는 정책을 시험한다. 모델과 옵티마이저를 모두 복원한 뒤 같은 입력에서 초기 출력이 재현되는지 확인한다. 엔트로피만으로 배포 성공을 판단하지 않는다.",
+"""<strong>논문 결과.</strong> <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Kim_AcTTA_Rethinking_Test-Time_Adaptation_via_Dynamic_Activation_CVPR_2026_paper.pdf">AcTTA (CVPR 2026, 표 2)</a>는 ImageNet-C의 15종 손상, 강도 5, ViT-B/16, 배치 128에서 세 시드 평균 분류 오류율을 보고했다. 정규화 계수만 갱신한 Tent는 53.85%, 활성함수 중심과 양쪽 기울기 계수까지 함께 갱신한 AcTTA는 52.37%였다. 오류율 차이는 1.48%p다. 학습률을 10배로 바꾼 별표 행은 비교에서 제외했다. 이 결과를 단일 프레임 카메라의 개선 폭으로 쓸 수 없다.</p>
+    <p>SAR 연구는 작은 배치와 시간에 따른 클래스 불균형에서 적응이 불안정해질 수 있음을 보여준다. EATA는 신뢰할 수 있고 중복이 적은 입력을 선별하며, CoTTA는 일부 파라미터를 원래 상태로 확률적으로 복구한다. 어떤 방법이 유리한지 판단할 때는 입력 순서와 초기화 주기, 하이퍼파라미터 선택에 정답을 썼는지부터 대조한다.""",
+"tent cotta eata sar pitfalls actta","open-set-ood normalization structural-reparameterization mobile-runtime", date="2026-12-14"),
 ]
 
 SOURCES = {
+    "tent": ("2006.10726", "Tent · Fully Test-time Adaptation by Entropy Minimization (ICLR 2021)"),
+    "cotta": ("2203.13591", "Continual Test-Time Domain Adaptation (CVPR 2022)"),
+    "eata": ("2204.02610", "Efficient Test-Time Model Adaptation without Forgetting (ICML 2022)"),
+    "sar": ("2302.12400", "Towards Stable Test-Time Adaptation in Dynamic Wild World (ICLR 2023)"),
+    "pitfalls": ("2306.03536", "On Pitfalls of Test-Time Adaptation (ICML 2023)"),
+    "actta": ("2603.26096", "AcTTA · Rethinking Test-Time Adaptation via Dynamic Activation (CVPR 2026)"),
     "ema": ("2411.18704", "Exponential Moving Average of Weights in Deep Learning"),
     "torch": ("https://docs.pytorch.org/docs/main/generated/torch.optim.swa_utils.AveragedModel.html", "PyTorch · AveragedModel"),
     "dino": ("2104.14294", "Emerging Properties in Self-Supervised Vision Transformers"),
@@ -280,7 +320,7 @@ def render(item, titles):
         return dict(zip("paper panel ink ink-soft ink-faint rule rule-strong accent accent-fill accent-line muted muted-fill warn".split(), tokens.split()))
     write(item.slug + ".html", title=item.title, eyebrow="AI Concepts · 실무 노트", h1=escape(item.title),
           subtitle=item.question, dek=item.summary, spec=[("적용 시점", item.when), ("예제", "Python 3 · 표준 문법"), ("근거", "원문과 가상 계산 구분")],
-          body=body, reading=[citation(k) for k in item.refs.split()], date=DATE,
+          body=body, reading=[citation(k) for k in item.refs.split()], date=item.date,
           light=palette(f"#fafaf7 #f1f1ed #1b2029 #374251 #53616a #d8ddd9 #aab3b5 {light} #e8eeee {light} #738088 #dee2e3 #99361c"),
           dark=palette(f"#14171d #1e232a #f6f5f1 #cbd2da #a9b4bf #37414b #56646f {dark} #23313b {dark} #939ca4 #303844 #ffb180"))
 

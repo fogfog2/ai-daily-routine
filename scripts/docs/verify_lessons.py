@@ -53,7 +53,21 @@ def verify(pages=PAGES):
     if unreviewed:
         print("Review new arXiv titles against original publications:", ", ".join(unreviewed))
     require(bodies["dino-self-distillation"].count('<!-- dino-practice -->') == 1, "DINO extension missing or duplicated")
+    # Compute each example from the stated inputs, independently of the generators.
+    dense_bytes = 64 * 64 * 16 // 8
+    sparse_bytes = 64 * 64 // 2 * (16 + 2) // 8
+    scale, zero = 0.25, -3
+    code = round(0.625 / scale) + zero
     checks = {
+        "pruning-sparsity": [
+            f"{dense_bytes:,}바이트", f"{sparse_bytes:,}바이트", f"{sparse_bytes/dense_bytes:.2%}",
+            f"{1/(2*(2/3)):.2f}", "2301.12900",
+        ],
+        "qat": [
+            f"q = −{abs(code)}", f"복원값은 {(code-zero)*scale}", f"{(127-zero)*scale}다",
+            f"{7*scale}다", f"{69.41-69.13:.2f}%p", "QuantizeLinear",
+        ],
+        "test-time-adaptation": [f"{53.85-52.37:.2f}%p", "steps=1", "2603.26096"],
         "similarity-threshold": [f"{1_000_000 * .00608:,.0f} 건", f"{3102/6142:.2%}", f"{1-(1-.00608)**100:.2%}", "ByteTrack"],
         "yolov5": [f"{sum((n//s)**2 for s in (8,16,32))*k:,}" for n in (416,640) for k in (1,3)],
         "ondevice-quantization": [f"{round(.3/(.001*1e-7)):,}", "FP16"],
