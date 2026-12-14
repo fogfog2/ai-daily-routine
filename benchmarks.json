@@ -3005,6 +3005,254 @@
           "decimals": 2
         }
       ]
+    },
+    {
+      "id": "independent-atlas-finance-aa-2026-12-14",
+      "date": "2026-12-14",
+      "observed": "2026-12-15",
+      "title": "ATLAS-Finance-AA — 금융 Excel agent 공통 하네스·effort·비용",
+      "publisher": "Artificial Analysis",
+      "kind": "independent",
+      "source": "https://artificialanalysis.ai/articles/atlas-finance-aa",
+      "methodology": "https://artificialanalysis.ai/methodology/intelligence-benchmarking#atlas-finance-aa",
+      "conditions": "12-14 발표 기사에 고정된 17모델 중 관심 모델 6개를 발췌합니다. ATLAS-Finance-AA는 Intelligence Index v5.0.2에 포함되지 않는 독립 평가입니다. 공개 dataset v2.0.0에서 50과제+비공개50과제, 각3회(모델당300시도), 동일 Stirrup 하네스·최대250turn/8시간·일반 인터넷 없는 Linux/업무앱 도구를 사용합니다. 실제 Codex/Claude Code 제품 평가가 아닙니다. Sonnet5.5 judge는 section gate에 high, 나머지에 medium을 사용합니다. 모델별 effort는 라벨처럼 max 또는 xhigh로 서로 다르며 총 계산량도 같지 않습니다. 모델/API build 고정값·Stirrup commit·fallback은 미공개입니다. Handshake 원평가의 OpenCode/전공개100과제/단일 high judge와 직접 비교하지 않습니다. Astra의 Pass Rate 우위 95% 구간은 Fable 대비 -2.0~+11.7%p, Opus 대비 -2.0~+13.0%p여서 통계적 우위를 확정하지 않습니다. Sonnet은 judge이므로 비교 점수를 생성하지 않습니다.",
+      "models": [
+        "GPT-6.3 Astra (max)",
+        "GPT-6.2 Sol (max)",
+        "GPT-6 Luna (max)",
+        "Claude Fable 5.2 (max)",
+        "Claude Opus 5.5 (max)",
+        "Gemini 4 Neon (xhigh)"
+      ],
+      "metrics": [
+        {
+          "name": "Pass Rate — 중요 check 전부 충족·penalty 없음",
+          "unit": "%",
+          "decimals": 1,
+          "conditions": "가중치10 이상(1~25척도)의 모든 critical check를 충족하고 penalty가 없는 시도 비율%. 오류/읽을 수 있는 workbook 없는 시도는0. 부분점수와 구분합니다. USD/시도는 cache read/write·reasoning·answer 요율과 대표 cache hit를 반영한 모델 호출 비용입니다. 과제별3시도 평균이며 judge 호출은 제외합니다. 구독료·사용자 환경의 고정비용이 아니고 기사/차트 표기처럼 소수2자리로 기록합니다.",
+          "values": [
+            {
+              "score": 29.3,
+              "cost": 15.92
+            },
+            {
+              "score": 19.7,
+              "cost": 1.85
+            },
+            {
+              "score": 4.3,
+              "cost": 0.85
+            },
+            {
+              "score": 24.7,
+              "cost": 42.26
+            },
+            {
+              "score": 24.0,
+              "cost": 17.18
+            },
+            {
+              "score": 23.3,
+              "cost": 15.61
+            }
+          ]
+        },
+        {
+          "name": "Rubric Score — 가중 부분점수",
+          "unit": "%",
+          "decimals": 1,
+          "conditions": "충족 check의 가중치에서 penalty를 차감한 비율의 시도 평균%. gate 실패 section은0. 높은 부분점수가 필수 check 전체 충족을 뜻하지 않습니다. USD/시도는 cache read/write·reasoning·answer 요율과 대표 cache hit를 반영한 모델 호출 비용입니다. 과제별3시도 평균이며 judge 호출은 제외합니다. 구독료·사용자 환경의 고정비용이 아니고 기사/차트 표기처럼 소수2자리로 기록합니다.",
+          "values": [
+            {
+              "score": 73.6,
+              "cost": 15.92
+            },
+            {
+              "score": 66.6,
+              "cost": 1.85
+            },
+            {
+              "score": 43.9,
+              "cost": 0.85
+            },
+            {
+              "score": 72.7,
+              "cost": 42.26
+            },
+            {
+              "score": 70.3,
+              "cost": 17.18
+            },
+            {
+              "score": 71.7,
+              "cost": 15.61
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qwen-image-2-1-report-table1-2026-12-11",
+      "date": "2026-12-11",
+      "observed": "2026-12-15",
+      "title": "Qwen-Image-2.1 기술 보고서 — Qwen-Image-Bench 표1",
+      "publisher": "Qwen-Image 연구팀",
+      "kind": "official",
+      "source": "https://arxiv.org/abs/2612.18943v1",
+      "methodology": "https://arxiv.org/html/2612.18943v1",
+      "conditions": "모델 공급사의 12-11 논문v1 표1에서 동일 Qwen-Image-Bench text-to-image 평가의 4모델만 발췌합니다. 원척도 점수이며 %나 Elo로 바꾸지 않습니다. 표1의 benchmark 별도버전·모델 endpoint/build·effort·fallback·judge 설정/실행일·모델별 sampling 조건·작업당USD는 미공개입니다. 보고서 공개일과 실제 측정일을 동일시하지 않습니다. 표1 내 조건부 비교이며 독립 재현/코딩 agent 성능/서로 다른 이미지 벤치마크의 통합 순위가 아닙니다. 모델은 README상09-20 기존 출시,10-09 Turbo/API 제공이며 이번은 기술 보고서·평가 공개입니다. Figure1의 LMArena11-02 관측값과 H800/40step의 별도 지연실험은 이 표에 섞지 않습니다. Qwen 가중치는 Qwen Research License입니다.",
+      "models": [
+        "Qwen-Image-2.1",
+        "MOSS-Image-SFT",
+        "Nano Banana 2",
+        "GPT Image 2"
+      ],
+      "metrics": [
+        {
+          "name": "Qwen-Image-Bench · Overall (논문v1 표1)",
+          "unit": "점",
+          "decimals": 2,
+          "conditions": "표1의 Overall 원점수입니다. 공급사 측정이며 개별평가 원척도를 유지합니다. 비용은 미공개(null).",
+          "values": [
+            {
+              "score": 60.28,
+              "cost": null
+            },
+            {
+              "score": 58.07,
+              "cost": null
+            },
+            {
+              "score": 59.82,
+              "cost": null
+            },
+            {
+              "score": 64.69,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "Qwen-Image-Bench · Quality (논문v1 표1)",
+          "unit": "점",
+          "decimals": 2,
+          "conditions": "표1의 Quality 원점수입니다. 공급사 측정이며 개별평가 원척도를 유지합니다. 비용은 미공개(null).",
+          "values": [
+            {
+              "score": 57.28,
+              "cost": null
+            },
+            {
+              "score": 54.36,
+              "cost": null
+            },
+            {
+              "score": 54.77,
+              "cost": null
+            },
+            {
+              "score": 58.65,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "Qwen-Image-Bench · Aesthetics (논문v1 표1)",
+          "unit": "점",
+          "decimals": 2,
+          "conditions": "표1의 Aesthetics 원점수입니다. 공급사 측정이며 개별평가 원척도를 유지합니다. 비용은 미공개(null).",
+          "values": [
+            {
+              "score": 62.48,
+              "cost": null
+            },
+            {
+              "score": 59.44,
+              "cost": null
+            },
+            {
+              "score": 61.08,
+              "cost": null
+            },
+            {
+              "score": 67.53,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "Qwen-Image-Bench · Alignment (논문v1 표1)",
+          "unit": "점",
+          "decimals": 2,
+          "conditions": "표1의 Alignment 원점수입니다. 공급사 측정이며 개별평가 원척도를 유지합니다. 비용은 미공개(null).",
+          "values": [
+            {
+              "score": 60.72,
+              "cost": null
+            },
+            {
+              "score": 59.24,
+              "cost": null
+            },
+            {
+              "score": 62.4,
+              "cost": null
+            },
+            {
+              "score": 65.85,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "Qwen-Image-Bench · Real-world Fidelity (논문v1 표1)",
+          "unit": "점",
+          "decimals": 2,
+          "conditions": "표1의 Real-world Fidelity 원점수입니다. 공급사 측정이며 개별평가 원척도를 유지합니다. 비용은 미공개(null).",
+          "values": [
+            {
+              "score": 54.47,
+              "cost": null
+            },
+            {
+              "score": 52.56,
+              "cost": null
+            },
+            {
+              "score": 54.28,
+              "cost": null
+            },
+            {
+              "score": 57.38,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "Qwen-Image-Bench · Creative Generation (논문v1 표1)",
+          "unit": "점",
+          "decimals": 2,
+          "conditions": "표1의 Creative Generation 원점수입니다. 공급사 측정이며 개별평가 원척도를 유지합니다. 비용은 미공개(null).",
+          "values": [
+            {
+              "score": 66.36,
+              "cost": null
+            },
+            {
+              "score": 64.88,
+              "cost": null
+            },
+            {
+              "score": 67.05,
+              "cost": null
+            },
+            {
+              "score": 75.23,
+              "cost": null
+            }
+          ]
+        }
+      ]
     }
   ]
 }
