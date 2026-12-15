@@ -3253,6 +3253,89 @@
           ]
         }
       ]
+    },
+    {
+      "id": "archeone-3d-code-release-2026-12-14",
+      "date": "2026-12-14",
+      "observed": "2026-12-16",
+      "title": "ArcheOne-3D — RGB·depth 입력별 3D grounding 공식 평가",
+      "publisher": "ArcheOne-AI 연구팀",
+      "kind": "official",
+      "source": "https://github.com/ArcheOne-AI/ArcheOne-3D/blob/5cbae5455c8fc405d8db56cdc5709cbbb89a952c/README.md",
+      "comparison_source": "https://github.com/ArcheOne-AI/ArcheOne-3D/blob/5cbae5455c8fc405d8db56cdc5709cbbb89a952c/assets/readme/table_main_results.png",
+      "methodology": "https://github.com/ArcheOne-AI/ArcheOne-3D/blob/5cbae5455c8fc405d8db56cdc5709cbbb89a952c/eval/grounding_eval/eval/detect3d.py",
+      "conditions": "12-14 공식 코드·모델 공개에 딸린 연구팀 자체 평가입니다. main 결과표 이미지와 공식 homepage 소스(index.html, commit3e55c146419fb83075472bd3c968162c101b9bb0), 평가코드를 대조했습니다. InTheWild_v3_val 구성·동일 7개 instruction 유형(2D box/point, label, category-aware/free description, knowledge/spatial reasoning)의 Overall을 발췌합니다. RGB와 RGB+depth는 입력 정보량이 다릅니다. 전체 데이터858K 이미지·4.69M box는 평가세트 크기가 아니며, 실제 평가 표본 수·가중치 hash·decode/effort·fallback·하드웨어·반복/신뢰구간·USD비용은 확인하지 못했습니다. date는12-14 코드 공개일이며 논문 제출일이나 새 측정일로 바꾸어 해석하지 않습니다. 독립 재현/코딩 agent 순위로 확대하지 않습니다.",
+      "models": [
+        "ArcheOne-3D · RGB",
+        "ArcheOne-3D · RGB+depth"
+      ],
+      "metrics": [
+        {
+          "name": "Overall AP_I — 3D box IoU 기반",
+          "unit": "%",
+          "decimals": 1,
+          "conditions": "7개 instruction 유형 평균. 3D IoU 임계값0.05~0.50(간격0.05)의 AP를 평균하며 위치·크기·방향에 영향을 받습니다. 저자 원표 백분율; 입력 추가와 모델 개선을 구분합니다.",
+          "values": [
+            {
+              "score": 11.2,
+              "cost": null
+            },
+            {
+              "score": 34.9,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "Overall AP_D — 크기 정규화 중심거리 기반",
+          "unit": "%",
+          "decimals": 1,
+          "conditions": "7개 instruction 유형 평균. 물체 크기(코드상 3D box 대각선/2)로 정규화한 중심거리 임계값0.50~1.00(간격0.05)의 AP 평균입니다. AP_I와 다른 지표이며 작업 성공률이 아닙니다.",
+          "values": [
+            {
+              "score": 27.3,
+              "cost": null
+            },
+            {
+              "score": 66.4,
+              "cost": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "independent-plami-claude-code-2026-12-14",
+      "date": "2026-12-14",
+      "observed": "2026-12-16",
+      "title": "PLAMI 재현 코드 — Claude Code Opus·Fable의 로봇 과제 결과",
+      "publisher": "PLAMI 저자 연구팀",
+      "kind": "independent",
+      "source": "https://github.com/sarapieri/plami/blob/25af295bba0e6504870299c8db3ae1e2b87acd06/README.md",
+      "methodology": "https://github.com/sarapieri/plami/blob/25af295bba0e6504870299c8db3ae1e2b87acd06/docs/protocol.md",
+      "conditions": "12-14 공개 재현 코드 README의 Other agent models 표에서 동일 Claude Code 경로의2모델만 발췌합니다. date는코드/표 공개일로 새 실험일이 아닙니다. RoboCasa365 ablation15과제(atomic/seen/unseen각5), seeds0~9·150episode, target split·동일 frozen Xiaomi-Robotics-1·TOOLSET=plami·최대500turn/120분·시뮬레이션 step horizon 없음. simulator 성공 신호는 agent에 제공하지 않습니다. agent/claude/run.py는공통CLI호출을 쓰지만 평가 당시 Claude Code build·effort·fallback·가중치/API snapshot·신뢰구간은 미공개입니다. 같은 effort/고정 계산량의 비교라고 단정하지 않습니다. Codex/Gemini/Qwen의 다른 실행 경로·50과제 main결과·실제UR5결과는 합치지 않습니다. 모델 공급사와 별개인 연구팀 평가이며 이번 실행의 독립 재현은 아닙니다.",
+      "models": [
+        "Claude Code · Opus 5.5 · effort 미공개",
+        "Claude Code · Fable 5.2 · effort 미공개"
+      ],
+      "metrics": [
+        {
+          "name": "RoboCasa365 ablation15 성공률",
+          "unit": "%",
+          "decimals": 1,
+          "conditions": "150episode의 task 자체 성공 판정 평균%. cost는저자 표의 episode당 agent inference USD이며2026-11 API 요율 기준(Opus2.16/Fable1.81)입니다. 현재구독료/로봇·VLA 전체운영비가 아닙니다. 공개 통계 코드는 wall-cap 결과 누락 시 비용 추정 경로를 포함하지만 해당 표 행의 추정 사용 여부는 미공개입니다.",
+          "values": [
+            {
+              "score": 80,
+              "cost": 2.16
+            },
+            {
+              "score": 86.7,
+              "cost": 1.81
+            }
+          ]
+        }
+      ]
     }
   ]
 }
