@@ -3336,6 +3336,87 @@
           ]
         }
       ]
+    },
+    {
+      "id": "independent-resight-luna-low-2026-12-15",
+      "date": "2026-12-15",
+      "observed": "2026-12-17",
+      "title": "ReSight — GPT-6 Luna low의 인과적 영상 객체 분할",
+      "publisher": "ReSight 논문 저자 연구팀",
+      "kind": "independent",
+      "source": "https://arxiv.org/abs/2612.25148v1",
+      "methodology": "https://arxiv.org/html/2612.25148v1",
+      "conditions": "논문v1 표2·3의 ReSight 결과만 발췌합니다. GPT-6 Luna 공식 API·low reasoning effort·호출당 출력4096token·JSON action/메모리/다음검사시점·SAM2.1 Hiera Large(내부1024pixel,float32)를 사용합니다. 현재/과거 영상만 보고 이미 출력한 mask는 되돌리지 않는 인과적 추론입니다. Codex/Claude Code 제품 하네스 평가가 아닙니다. ReasonVOS91영상, MeViS v2 공개validation50영상/907표현, Long-RVOS test split을 각각 분리하며 원 annotation 해상도의 공개평가함수를 사용합니다. API snapshot·fallback·전체반복/신뢰구간·작업당USD는 미공개입니다. 다른 논문/모델/도구/호출예산을 쓰는 baseline, Qwen controlled subset, 별도 Long-RVOS cap ablation은 이 표에 섞지 않습니다. 저자 연구팀 측정이며 이번 실행에서 독립 재현하지 않았습니다.",
+      "models": [
+        "ReSight · GPT-6 Luna API · low"
+      ],
+      "metrics": [
+        {
+          "name": "ReasonVOS J&F (논문v1 표2)",
+          "unit": "%",
+          "decimals": 1,
+          "conditions": "ReasonVOS 원본표현과 frame/mask. 91영상은 데이터셋 구성 수이며 독립실험 반복 횟수가 아닙니다. J는 mask IoU, F는 경계정확도이며 J&F는 그 평균입니다. 일반 agent 과제 성공률이 아닙니다. 비용은 미공개(null).",
+          "values": [
+            {
+              "score": 79.6,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "MeViS v2 validation J&F (논문v1 표2)",
+          "unit": "%",
+          "decimals": 1,
+          "conditions": "50영상·907표현. 여러 대상은 union mask, 대상 부재는 empty mask로 평가합니다. J는 mask IoU, F는 경계정확도이며 J&F는 그 평균입니다. 일반 agent 과제 성공률이 아닙니다. 비용은 미공개(null).",
+          "values": [
+            {
+              "score": 88.1,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "Long-RVOS test J&F (논문v1 표3)",
+          "unit": "%",
+          "decimals": 1,
+          "conditions": "Long-RVOS test의 원해상도 평가입니다. 112영상/고정call cap으로 수행한 별도 ablation과 구분합니다. J는 mask IoU, F는 경계정확도이며 J&F는 그 평균입니다. 일반 agent 과제 성공률이 아닙니다. 비용은 미공개(null).",
+          "values": [
+            {
+              "score": 77.1,
+              "cost": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "independent-aa-nemotron-3-5-decision-2026-12-15",
+      "date": "2026-12-15",
+      "observed": "2026-12-17",
+      "title": "Nemotron 3.5 Decision — AA Decision Index v2.1 독립 평가",
+      "publisher": "Artificial Analysis",
+      "kind": "independent",
+      "source": "https://artificialanalysis.ai/articles/nvidia-nemotron-3-5-decision",
+      "methodology": "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index",
+      "comparison_source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+      "conditions": "12-15 AA 발표 원문의66점과 독립 평가 페이지/모델 페이지, NVIDIA의 BF16/NVFP4 공식 모델 카드를 대조했습니다. NVIDIA 카드도12-15 공개·AA Decision Index v2.1·NVFP4 throughput/packed mode(state_sees_no_questions)를 명시합니다. 실제 AA는pre-release DeepInfra endpoint의NVFP4 weights를 측정했으므로 BF16·현재API·다른attention layout의 점수로 확대하지 않습니다. 저비용 decision/gating 모델의 선택·확률보정 평가이며 Claude/Codex 코딩 agent 순위나 Intelligence Index와 다른 척도입니다. endpoint build·effort·fallback·신뢰구간·작업당USD는 확인되지 않아 값을 만들지 않습니다. AA가 보고한98ms는 각평가의median을index가중 평균한 Time per Task이며 일반대화의응답속도/전체agent완료시간이 아닙니다. 모델공급사와 별개인 AA 측정이며 이번 실행의 독립 재현은 아닙니다.",
+      "models": [
+        "Nemotron 3.5 Decision 8B · NVFP4 · throughput mode"
+      ],
+      "metrics": [
+        {
+          "name": "Artificial Analysis Decision Index v2.1",
+          "unit": "점",
+          "decimals": 0,
+          "conditions": "0~100점. AA-Paperclip·EvalSafe-O*NET-AA·When2Call·AA-Omniscience-Decision v1.1·HLE-MultiChoice v1.1의 Decision Score와 AA-Symmetry v1.1의 Symmetry Score를 가중 평균합니다. 정답률만의 백분율과 다르며 작업당비용은 미확인(null).",
+          "values": [
+            {
+              "score": 66,
+              "cost": null
+            }
+          ]
+        }
+      ]
     }
   ]
 }
