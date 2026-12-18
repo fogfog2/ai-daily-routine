@@ -3417,6 +3417,39 @@
           ]
         }
       ]
+    },
+    {
+      "id": "independent-selfshot-astra-medium-robodojo-2026-12-12",
+      "date": "2026-12-12",
+      "observed": "2026-12-19",
+      "title": "Self-Shot — 동일 Astra medium의 RoboDojo 0-expert 전이 비교",
+      "publisher": "Self-Shot 저자 연구팀",
+      "kind": "independent",
+      "source": "https://github.com/ai-nuts/self-shot/blob/2129f09c183c98f4f13b08a2a2f85d9c57d41065/scores.js",
+      "methodology": "https://github.com/ai-nuts/self-shot-code/blob/9fb8d5c0774f4d2ed975f500fb3b044df3de8273/docs/evaluation.md",
+      "conditions": "프로젝트 scores.js를 처음 게시한12-12 commit의 원표입니다. 내부 snapshot.at은12-09이며 공개일/실험기록일/확인일을 구분합니다. 실행 코드·설명은12-15 공개 후속이며 새 측정값이나 새 모델 출시로 쓰지 않습니다. GPT-6.2 Astra·medium reasoning effort·RoboDojo42과제·과제당20개의 순서 있는 layout·외부 expert예제0으로 시작한 비교입니다. 42개 task 평균을 다시 계산해40.91/53.82점을 확인했습니다. 가중치는 고정이고 Self-Shot은 이전 시도에서 만든 reference를 다음 layout에 넣습니다. 새 task stream은 다른 task의 경험 없이 시작합니다. 공개 코드 설명의 공통 grasp-center 좌표·기본 RoboICL pin a7d652a9f8d4363aa90c0bda00004686af0589d8, live action chunk 예산은 빈 context25개/reference 포함12개, Self-Shot reference는 최대20이미지이며 추가 review호출도 있어 동일 context/호출비용 비교가 아닙니다. 코드 pin은 공개 재현 경로이고 원점수 실험의 정확한 evaluator build/API snapshot·fallback·반복seed/신뢰구간·작업당USD는 미공개입니다. 1-shot의 일부 task와 RoboTwin·실제 로봇·Claude/Codex 제품 평가·다른 effort를 섞지 않습니다. OpenAI와 별개인 연구팀 평가이며 방법 자체를 독립 재현한 결과는 아닙니다.",
+      "models": [
+        "GPT-6.2 Astra · medium · RoboICL 0-shot",
+        "GPT-6.2 Astra · medium · Self-Shot 0-expert 시작"
+      ],
+      "metrics": [
+        {
+          "name": "RoboDojo42 평균 진행도 (공개표12-12)",
+          "unit": "점",
+          "decimals": 2,
+          "conditions": "0~100 진행도이며 과제 성공률(%)과 다릅니다. 각 task의20layout 평균을 task별 동일 가중치로 합칩니다. 원42행의 재계산 값은40.9130952381/53.8154761905, 차이는12.9023809524점(표시12.90)입니다. 반올림된두표시값의차이12.91을 원차이로 쓰지 않습니다. SuccessRate·1-shot 공동7과제 평균·서로 다른 category 수를 같은 전체평균으로 합치지 않습니다. API 작업당비용은 미공개(null).",
+          "values": [
+            {
+              "score": 40.91,
+              "cost": null
+            },
+            {
+              "score": 53.82,
+              "cost": null
+            }
+          ]
+        }
+      ]
     }
   ]
 }
