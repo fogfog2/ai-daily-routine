@@ -58,7 +58,17 @@ def verify(pages=PAGES):
     sparse_bytes = 64 * 64 // 2 * (16 + 2) // 8
     scale, zero = 0.25, -3
     code = round(0.625 / scale) + zero
+    roots = [p ** 0.25 for p in (.999, .0009, .0001)]
+    softened = ", ".join(f"{v / sum(roots):.4f}" for v in roots)
     checks = {
+        "knowledge-distillation": [
+            softened, f"{9**.25:.3f}", f"{1-410/668:.2%}", f"{77/79.5:.2%}", 'reduction="batchmean"',
+        ],
+        "efficient-backbone": [
+            f"{144*(24+9+24):,}개", f"{24*24*9:,}개", f"{56*56*144*2*2//1024:,} KiB",
+        ],
+        "peft-adapters": [f"{4*(56+112)/(56*112):.2%}", f"{56*(1+9)}개", f"{56*9}개"],
+        "repvit": [f"{80.0-78.6:.1f}%p", "2307.09283", "replace_batchnorm(fused)"],
         "pruning-sparsity": [
             f"{dense_bytes:,}바이트", f"{sparse_bytes:,}바이트", f"{sparse_bytes/dense_bytes:.2%}",
             f"{1/(2*(2/3)):.2f}", "2301.12900",

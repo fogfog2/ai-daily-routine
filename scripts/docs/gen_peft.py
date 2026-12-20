@@ -33,7 +33,7 @@ BODY = r"""
           <tr><td>Residual / Conv Adapter</td><td>특징맵 옆</td><td>병렬 분기</td><td>구조에 따라 다름</td><td class="hi">높음</td></tr>
           <tr><td>LoRA</td><td>가중치 업데이트</td><td>병렬 저랭크</td><td class="hi">가능</td><td class="hi">Conv2d에도 가능</td></tr>
           <tr><td>IA³ / Channel scale</td><td>활성 채널</td><td>곱셈</td><td>일부 흡수 가능</td><td class="hi">높음</td></tr>
-          <tr><td>BN affine only</td><td>γ·β / 통계</td><td>기존 경로</td><td class="hi">추가 연산 없음</td><td class="hi">매우 높음</td></tr>
+          <tr><td>BN affine only</td><td>γ·β (통계 고정)</td><td>기존 경로</td><td class="hi">추가 연산 없음</td><td class="hi">매우 높음</td></tr>
         </tbody>
       </table>
     </div>
@@ -147,8 +147,9 @@ BODY = r"""
       CNN에서 공간적 locality를 유지하는 것이 중요하다고 분석한다.
     </p>
     <p>
-      ResNet-50 BiT-M 기준 실험에서는 전체 파인튜닝 파라미터의 평균 약
-      <strong>3.5%</strong>만 학습하면서 23개 교차 도메인 분류 과제에서
+      <strong>논문 결과.</strong> <a href="https://openaccess.thecvf.com/content/CVPR2024W/PV/papers/Chen_Conv-Adapter_Exploring_Parameter_Efficient_Transfer_Learning_for_ConvNets_CVPRW_2024_paper.pdf">Conv-Adapter 그림 1</a>은
+      ResNet-50 BiT-M의 선형 분류 헤드를 제외하고 백본 파라미터 수를 기준으로 계산했다.
+      23개 교차 도메인 분류 과제에서 학습 대상 비율은 평균 약 <strong>3.5%</strong>였고,
       full fine-tuning과 비슷하거나 더 나은 결과를 보고했다.
       분류뿐 아니라 검출·분할에도 확장해, 전체 파인튜닝 대비 학습 파라미터를 크게 줄이면서
       비슷한 성능을 유지하는 결과를 제시했다.
@@ -164,12 +165,12 @@ BODY = r"""
   <section>
     <h2><span class="n">05</span>Conv2d에 LoRA를 붙이는 법 — 커널을 저랭크 업데이트로 본다</h2>
     <p>
-      LoRA는 선형층 전용 개념이 아니다. Conv2d 커널
+      <a href="lora.html">LoRA</a>를 <strong>그룹 수가 1인</strong> 정사각형 Conv2d 커널에 적용해 보자. 가중치
       <code>W ∈ R<sup>Cout × Cin × k × k</sup></code>를
       <code>Cout × (Cin·k²)</code> 행렬로 보면 같은 저랭크 업데이트를 정의할 수 있다.
     </p>
     <div class="eq">
-      <span class="cap">Conv2d low-rank update</span>
+      <span class="cap">한 가지 행렬화 방식 · 고정 배율은 B에 포함</span>
       <div class="line">W' = W<sub>0</sub> + ΔW</div>
       <div class="line">ΔW = B A,  rank(ΔW) ≤ r</div>
       <div class="line">A ∈ R<sup>r × (Cin·k²)</sup>,  B ∈ R<sup>Cout × r</sup></div>
@@ -180,11 +181,29 @@ BODY = r"""
       <strong>온디바이스에서는 이 mergeability가 매우 큰 장점</strong>이다.
     </p>
     <p>
-      다만 depthwise convolution은 <code>groups=Cin</code>이라 일반 Conv처럼
-      입력·출력 채널을 자유롭게 저랭크 결합하기 어렵다.
-      MobileNet·RepViT처럼 depthwise/pointwise가 분리된 구조에서는
-      <strong>1×1 pointwise Conv에 LoRA를 우선 적용</strong>하고,
-      depthwise 쪽은 채널 스케일·작은 spatial adapter로 두는 편이 구현과 런타임 측면에서 단순하다.
+      <strong>그룹이 있으면 어떤 차원이 바뀔까?</strong>
+      <a href="https://onnx.ai/onnx/operators/onnx__Conv.html">ONNX Conv 명세</a>에서
+      그룹 수가 g이면 가중치 모양은 [Cout, Cin/g, k, k]다.
+      입력 채널이 다른 그룹의 출력에 기여하는 업데이트는 원래 그룹 합성곱에 그대로 더할 수 없다.
+      예컨대 g = 2라면 두 그룹을 각각 저랭크로 분해하고 원래의 채널 연결을 유지할 수 있다.
+    </p>
+    <div class="eq">
+      <span class="cap">그룹마다 독립적인 랭크 r 인수 두 개 · 편향 제외</span>
+      <div class="line">그룹당 행렬 크기 = (Cout/g) × (Cin·k²/g)</div>
+      <div class="line">학습할 계수 수 = g·r·(Cout/g + Cin·k²/g)</div>
+      <div class="line">유효 랭크 ≤ min(r, Cout/g, Cin·k²/g)</div>
+    </div>
+    <p>
+      <strong>설명용 계산.</strong> <a href="repvit.html">RepViT-M1.0</a>에서 보폭이 1인 첫 블록을 보자.
+      56채널을 112채널로 늘리는 1×1 확장층의 가중치는 6,272개다. 랭크 4의 두 인수는 4×(56+112) = 672개,
+      이 층 가중치의 약 10.71%다. 반면 56채널 3×3 depthwise는 그룹마다 1×9 행렬이다.
+      이미 최대 랭크가 1이므로 랭크 1로 분해해도 56×(1+9) = 560개로 원래 504개보다 많다.
+      이는 그룹별로 독립된 인수를 둔 경우다. 채널끼리 기저를 공유하면 계수 수가 달라진다.
+    </p>
+    <p>
+      <strong>제품 적용 가설.</strong> MobileNet·RepViT에서는 1×1 pointwise만 적응시키는 안을
+      depthwise 직접 학습 및 BN 조정과 비교한다. 같은 학습 예산으로 조명별 정확도와
+      병합 전후 로짓 오차를 측정한다. 10.71%는 전체 모델이나 추론 시간의 절감률로 쓸 수 없다.
     </p>
   </section>
 
@@ -198,9 +217,16 @@ BODY = r"""
     </p>
     <div class="eq">
       <span class="cap">Channel-wise modulation</span>
-      <div class="line">y<sub>c</sub> = γ<sub>c</sub> · x<sub>c</sub> + β<sub>c</sub></div>
+      <div class="line">BN의 정규화 값 x̂ = (x − μ) / √(σ² + ε)</div>
+      <div class="line">y<sub>c</sub> = γ<sub>c</sub> · x̂<sub>c</sub> + β<sub>c</sub></div>
       <div class="line">학습량 O(C), 추가 spatial convolution 없음</div>
     </div>
+    <p>
+      γ와 β의 경사 갱신 여부와 이동 통계의 갱신 여부는 별개다.
+      <a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.BatchNorm2d.html">PyTorch BatchNorm2d</a>의
+      기본 설정에서는 학습 모드에서 이동 통계를 갱신한다. γ와 β만 바꾸려면 BN을 평가 모드로 두고 두 파라미터의 기울기를 허용한다.
+      통계만 다시 추정하는 경우에는 가중치를 고정하고 대표 입력으로 통계를 갱신한 뒤 평가 모드로 돌린다.
+    </p>
     <p>
       비용은 매우 작지만 표현력도 제한된다.
       색감·밝기·센서 통계처럼 <em>feature distribution이 이동한 문제</em>에는 잘 맞고,
@@ -229,7 +255,8 @@ BODY = r"""
       </table>
     </div>
     <p>
-      INT8 PTQ/QAT까지 한다면 adapter를 <strong>병합한 뒤 다시 calibration</strong>하는 편이 안전하다.
+      INT8 PTQ는 병합할 수 있는 경로를 합친 뒤 배포 그래프에서 보정한다.
+      <a href="qat.html">QAT</a>는 학습 중부터 최종 병합 가중치에 적용되는 반올림과 포화를 모사한다.
       합쳐진 <code>W'</code>의 채널별 범위가 원본 <code>W₀</code>와 달라질 수 있기 때문이다.
       특히 per-channel weight quantization을 쓰는 CNN에서는 저랭크 보정이 특정 출력 채널의
       dynamic range를 크게 바꾸지 않는지 확인해야 한다.
@@ -288,5 +315,5 @@ write(
     reading=READING,
     light=LIGHT,
     dark=DARK,
-    date="2026-09-03",
+    date="2026-12-21",
 )

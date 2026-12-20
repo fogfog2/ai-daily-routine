@@ -34,6 +34,39 @@ class Lesson:
     def row(self):
         return (self.title, self.question, "", self.slug, self.stage, self.summary, self.date, self.tags.split())
 
+REPVIT_SOURCE = "https://github.com/THU-MIG/RepViT/blob/298f42075eda5d2e6102559fad260c970769d34e"
+REPVIT_CHECK = """from copy import deepcopy
+import torch
+from torch import nn
+from model.repvit import repvit_m1_0, RepVGGDW
+from utils import replace_batchnorm
+
+torch.set_num_threads(1)
+model = repvit_m1_0(distillation=True).eval()
+state = torch.load("repvit_m1_0_distill_300e.pth",
+                   map_location="cpu", weights_only=True)
+model.load_state_dict(state["model"], strict=True)
+fused = deepcopy(model)
+replace_batchnorm(fused)
+fused.eval()
+
+for net in (model, fused):
+    print(sum(p.numel() for p in net.parameters()))
+    for cls in (RepVGGDW, nn.Conv2d, nn.Linear):
+        print(cls.__name__, sum(isinstance(m, cls)
+                                for m in net.modules()))
+
+zeros = torch.zeros(1, 3, 224, 224)
+corner = zeros.clone()
+corner[:, :, 0, 0] = 1
+rng = torch.Generator().manual_seed(21)
+noise = torch.randn(zeros.shape, generator=rng)
+with torch.inference_mode():
+    for x in (zeros, corner, noise):
+        a, b = model(x), fused(x)
+        print((a - b).abs().max().item())
+        torch.testing.assert_close(a, b, atol=1e-4, rtol=1e-4)"""
+
 LESSONS = [
 Lesson("ema-weights", "가중치 지수이동평균 · EMA", "마지막 스텝의 흔들림을 얼마나 남길까?", "train", "common training",
 "최근 가중치에 더 큰 비중을 주는 별도 모델을 유지한다. 갱신 주기와 감쇠율이 기억하는 시간을 직접 계산한다.",
@@ -238,9 +271,43 @@ assert [round(x, 3) for x in (h0, h1, nll0, nll1)] == [
 """<strong>논문 결과.</strong> <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Kim_AcTTA_Rethinking_Test-Time_Adaptation_via_Dynamic_Activation_CVPR_2026_paper.pdf">AcTTA (CVPR 2026, 표 2)</a>는 ImageNet-C의 15종 손상, 강도 5, ViT-B/16, 배치 128에서 세 시드 평균 분류 오류율을 보고했다. 정규화 계수만 갱신한 Tent는 53.85%, 활성함수 중심과 양쪽 기울기 계수까지 함께 갱신한 AcTTA는 52.37%였다. 오류율 차이는 1.48%p다. 학습률을 10배로 바꾼 별표 행은 비교에서 제외했다. 이 결과를 단일 프레임 카메라의 개선 폭으로 쓸 수 없다.</p>
     <p>SAR 연구는 작은 배치와 시간에 따른 클래스 불균형에서 적응이 불안정해질 수 있음을 보여준다. EATA는 신뢰할 수 있고 중복이 적은 입력을 선별하며, CoTTA는 일부 파라미터를 원래 상태로 확률적으로 복구한다. 어떤 방법이 유리한지 판단할 때는 입력 순서와 초기화 주기, 하이퍼파라미터 선택에 정답을 썼는지부터 대조한다.""",
 "tent cotta eata sar pitfalls actta","open-set-ood normalization structural-reparameterization mobile-runtime", date="2026-12-14"),
+Lesson("repvit", "RepViT · 모바일 CNN의 배포 변환", "분류 헤드가 두 개인데 왜 배포 모델에는 하나만 남을까?", "arch", "vision arch on-device efficiency",
+"RepViT-M1.0의 깊이별 합성곱과 증류 헤드를 각각 병합한다. 합성 입력으로 변환 오차를 확인하고, ImageNet 정확도와 장치 지연을 해석한다.",
+"학습 완료 → 내보내기 전",
+f"""카메라용 분류기에 RepViT-M1.0의 증류 체크포인트를 불러오자 파라미터가 730만 개가 넘는다. 논문 표에는 680만 개라고 쓰여 있다. 가중치 파일을 잘못 고른 걸까? 먼저 학습 그래프와 배포 그래프가 각각 어떤 연산을 포함하는지 확인하자.</p>
+    <p>RepViT는 경량 비전 트랜스포머에서 공간과 채널을 나눠 처리하는 설계를 가져온 CNN이다. <a href="{REPVIT_SOURCE}/model/repvit.py#L313-L346">저자 코드의 M1.0</a>에 224×224 이미지를 넣으면 첫 두 합성곱이 가로세로를 각각 두 번 절반으로 줄인다. 네 단계의 특징맵은 56×56×56 → 28×28×112 → 14×14×224 → 7×7×448 순이다. 표기는 높이×너비×채널이다.</p>
+    <p>첫 보폭 1 블록에서는 채널별로 이웃 픽셀을 섞고, SE가 입력에 따라 채널을 조절한다. 이어 1×1 합성곱으로 56채널을 112채널로 늘리고 GELU를 거쳐 56채널로 줄인 뒤 채널 혼합기의 입력을 더한다. SE는 일부 블록에만 있다. 보폭 2 블록은 해상도가 달라져 아래 항등 경로를 그대로 쓸 수 없다.""",
+f"""<strong>공간 경로는 더한다.</strong> <a href="{REPVIT_SOURCE}/model/repvit.py#L83-L121">RepVGGDW</a>에는 3×3 depthwise와 그 뒤의 BN, 편향이 있는 1×1 depthwise, 항등 경로가 있다. 세 출력을 더한 뒤 다시 BN을 적용한다. 평가 모드에서 첫 BN을 3×3에 접은 결과를 K₃, b₃라고 하자. 1×1 가중치 K₁은 3×3 중앙에 놓고, 항등 커널 I는 중앙만 1로 둔다. 세 경로를 더한 뒤 마지막 BN의 배율 a = γ/√(분산 + ε)와 평균 μ, 편향 β를 적용한다. 여기서 1×1은 채널별 필터다. 뒤에서 여러 채널을 섞는 1×1과 역할이 다르다.</p>
+    <p><strong>분류 헤드는 평균한다.</strong> 전역 평균 풀링으로 얻은 448차원 특징 h가 두 헤드에 공통으로 들어간다. <a href="{REPVIT_SOURCE}/model/repvit.py#L162-L215">증류 옵션을 켠 분류기</a>는 학습 때 두 출력을 따로 반환하고 평가 때 두 로짓을 평균한다. 각 헤드의 BN을 선형층에 먼저 접으면 (W₁h+b₁ + W₂h+b₂)/2를 하나의 선형층으로 계산할 수 있다. softmax를 각 헤드에 먼저 적용한 뒤 확률을 평균하면 일반적으로 값이 달라진다.""",
+"K = a·(K₃ + pad(K₁) + I)　·　b = a·(b₃ + b₁ − μ) + β",
+"""<strong>설명용 계산.</strong> 한 채널의 3×3 필터에서 중앙과 오른쪽만 각각 2와 −1이고 편향은 1이다. 중앙 입력 3, 오른쪽 입력 2라면 출력은 5다. 1×1 경로는 0.5×3 + 0.5 = 2, 항등 경로는 3이다. 바깥 BN의 a = 0.5, μ = 2, β = 1이면 최종 출력은 5다. 병합 커널의 중앙은 1.75, 오른쪽은 −0.5, 편향은 0.75다. 아래 코드는 오른쪽 이웃이 패딩인 경우도 확인한다.""",
+"""def branches(center, right):
+    spatial = 2 * center - right + 1
+    point = 0.5 * center + 0.5
+    return 0.5 * (spatial + point + center - 2) + 1
+
+def fused(center, right):
+    return 1.75 * center - 0.5 * right + 0.75
+
+for pair in [(3, 2), (3, 0), (0, 0), (-2, 4)]:
+    assert branches(*pair) == fused(*pair)
+assert fused(3, 2) == 5
+assert fused(3, 0) == 6""",
+"내부 · 세 경로:5|내부 · 병합:5|경계 · 세 경로:6|경계 · 병합:6","가상 입력의 최종 출력값",
+f"""<strong>코드 검증 · 2026-12-21.</strong> <a href="https://github.com/THU-MIG/RepViT/releases/download/v1.0/repvit_m1_0_distill_300e.pth">저자 공개 M1.0 증류 가중치(300에폭)</a>를 불러와 원본은 보존하고 복사본에만 <a href="{REPVIT_SOURCE}/utils.py#L227">replace_batchnorm</a>을 적용했다. CPU FP32, 단일 스레드, PyTorch 2.8.0, torchvision 0.23.0, timm 0.9.16에서 확인했다. RepVGGDW 23개가 각각 단일 합성곱이 되면서 Conv2d 모듈 수는 126개에서 103개로, Linear는 2개에서 1개로 바뀌었다. 등록 파라미터 수는 7,302,796개에서 6,810,312개로 줄었다. 뒤의 수를 백만 단위 소수 첫째 자리로 반올림하면 논문 표의 6.8M과 일치한다.</p>
+    <p>배치 1의 3×224×224 입력을 사용했다. 모두 0인 입력, 좌상단 세 채널만 1인 입력, 시드 21의 표준정규 입력에서 변환 전후 로짓의 최대 절대 차이는 각각 약 1.53×10⁻⁵, 1.67×10⁻⁵, 8.34×10⁻⁶이었다. 이 검사는 세 입력에서 부동소수점 변환을 점검한다. 실제 사진의 분류 정확도와 정수 커널 속도는 별도 평가가 필요하다.</p>
+    <details><summary>저자 저장소에서 검증하기 · Python과 PyTorch</summary><p>저자 저장소 커밋 298f420의 루트에 위 파일을 원래 이름으로 놓고 실행한다. 계산 환경에 따라 마지막 자릿수가 달라질 수 있다.</p><pre class="eq" style="white-space:pre-wrap;overflow-wrap:anywhere">{escape(REPVIT_CHECK)}</pre></details>
+    <p><strong>제품 적용 가설.</strong> 합성곱을 합쳐도 SE와 GELU의 실행 위치에 따라 전체 지연이 달라질 수 있다. 동일한 실제 촬영 세션으로 FP32 원본, 병합본, 내보낸 그래프, INT8 변환본을 순서대로 비교한다. PTQ는 병합본에서 다시 보정한다. 목표 NPU와 컴파일러 버전을 고정하고 배치 1에서 예열 후 장치 동기화를 포함해 추론 전용과 전처리·복사·후처리 포함 p95를 따로 잰다. CPU 전환 횟수와 조명별 재현율도 기록한다.""",
+"훈련 모드의 배치 통계는 입력에 따라 바뀐다. 고정된 이동 통계를 쓰는 평가 모드에서 비교한다. 바깥 BN을 빼먹거나 두 헤드의 가중치만 평균하고 편향을 버리면 로짓이 달라진다. 입력 의존적인 SE나 GELU는 이 덧셈으로 제거할 수 없다.",
+"""<strong>논문 결과.</strong> <a href="https://openaccess.thecvf.com/content/CVPR2024/papers/Wang_RepViT_Revisiting_Mobile_CNN_From_ViT_Perspective_CVPR_2024_paper.pdf">CVPR 2024 표 1·2</a>에서 RepViT-M1.0의 ImageNet-1K 224×224, 300에폭 Top-1은 증류 없이 78.6%, RegNetY-16GF 교사로 증류하면 80.0%다. 차이는 1.4%p다. 증류 450에폭의 80.3%를 비교하면 학습 기간도 달라진다.</p>
+    <p>논문의 1.0 ms는 iPhone 12, Core ML Tools, 배치 1에서 보고한 분류 모델 지연이다. 해당 측정 설명에는 연산별 정밀도와 카메라 전후처리 포함 범위가 명시되지 않았다. 다른 NPU의 INT8 지연이나 카메라 전체 처리 시간으로 환산하지 않는다.""",
+"repvit repvitcode exportrep rep one mobile2 repq","efficient-backbone knowledge-distillation structural-reparameterization peft-adapters quantization-error", date="2026-12-21"),
 ]
 
 SOURCES = {
+    "repvit": ("2307.09283", "RepViT: Revisiting Mobile CNN From ViT Perspective (CVPR 2024)"),
+    "repvitcode": (REPVIT_SOURCE + "/model/repvit.py", "RepViT · 저자 모델 구현"),
+    "exportrep": (REPVIT_SOURCE + "/export_coreml.py", "RepViT · Core ML 변환 코드"),
     "tent": ("2006.10726", "Tent · Fully Test-time Adaptation by Entropy Minimization (ICLR 2021)"),
     "cotta": ("2203.13591", "Continual Test-Time Domain Adaptation (CVPR 2022)"),
     "eata": ("2204.02610", "Efficient Test-Time Model Adaptation without Forgetting (ICML 2022)"),
@@ -313,7 +380,7 @@ def render(item, titles):
         ("연구 결과의 해석", f'<p>{item.evidence}</p><p>이어서 읽기 · {links}</p>'),
     ]
     body = '\n'.join(f'<section><h2><span class="n">{i:02}</span>{name}</h2>{markup}</section>' for i, (name, markup) in enumerate(parts, 1))
-    colors = {"train": ("#24654c", "#8ad7b6"), "align": ("#6441a0", "#c7afff"),
+    colors = {"arch": ("#126554", "#75dfbe"), "train": ("#24654c", "#8ad7b6"), "align": ("#6441a0", "#c7afff"),
               "infer": ("#105c95", "#98ceff"), "eval": ("#92411d", "#ffb284")}
     light, dark = colors[item.stage]
     def palette(tokens):
