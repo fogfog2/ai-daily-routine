@@ -258,7 +258,7 @@ def kd_loss(student, teacher, labels, t=4.0, alpha=0.5):
     </p>
     <p>
       <strong>확산 모델에서는 학생 크기와 샘플링 단계 수를 구분한다.</strong>
-      <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Han_LIFT_and_PLACE_A_Simple_Stable_and_Effective_Knowledge_Distillation_Framework_for_Lightweight_Diffusion_Models_CVPR_2026_paper.pdf">LIFT와 PLACE (CVPR 2026)</a>는
+      <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Han_LIFT_and_PLACE_A_Simple_Stable_and_Effective_Knowledge_Distillation_CVPR_2026_paper.pdf">LIFT와 PLACE (CVPR 2026)</a>는
       작은 학생이 큰 교사의 잡음 제거 출력을 따라가도록 먼저 전체적인 관계를 맞춘 뒤 잔차를 줄이고,
       공간별 오차에 따라 지도 신호를 조정한다. 모델을 작게 만드는 것만으로 필요한 샘플링 횟수까지 정해지지는 않는다.
     </p>
@@ -266,6 +266,7 @@ def kd_loss(student, teacher, labels, t=4.0, alpha=0.5):
 """
 
 READING = [
+    'Lin et al., <a href="https://doi.org/10.1109/TPAMI.2026.3704741"><em>Looking Broader for Knowledge Distillation via Receptive-Field Alignment</em></a> (IEEE TPAMI, 2026) — 수용 영역과 특징 정렬.',
     "Zhao et al., <em>Decoupled Knowledge Distillation</em> (CVPR 2022, arXiv:2203.08679) — 정답과 오답 분포의 분리.",
     "Sun et al., <em>Knowledge Distillation with Refined Logits</em> (ICCV 2025, arXiv:2408.07703) — 교사 오답과 라벨의 충돌.",
     "Han et al., <em>LIFT and PLACE</em> (CVPR 2026, arXiv:2605.19729) — 경량 확산 모델 증류.",
