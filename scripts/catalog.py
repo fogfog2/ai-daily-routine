@@ -405,7 +405,7 @@ DOCS = [
      ["vision", "feature", "safety"]),
     ("화질 평가 지표", "무엇을 재고 있는가",
      "", "image-quality-metrics", "eval",
-     "PSNR 이 같은데 체감이 다른 이유. 구조를 따로 재는 SSIM 과 사람 판단을 학습한 LPIPS.", "2026-08-11",
+     "같은 PSNR에서 선명도가 달라 보이는 이유를 SSIM 지도와 LPIPS로 비교하고, 한 픽셀의 정렬 오차를 시험한다.", "2026-12-25",
      ["vision", "enhance", "safety"]),
     ("환각", "왜 그럴듯하게 틀리는가",
      "", "hallucination", "eval",

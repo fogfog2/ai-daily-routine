@@ -22,22 +22,18 @@ BODY = r"""
       그 말을 정확히 하려면 <strong>PSNR 이 무엇을 재고 있는지</strong>를 봐야 한다.
     </p>
     <p>
-      PSNR 은 MSE 를 로그로 바꾼 것이다. 픽셀별 차이를 제곱해 평균 낸 값이므로,
-      <em>어디서 얼마나 틀렸는지</em>만 보고 <em>어떻게 틀렸는지</em>는 보지 않는다.
-      다음 두 경우를 비교해 보자.
+      평균제곱오차(MSE)는 같은 자리에 있는 두 픽셀의 차이를 제곱하고 모든 위치에서 평균한 값이다.
+      8비트 영상의 PSNR은 10 × log<sub>10</sub>(255² / MSE)로 계산한다. 평균을 내고 나면
+      <em>차이가 난 위치나 부호</em>를 점수에서 복원할 수 없다.
     </p>
     <div class="eq">
-      <span class="cap">MSE 가 같은 두 열화 — 체감은 전혀 다르다</span>
-      <div class="line">① 가우시안 노이즈로 MSE 100&nbsp;&nbsp;→ PSNR <strong>28.13 dB</strong></div>
-      <div class="line">② 전체 밝기를 +10 이동해 MSE 100 → PSNR <strong>28.13 dB</strong></div>
-      <div class="line">&nbsp;</div>
-      <div class="line">// ① 은 지저분해 보이고, ② 는 거의 알아채지 못한다</div>
-      <div class="line">// 수치는 소수점까지 같다</div>
+      <span class="cap">기준 영상 한 장에 두 가지 변화를 준 결과</span>
+      <div class="line">A  모두 +10 → MSE 100 → <strong>28.13 dB</strong></div>
+      <div class="line">B  무작위 ±10 → MSE 100 → <strong>28.13 dB</strong></div>
     </div>
     <p>
-      사람의 시각은 <strong>절대 밝기보다 국소 대비와 구조</strong>에 민감하다.
-      전체가 조금 밝아진 것은 잘 못 느끼고, 있어야 할 무늬가 깨진 것은 바로 알아챈다.
-      픽셀별 제곱오차는 이 차이를 담지 못한다.
+      A에서는 이웃한 픽셀의 밝기 차이가 유지된다. B에서는 매끈한 배경에 거친 무늬가 생긴다.
+      부호가 달라도 제곱한 결과는 같으므로 두 영상의 PSNR은 정확히 같다.
     </p>
     <div class="note">
       <b>그래서 지표가 여럿 필요하다.</b> 어느 하나가 "정답"인 것이 아니라,
@@ -63,7 +59,7 @@ BODY = r"""
     <p>
       세 번째 항이 핵심이다. 평균과 분산을 빼고 나눈 <em>정규화된 신호끼리</em> 상관을 재므로,
       밝기나 대비가 통째로 달라져도 <strong>무늬가 같으면 높은 점수</strong>가 나온다.
-      앞의 ② 같은 경우를 PSNR 과 달리 관대하게 본다.
+      그래서 이 실험에서 A의 구조 항은 1이다. 밝기 항은 달라지므로 전체 SSIM은 1보다 낮다.
     </p>
     <p>
       값은 −1에서 1 사이이고 보통 0~1로 읽는다. 1이면 완전히 같다.
@@ -122,14 +118,14 @@ BODY = r"""
 
             <rect x="240" y="30" width="200" height="86" fill="var(--muted-fill)" stroke="var(--rule-strong)" stroke-width="1.2"/>
             <text x="252" y="50" font-size="9" fill="var(--ink)">② 구조 — SSIM</text>
-            <text x="252" y="68" font-size="8" fill="var(--ink-soft)">휘도·대비를 빼고 무늬를 비교</text>
+            <text x="252" y="68" font-size="8" fill="var(--ink-soft)">휘도·대비와 무늬를 함께 비교</text>
             <text x="252" y="84" font-size="8" fill="var(--accent)">✓ 밝기 변화에 관대하다</text>
             <text x="252" y="100" font-size="8" fill="var(--warn)">✗ 지어낸 질감은 여전히 벌한다</text>
 
             <rect x="456" y="30" width="218" height="86" fill="var(--accent)" opacity="0.14" stroke="var(--accent-line)" stroke-width="1.3"/>
             <text x="468" y="50" font-size="9" fill="var(--ink)">③ 학습 — LPIPS</text>
             <text x="468" y="68" font-size="8" fill="var(--ink-soft)">사람 판단에 맞춘 특징 거리</text>
-            <text x="468" y="84" font-size="8" fill="var(--accent)">✓ 사람 평가와 상관이 가장 높다</text>
+            <text x="468" y="84" font-size="8" fill="var(--accent)">✓ 사람의 쌍 비교 판단을 활용</text>
             <text x="468" y="100" font-size="8" fill="var(--warn)">✗ 무겁고, 망에 따라 값이 달라진다</text>
 
             <line x1="24" y1="132" x2="674" y2="132" stroke="var(--rule)" stroke-width="1"/>
@@ -139,7 +135,7 @@ BODY = r"""
             <rect x="24" y="164" width="300" height="56" fill="var(--muted-fill)" stroke="var(--rule-strong)" stroke-width="1.1"/>
             <text x="36" y="182" font-size="8.5" fill="var(--ink)">Full-Reference — 원본과 비교</text>
             <text x="36" y="198" font-size="8" fill="var(--ink-faint)">PSNR · SSIM · LPIPS</text>
-            <text x="36" y="212" font-size="8" fill="var(--warn)">실사진 복원에는 원본이 없다</text>
+            <text x="36" y="212" font-size="8" fill="var(--warn)">현장에선 원본 확보가 어려움</text>
 
             <rect x="340" y="164" width="334" height="56" fill="var(--accent-fill)" stroke="var(--accent-line)" stroke-width="1.2"/>
             <text x="352" y="182" font-size="8.5" fill="var(--accent)">No-Reference — 결과만 보고 판정</text>
@@ -221,7 +217,14 @@ BODY = r"""
   </section>
 """
 
+ART = pathlib.Path(__file__).resolve().parents[1] / "vision-reels" / "art" / "quality-metrics"
+PROBE = (ART / "probe.html").read_text("utf8").replace(
+    "__SCORES__", (ART / "scores.json").read_text("utf8").strip()
+)
+
 READING = [
+    '<a href="https://ece.uwaterloo.ca/~z70wang/publications/ssim.pdf">SSIM 원 논문</a> · <a href="https://www.cns.nyu.edu/~lcv/ssim/">저자 구현과 해상도 선택</a>',
+    '<a href="https://arxiv.org/abs/1801.03924">LPIPS 원 논문</a> · <a href="https://github.com/richzhang/PerceptualSimilarity">공식 코드 및 가중치</a>',
     "Wang et al., <em>Image Quality Assessment: From Error Visibility to Structural Similarity</em> (IEEE TIP 2004) — SSIM 원 논문.",
     "Wang et al., <em>Multiscale Structural Similarity for Image Quality Assessment</em> (Asilomar 2003) — MS-SSIM.",
     "Zhang et al., <em>The Unreasonable Effectiveness of Deep Features as a Perceptual Metric</em> (arXiv:1801.03924) — LPIPS.",
@@ -237,10 +240,9 @@ write(
     h1="화질 평가 지표",
     subtitle="무엇을 재고 있는가 — PSNR 이 사람 눈과 어긋나는 지점",
     dek=(
-        "가우시안 노이즈를 넣은 이미지와 전체 밝기를 +10 옮긴 이미지의 "
-        "<strong>PSNR 이 소수점까지 같을 수 있다</strong>. 체감은 전혀 다른데도. "
-        "픽셀별 제곱오차는 <em>어떻게 틀렸는지</em>를 보지 않기 때문이다. "
-        "그래서 구조를 따로 재고(SSIM), 결국 사람 판단을 학습하기에 이른다(LPIPS)."
+        "똑같이 10씩 밝힌 사진과 픽셀마다 10을 더하거나 뺀 사진은 <strong>PSNR이 28.13 dB로 같다.</strong> "
+        "렌즈 눈금과 배경을 확대해 SSIM이 어디서 갈리는지, LPIPS는 두 변화를 어떻게 평가하는지 확인한다. "
+        '<a href="#experiment">직접 비교하기</a> · <a href="#downloads">영상과 실험 자료</a>'
     ),
     spec=[
         ("PSNR", "MSE 의 로그 — 충실도"),
@@ -249,9 +251,9 @@ write(
         ("무참조", "원본 없이 판정"),
         ("원칙", "여러 지표 + 육안 확인"),
     ],
-    body=BODY,
+    body=PROBE + BODY,
     reading=READING,
     light=LIGHT,
     dark=DARK,
-    date="2026-08-11",
+    date="2026-12-25",
 )

@@ -488,5 +488,17 @@
     "preview": true,
     "transcript": true,
     "sourceUrl": "https://rikiyat.github.io/blog/weight-space-programming/"
+  },
+  {
+    "kind": "lesson",
+    "document": "image-quality-metrics",
+    "topic": "화질 평가 지표",
+    "title": "PSNR은 같은데 왜 한쪽만 거칠어 보일까?",
+    "file": "quality-metrics/overview.mp4",
+    "duration": "3분 18초",
+    "method": "3D 카메라 한 장에서 PSNR·SSIM·LPIPS를 계산했습니다. Mitsuba 3로 도입 장면을 렌더링하고 Supertonic 3 한국어 F2와 Sound 셔터음으로 편집했습니다.",
+    "preview": true,
+    "transcript": true,
+    "sourceUrl": "https://www.cns.nyu.edu/~lcv/ssim/"
   }
 ]
