@@ -476,5 +476,17 @@
     "preview": true,
     "transcript": true,
     "sourceUrl": "https://arxiv.org/html/2612.17346v1"
+  },
+  {
+    "kind": "lesson",
+    "document": "wsp-lab",
+    "topic": "Weight Space Programming",
+    "title": "WSP 검증 실험 · 같은 부품인데 왜 불량이 됐을까?",
+    "file": "wsp-lab/overview.mp4",
+    "duration": "1분 45초",
+    "method": "가상 금속판의 3D 투영과 선형 분류기의 18개 판정 결과를 그렸습니다. Supertonic 3 한국어 F2로 수정 전후의 차이를 해설합니다.",
+    "preview": true,
+    "transcript": true,
+    "sourceUrl": "https://rikiyat.github.io/blog/weight-space-programming/"
   }
 ]

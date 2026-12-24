@@ -268,8 +268,11 @@ Fable·Opus·Sonnet을 low·medium·high·xhigh·max 별로 독립 기록한다.
 
 ```bash
 python3 scripts/refresh-benchmarks.py
+python3 scripts/build-wsp.py --refresh
 python3 -m unittest discover -s scripts/tests
 ```
+
+WSP 리서치 허브는 [별도 관리 안내](wsp/README.md)를 따른다. arXiv 갱신 실패 시 기존 집계와 확인일을 보존하고 RUNLOG에 기록한다. 새 논문의 원문을 검토했다면 `wsp/briefings.json`에 검증 질문을 함께 작성한다. 공개용 자료는 동기화할 때 생성한다.
 
 원문을 실제로 읽은 회차만 `as_of`·`observed`를 갱신한다. 접근 실패나 구조 변경이면
 기존 스냅샷을 유지하고 RUNLOG에 실패를 기록한다. 숫자 변화가 없는 재확인도

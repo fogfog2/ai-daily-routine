@@ -95,6 +95,7 @@ python3 build-news.py
 # 4) 일일 추천과 에이전트 벤치마크 스냅샷
 python3 build-recommendation.py
 python3 build-benchmarks.py
+python3 build-wsp.py --pages "$PAGES"
 
 # 5) 문서 페이지에 상단 네비게이션 주입
 python3 build-docs.py | tail -1

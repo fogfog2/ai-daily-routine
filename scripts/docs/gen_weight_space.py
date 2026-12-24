@@ -107,6 +107,7 @@ for alpha in [0.0, 0.5, 1.0]:
 '''
 
 READING = [
+    '<a href="../wsp.html">WSP 리서치 허브</a> · 분야별 논문 추세와 프롬프트 작성, <a href="wsp-lab.html">가중치 편집 검증 실험</a>.',
     '<a href="https://rikiyat.github.io/blog/weight-space-programming/">Takehi et al., Sparks of Weight-Space Programming</a> — 2026-11-02. 사용자 지정 원문·초기 실험 보고.',
     '<a href="https://github.com/RikiyaT/lm_understand-logs">저자 공개 로그·하네스·편집 코드</a> — 실험별 프롬프트, 모델 effort, 허용 도구, 최종 산출물.',
     '<a href="https://huggingface.co/RikiyaT/Qwen3.5-0.8B-weight-space-programming">편집 Qwen 체크포인트와 재실행 기록</a> — 원문 결과·별도 재실행·설정 차이를 구분한다.',

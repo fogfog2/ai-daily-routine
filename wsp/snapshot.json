@@ -1,0 +1,3788 @@
+{
+  "start": "2026-11-02",
+  "asOf": "2026-12-24",
+  "terms": [
+    "weight-space programming",
+    "model editing",
+    "model merging",
+    "weight space learning",
+    "low-rank adaptation",
+    "machine unlearning"
+  ],
+  "papers": [
+    {
+      "id": "2612.39741",
+      "date": "2026-12-23",
+      "title": "DESA: Delivered-Energy Spectral Allocation for Merging Reinforced Experts",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2612.39738",
+      "date": "2026-12-23",
+      "title": "Design of microstructure families with targeted homogenized properties from few-shot low-rank adaptation of pretrained foundation models",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.39602",
+      "date": "2026-12-23",
+      "title": "Less Precision, Less Forgetting: How Weight Precision Shapes Skill Retention During LLM Fine-Tuning",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.39364",
+      "date": "2026-12-23",
+      "title": "With Secret Steps, Thou Walkest: Privacy-Aware Continual Gait Recognition with Task-Specific Modulation and Wavelet Replay",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.39298",
+      "date": "2026-12-23",
+      "title": "Quantize, Repair, Check: How Far LLM Embedders and Rerankers Can Go Below 16 Bits",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.38977",
+      "date": "2026-12-23",
+      "title": "CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2612.38531",
+      "date": "2026-12-23",
+      "title": "Right Paper, Wrong Answer: Evidence Use and Computational Intelligence in Scientific Question Answering",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.37928",
+      "date": "2026-12-22",
+      "title": "Do Foundation Encoders Reduce Annotation Needed for Organelle Segmentation in Volume EM?",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.37502",
+      "date": "2026-12-22",
+      "title": "Which Weights Should Change, and by How Much? Machine Unlearning with Language Agents",
+      "terms": [
+        "weight-space programming",
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2612.37432",
+      "date": "2026-12-22",
+      "title": "Defeating the Backdoor-Defense Playbook: Can an LLM Weave an Unremovable Weight-Space Backdoor?",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.36999",
+      "date": "2026-12-22",
+      "title": "GUST: Graph-Guided Continual Adaptation of Weather and Climate Foundation Models",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.36568",
+      "date": "2026-12-22",
+      "title": "Can We Merge Multiple MLLMs for Comprehensive Earth Observation? A Benchmark of Model Merging in Remote Sensing",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2612.36393",
+      "date": "2026-12-22",
+      "title": "A Geometric Theory of Class Subsetting in Neural Collapse with Applications to Machine Unlearning",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2612.36214",
+      "date": "2026-12-22",
+      "title": "Weight-Space Programming as Knowledge Editing: An Exploratory Study of Agent Strategies",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.36013",
+      "date": "2026-12-21",
+      "title": "Machine Unlearning via Decomposable LoRA Adaptation for Brain MRI Segmentation",
+      "terms": [
+        "low-rank adaptation",
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2612.35664",
+      "date": "2026-12-21",
+      "title": "What the Weights Say and What the Model Knows",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.35479",
+      "date": "2026-12-21",
+      "title": "$R^3$ = RSI Freedom? One Model, Three Roles, and the Ability to Improve the Improver",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.35333",
+      "date": "2026-12-21",
+      "title": "Can LLM Agents Add Forecast Skill by Editing Network Weights? Lessons from a Thunderstorm-Nowcasting Experiment",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.35187",
+      "date": "2026-12-21",
+      "title": "Weight-Space Programming Doesn't Replace Thinking, But It Can Decide When to Think: Steerable Activation Nudge Decoding",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.35114",
+      "date": "2026-12-21",
+      "title": "CLS-RSI: Complementary Learning Systems for Recursive Self-Improving Agents",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2612.34913",
+      "date": "2026-12-21",
+      "title": "BalPRM: Balanced Multi-Domain Adaptation of Process Reward Models",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.34452",
+      "date": "2026-12-21",
+      "title": "The Shape of Forgetting: Modeling Retrained Outputs for Machine Unlearning",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2612.34421",
+      "date": "2026-12-21",
+      "title": "Mix Merge: Improving LLM Pre-Training by Merging Across Data Mixtures",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2612.34081",
+      "date": "2026-12-21",
+      "title": "Catalyzed Finetuning: Simulating Pretrained Models Improves Continual Learning for Post-Trained Models",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2612.34027",
+      "date": "2026-12-21",
+      "title": "Tracked Site Adaptation of a Time-Series Foundation Model for Short-Term Forecasting of AI Data Center Training Loads",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.33985",
+      "date": "2026-12-21",
+      "title": "Improving MiniCPM5-1B Reasoning with Dual-Track Distillation, Tiny Giant, and Mosaic Decode",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.33910",
+      "date": "2026-12-21",
+      "title": "Making Self-Drafting Fast on a Hybrid Model: A Study of Uno on Qwen3.8-27B",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.33374",
+      "date": "2026-12-20",
+      "title": "AG-SDM: Aquascape generation based on stable diffusion model with low-rank adaptation",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.33203",
+      "date": "2026-12-20",
+      "title": "LoRASweep: Selective Post-Revocation Backdoor Recovery for Federated LoRA under Secure Aggregation",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.33032",
+      "date": "2026-12-20",
+      "title": "Proactive Machine Unlearning",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2612.32931",
+      "date": "2026-12-20",
+      "title": "MemDelta: Learning Long-Term Parametric Memory for LLM Agents through Selective Delta-Rule Updates",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.32898",
+      "date": "2026-12-20",
+      "title": "IF-Merge: Model Merging with Iterative Function-Space Feedback",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2612.32829",
+      "date": "2026-12-20",
+      "title": "ModelRx: A Structured and Auditable Weight-Space Programming Framework for LLM Repair",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.32673",
+      "date": "2026-12-19",
+      "title": "More Statistics, Fewer Updates: Statistics-Driven Continual Detection of AI-Generated Images",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.32444",
+      "date": "2026-12-19",
+      "title": "The Behavioral Fingerprint: A Meta Universal Approximation Theorem",
+      "terms": [
+        "weight space learning"
+      ]
+    },
+    {
+      "id": "2612.32220",
+      "date": "2026-12-19",
+      "title": "Cell-RSI: Recursive Self-Improvement Agents for Cell State Evolution in Embryo Development",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2612.32047",
+      "date": "2026-12-19",
+      "title": "Human-Venus: A Vision-Language Model for Human-Centric Image and Video Understanding",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.31887",
+      "date": "2026-12-19",
+      "title": "Measuring the Edit, Not the Document: Instruction Leakage in the Evaluation of AI Text Editing",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2612.31817",
+      "date": "2026-12-19",
+      "title": "From Weight-Space Surgery to Contrastive Filtering: Post-Hoc Repair of LoRA Fine-Tuning Drift",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.31559",
+      "date": "2026-12-18",
+      "title": "NG-LoRA: Closed-Form Natural-Gradient Low-Rank Adaptation for Large Language Models",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.31557",
+      "date": "2026-12-18",
+      "title": "What to Protect, and How: A Unified View of Subspace Protection in Parameter-Efficient Adaptation of Language Models",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.31107",
+      "date": "2026-12-18",
+      "title": "SAE-Locked LoRA: Edit-Specific Sparse-Feature Gradient Routing for Low-Interference Knowledge Editing",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.30999",
+      "date": "2026-12-18",
+      "title": "Defending Against a Diverse Attack Vector with Low-Rank Adaptation (LoRA) Adapters",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.30760",
+      "date": "2026-12-18",
+      "title": "EditForensics: Detection and Extraction of Edits in LLMs",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2612.30663",
+      "date": "2026-12-18",
+      "title": "Gated Task Arithmetic: Controlling Task-Specific Input Information Flow in Model Merging",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2612.30467",
+      "date": "2026-12-18",
+      "title": "Weight Averaging Silently Drops Exclusive Knowledge: Retention and Allocation in Language Model Merging",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2612.30059",
+      "date": "2026-12-18",
+      "title": "Unlearning Mimicry Attack: On the Limits of Black-Box Unlearning Verification",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2612.29954",
+      "date": "2026-12-18",
+      "title": "Early Memories Don't Fade Easily: On the Difficulty of Unlearning Pretraining Knowledge",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2612.29914",
+      "date": "2026-12-18",
+      "title": "NeuroCRISPR: A Weight-Space Programming System via Generalized Schur-Complement Absorption",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.29898",
+      "date": "2026-12-18",
+      "title": "Fair-LoRA: A Unified LoRA Framework for Fairness-Aware Medical Vision-Language Model Fine-Tuning",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.29764",
+      "date": "2026-12-17",
+      "title": "How Many Adapters Does a Mixture-of-Experts Model Need? Shared Expert Adapters for Efficient Tuning and Multi-Tenant Serving",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.29567",
+      "date": "2026-12-17",
+      "title": "TriAD: A Tri-Mode Autoregressive-Diffusion Language Model",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.29333",
+      "date": "2026-12-17",
+      "title": "WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.29121",
+      "date": "2026-12-17",
+      "title": "Beyond Training in Human Activity Recognition: Weight-Space Programming with LLMs",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.29083",
+      "date": "2026-12-17",
+      "title": "Transfer Learning of a Neural Ship Hydrodynamics Surrogate across Vessel Families",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.29075",
+      "date": "2026-12-17",
+      "title": "Robuster SAM: Robustifying Segment Anything through Attack-Conditioned Low-Rank Capacity Allocation",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.28778",
+      "date": "2026-12-17",
+      "title": "Weights Aren not Enough: Weight-Space LoRA Backdoor Detection Measures Training Distribution, Not Backdoors",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.28597",
+      "date": "2026-12-17",
+      "title": "Conceptual Plasticity for Online Domain-Incremental Vision Learning",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.28435",
+      "date": "2026-12-17",
+      "title": "GFM-UIB: Unlearning for Graph Foundation Models via Information Bottleneck",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.28354",
+      "date": "2026-12-17",
+      "title": "Weight-Space Programming of Reusable Neural Representations for Human Activity Recognition",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.28165",
+      "date": "2026-12-17",
+      "title": "View-aware Semi-supervised Multi-task Learning Framework for Fetal Cardiac Ultrasound",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.28163",
+      "date": "2026-12-17",
+      "title": "BehaveFL: Behavior-Aware Safety Aggregation for Federated LoRA Fine-Tuning at the Edge",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.28147",
+      "date": "2026-12-17",
+      "title": "Ungrounded Spans and Unverified Claims: Auditing and Aligning Explain-then-Decide Models for Partial Audio Deepfake Detection",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.27812",
+      "date": "2026-12-17",
+      "title": "How Language Structure Shapes Cross-Lingual Model Merging",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2612.27718",
+      "date": "2026-12-17",
+      "title": "Structured Brain-to-Image Decoding via Manifold Alignment",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.27500",
+      "date": "2026-12-16",
+      "title": "Robust Class-Incremental Learning from Noisy Data",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.27474",
+      "date": "2026-12-16",
+      "title": "Tool Use and Reasoning are Key to Weight Space Programming with Open-Weight LLMs",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.26909",
+      "date": "2026-12-16",
+      "title": "Knowing Is Not Acting: When Better Representations Fail to Improve Robot Control",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.26524",
+      "date": "2026-12-16",
+      "title": "Forget the Flames: Machine Unlearning for Fire Detection",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2612.26457",
+      "date": "2026-12-16",
+      "title": "Hierarchical Semantic Distribution Adaptation for Cross-National Survey Response Prediction",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.26350",
+      "date": "2026-12-16",
+      "title": "LoopFlash: Multi-Token Self-Drafting and History Reuse for Looped Language Models",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.26269",
+      "date": "2026-12-16",
+      "title": "SP-LoRA: Functional Subspace Decomposition for Stable-Plastic LoRA-based Continual Learning",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.26234",
+      "date": "2026-12-16",
+      "title": "Knowledge or Memorisation? Weight-Space Programming on Post-Cutoff Tabular Data",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.26148",
+      "date": "2026-12-16",
+      "title": "CAMERA: Coverage-Aware Multimodal Enterprise Risk Assessment",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.25920",
+      "date": "2026-12-16",
+      "title": "Generative vs. Embedding-Based Emotion Recognition in Dialogue: The Role of Symbolic Multimodal Cues",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.25872",
+      "date": "2026-12-16",
+      "title": "Can Weight-Space Programming Replace GRPO for LLM Post-Training?",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.25735",
+      "date": "2026-12-16",
+      "title": "Resource-Aware Satellite Federated Learning with Compressed Feature Delivery and Storage",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2612.25687",
+      "date": "2026-12-16",
+      "title": "Knowing the Questions before the Exam: Enabling Selective Memory in Linear Attention Layers",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.25108",
+      "date": "2026-12-15",
+      "title": "Oblivion-Resistant Continual Model Merging via Streaming Subspace Tracking",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2612.24711",
+      "date": "2026-12-15",
+      "title": "Navigating Experts, Merging Online: LoRA Retrieval and Fusion for Continual Adaptation in Semantic Segmentation",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2612.24289",
+      "date": "2026-12-15",
+      "title": "Pro3D-Editor++: Proactive View Grounding for 3D Editing by Reframing Video Priors",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2612.24184",
+      "date": "2026-12-15",
+      "title": "What Validation Misses: Evaluating Low-Rank Adaptation of DINOv2 for Aerial Semantic Segmentation",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.23884",
+      "date": "2026-12-15",
+      "title": "Initializing Kolmogorov-Arnold Networks by Weight-Space Programming",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.23851",
+      "date": "2026-12-15",
+      "title": "Multi-Step Data Forging and Sequential Auditing for Machine Unlearning",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2612.23707",
+      "date": "2026-12-15",
+      "title": "Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.23572",
+      "date": "2026-12-15",
+      "title": "UniMS: Unified Bidirectional Modeling of Molecules and Mass Spectra",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.22773",
+      "date": "2026-12-14",
+      "title": "Weight-Space Programming Needs a Standard Library",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.22134",
+      "date": "2026-12-14",
+      "title": "Parameter-Efficient Adaptation of SAM-3 for Renal Tubule Segmentation: Cross-Species Generalization and Instance-Level Comparison with nnU-Net",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.22004",
+      "date": "2026-12-14",
+      "title": "Same Function, Different Edits: Gauge-Invariant Model Editing for SwiGLU Language Models",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2612.21602",
+      "date": "2026-12-14",
+      "title": "Scalable Binary Attribution via Dual-Shell Optimization and Trajectory Readout",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2612.21586",
+      "date": "2026-12-14",
+      "title": "AstraForge: Continual Learning Capability Evolution by Efficient Weight Space Programming",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.21257",
+      "date": "2026-12-14",
+      "title": "InnovatorVL-v2: A Multimodal Large Language Model for Scientific Discovery and Industry",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2612.21097",
+      "date": "2026-12-13",
+      "title": "LiRA-Merge: Online Model Merging for Test-Time Modality Rebalancing in LiDAR-RADAR 3D Detection",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2612.20965",
+      "date": "2026-12-13",
+      "title": "Curriculum-Aligned Formal Program Specification Using a Locally Fine-Tuned Small Language Model: Benchmark Evaluation and Student Perceptions",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.20841",
+      "date": "2026-12-13",
+      "title": "Can Token Backbones Read Fixed Affective Features?",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.20618",
+      "date": "2026-12-13",
+      "title": "OSD-JSCC-P: Progressive Joint Source-Channel Coding with One-Step Diffusion",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.20490",
+      "date": "2026-12-13",
+      "title": "S-SURE: Recovering Multiple Forgotten Samples from Noisy Machine Unlearning",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2612.20373",
+      "date": "2026-12-13",
+      "title": "FaithfulEdit: Faithful, Fast, and Training-free Source-to-Target Image Editing via Schrödinger Bridge Transition",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2612.20369",
+      "date": "2026-12-13",
+      "title": "MSP: From Weight-Space Programming to Model-Space Programming for Zero-Gradient Repair of Foundation Models",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.20225",
+      "date": "2026-12-12",
+      "title": "Deletion Tuning for JEPA World Models: Subtractive Adaptation for Robot Control",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.20129",
+      "date": "2026-12-12",
+      "title": "Sindhi-English Conversational Parallel Corpus for Low-Resource Neural Machine Translation",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.19953",
+      "date": "2026-12-12",
+      "title": "In-Place Weight-Space Surgery for Learned Cardinality Estimators Under Long-Tail Errors and Data Drift",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2612.32406",
+      "date": "2026-12-11",
+      "title": "Adapt or Sparsify? Foundation Models for Imbalanced SAR Ship Classification",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.19412",
+      "date": "2026-12-11",
+      "title": "Consolidating Specialized Drafters for Multi-Domain Speculative Decoding",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2612.19363",
+      "date": "2026-12-11",
+      "title": "Weight-Space Programming for Autonomous Driving: From Benchmarks to a Real Car",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.19030",
+      "date": "2026-12-11",
+      "title": "EigenMark : Robust and Undetectable Image Watermarking",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2612.18687",
+      "date": "2026-12-11",
+      "title": "FluxLoRA: Flux-Limited Dynamical Low-Rank Adaptation under Noisy Pseudo-Labels",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.18451",
+      "date": "2026-12-11",
+      "title": "Config2Weights: Generating LLM Initializations from Architecture Configurations",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.18087",
+      "date": "2026-12-11",
+      "title": "LoRA Rank Allocation from a Searched Mixture of Three Layer Signals Gives No Gain over Uniform Rank: A Controlled Study",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.17876",
+      "date": "2026-12-11",
+      "title": "COLORS: Continual Learning with Consolidated Orthogonal LoRA Subspaces",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.17844",
+      "date": "2026-12-11",
+      "title": "ET$^5$: Efficient Initialization for Linearizing Vision Transformers with Test-Time Training",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.17823",
+      "date": "2026-12-11",
+      "title": "Representing Unseen Tokens by Direct Weight Editing: An LLM-Agent Study on Security-Patch Classifiers",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.17813",
+      "date": "2026-12-11",
+      "title": "Planeswalkers: Grassmannian Learning for Parameter-Efficient Fine-Tuning",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.17806",
+      "date": "2026-12-11",
+      "title": "Sim-to-Real Policy Repair using Weight-Space Programming",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.17785",
+      "date": "2026-12-10",
+      "title": "READ: Evidence-Grounded Memorization Mitigation in Vision-Language Models",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.17593",
+      "date": "2026-12-10",
+      "title": "Transformer-in-Paper and The Next Word Lab: An open hands-on resource for language-model literacy",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.17312",
+      "date": "2026-12-10",
+      "title": "Learning Without Looking Back: Spherical Prototype Routing and Chebyshev Adaptation for Domain-Incremental Learning",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.17230",
+      "date": "2026-12-10",
+      "title": "Weight Space Misfolding",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.17077",
+      "date": "2026-12-10",
+      "title": "L2M-RC: Calibration-Free Language-to-Motion Control under Hardware Variation via Residual Reinforcement Learning",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.16824",
+      "date": "2026-12-10",
+      "title": "When Gradient Agreement Misleads: Cross-Domain Transfer for Parameter-Efficient Adaptation of Grounding DINO",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.16801",
+      "date": "2026-12-10",
+      "title": "Delivering the Right to Be Forgotten under GDPR: The Promise and Limits of Machine Unlearning",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2612.16706",
+      "date": "2026-12-10",
+      "title": "Learn, Then Edit: LLM-Agent Weight-Space Programming for Continual VLA Learning",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.16657",
+      "date": "2026-12-10",
+      "title": "UnWSP: Discovering Concept Unlearning Interventions through Weight-Space Programming",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.16644",
+      "date": "2026-12-10",
+      "title": "Implicit Orthogonal Routing in LoRA Merging",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.16596",
+      "date": "2026-12-10",
+      "title": "CS-LoRA: Gradient-Guided Channel Aggregation and Sparse Output Mapping for Low-Rank Adaptation",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.16564",
+      "date": "2026-12-10",
+      "title": "VeriReconFormer: Primitive-Feature Decoupling with Explicit Topology and Length for B-Rep to CAD Sequence Reconstruction on the VeriBRep Dataset",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2612.16430",
+      "date": "2026-12-10",
+      "title": "Towards Robust Continual Learning with Semantic-Gradient Coherence",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.16385",
+      "date": "2026-12-10",
+      "title": "DriveSurgeon: LLM Agents Repair Autonomous Driving Policies by Weight Space Editing",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.16199",
+      "date": "2026-12-10",
+      "title": "Do Motion Representations Actually Capture Motion?",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.16172",
+      "date": "2026-12-10",
+      "title": "Extending Pretrained Gravitational-Wave Inference to Higher-Dimensional Parameter Spaces",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.16160",
+      "date": "2026-12-10",
+      "title": "Can we intervene in a Deep Learning Weather Prediction Model? --- Opportunities and Perspectives",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.16022",
+      "date": "2026-12-10",
+      "title": "LongCat-AudioDiT2: Unified Post-Training for Autoregressive and Non-Autoregressive Diffusion TTS",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.18595",
+      "date": "2026-12-09",
+      "title": "Poisoned Keys or Erased Weights? Gradient-Free Auditing of LLM Unlearning",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2612.15908",
+      "date": "2026-12-09",
+      "title": "Can Weight-Space Programming Misalign LLMs?",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.15812",
+      "date": "2026-12-09",
+      "title": "Forget Me, Forget Them: Hijacking Unlearning in Multimodal LLMs with Adversarial Images",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2612.15467",
+      "date": "2026-12-09",
+      "title": "MixLoop: Mixed-Depth Serving of Looped Language Models via Model-System Co-Design",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.15369",
+      "date": "2026-12-09",
+      "title": "Learning to Share, Not to Reason: What Recursive Collective Intelligence Teaches LLM Agent Groups",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.15207",
+      "date": "2026-12-09",
+      "title": "Rank Directions Matter: Retaining, Reallocating, and Reactivating LoRA Directions for Continual Learning",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.15189",
+      "date": "2026-12-09",
+      "title": "CoSTA: Conversation State-Aware Routing for Multi-Turn Assistants",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.14947",
+      "date": "2026-12-09",
+      "title": "From Diagnosis to Repair: An Empirical Study of Weight-Space Programming",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.14931",
+      "date": "2026-12-09",
+      "title": "Lock the Start, Soften the Rest: Split-Position Knowledge Distillation for Input-Free Continual Learning",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.14375",
+      "date": "2026-12-09",
+      "title": "$A^2$-R1: Aesthetics Censorship Circumvention via Reinforcement Learning",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2612.14254",
+      "date": "2026-12-09",
+      "title": "Average Forgetting Hides Individual Leaks: Risk-Sensitive Constrained Unlearning for Language Models",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2612.25095",
+      "date": "2026-12-08",
+      "title": "Concession Aversion: Why Skeptical Language Model Personas Reject True Claims",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.13859",
+      "date": "2026-12-08",
+      "title": "A Systematic Study of Dysarthric Speech Recognition across Etiologies and Severity Levels",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.13678",
+      "date": "2026-12-08",
+      "title": "Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.13291",
+      "date": "2026-12-08",
+      "title": "What the Final Model Hides: Identifying the Stability Gap in Machine Unlearning",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2612.13282",
+      "date": "2026-12-08",
+      "title": "Rotate to Merge: Uncovering and Resolving Subspace Conflicts in Model Merging",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2612.13259",
+      "date": "2026-12-08",
+      "title": "Weight Space Reasoning: Reading and Writing Weights of Computer Vision Models",
+      "terms": [
+        "weight space learning"
+      ]
+    },
+    {
+      "id": "2612.13071",
+      "date": "2026-12-08",
+      "title": "Importance-Matrix Control and the Recovery of Unlearned Behavior in llama.cpp",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2612.12945",
+      "date": "2026-12-08",
+      "title": "SORU: Decoupled-Subtraction Unlearning for Text Sequences in Post-Activation Space",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2612.12700",
+      "date": "2026-12-08",
+      "title": "TS-Merging:Temporal Feature-Aware Dynamic Model Merging for Time Series Forecasting",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2612.12682",
+      "date": "2026-12-08",
+      "title": "Adaptive SLM-Based Guardrails via Hybrid Loss LoRA Fine-tuning for Adversarial Robustness",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.12572",
+      "date": "2026-12-08",
+      "title": "From Generalization to Adaptation: Rolling-Origin Subject-Specific Continual Learning for EEG Foundation Models",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.12529",
+      "date": "2026-12-08",
+      "title": "Do Mixture-of-Experts Transformers Repair Routing Errors?",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2612.12461",
+      "date": "2026-12-08",
+      "title": "Variance-Restored Associative Right-Whitening for Continual Low-Rank Adaptation of Large Language Models",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.12436",
+      "date": "2026-12-08",
+      "title": "SRGuard: Step-by-Step Reasoning Guard Against Indirect Prompt Injection in LLM Agents",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.12282",
+      "date": "2026-12-08",
+      "title": "An End-to-End Pipeline for CAE Surrogates: Out-of-Distribution Detection, Uncertainty Quantification and Transfer Learning on SimJEB and DeepJEB",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.11933",
+      "date": "2026-12-07",
+      "title": "NeuralOS: Exact Removal of Weight Programs by Deterministic Replay",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.11651",
+      "date": "2026-12-07",
+      "title": "SindhiLLM: Continued Pretraining, Supervised Fine-Tuning, and Vocabulary Compatibility in Adapting TinyLlama to Sindhi",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.11315",
+      "date": "2026-12-07",
+      "title": "Post-training LLMs could have parameter updates with power-law decayed spectra under Hadamard division",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.11303",
+      "date": "2026-12-07",
+      "title": "Activation Space Learning for Out-of-Distribution Detection",
+      "terms": [
+        "weight space learning"
+      ]
+    },
+    {
+      "id": "2612.11187",
+      "date": "2026-12-07",
+      "title": "Physics-guided mechanistic weight editing: Resolving dynamical mismatches in AI weather models with LLMs",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.10578",
+      "date": "2026-12-07",
+      "title": "Lightweight Structured Chain-of-Thought Learning for Low-Resource Taiwanese Hokkien ASR",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.10537",
+      "date": "2026-12-07",
+      "title": "BioWSP: LLM Agents are Strong Weight-space Programmers for Diverse Biomedical ML Tasks",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.10458",
+      "date": "2026-12-07",
+      "title": "Patch, Don't Retrain: Can LLM Agents Program the Weights of a Complex Robot Policy?",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.10402",
+      "date": "2026-12-07",
+      "title": "PaCoLA: Guiding Low-Rank Adaptation with Paired-Prototype Completion for Visual Recognition with Missing Modalities",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.19138",
+      "date": "2026-12-06",
+      "title": "Same Glass, Different Risk: Scanner Shift Destabilises Foundation-Model Survival Risk Groups",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.09967",
+      "date": "2026-12-06",
+      "title": "Crescent Moon: One-Pass Object Detection from a Small Vision-Language Model",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.09279",
+      "date": "2026-12-06",
+      "title": "Fisher-Weighted Riemannian Model Merging for Orthogonal Finetuning",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2612.08456",
+      "date": "2026-12-05",
+      "title": "Chatting with the Earth: Seismic Data Processing via Multimodal Time-Series Language Models",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.07596",
+      "date": "2026-12-04",
+      "title": "MOST: Model Merging via Orthogonal Space Transformation",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2612.07568",
+      "date": "2026-12-04",
+      "title": "Theory of Adaptation and Retention",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.07010",
+      "date": "2026-12-04",
+      "title": "RV-WSP: Forward-Only Weight Editing for Ten-Class Visual Recognition",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.06650",
+      "date": "2026-12-04",
+      "title": "Calibrated Closed-Form Direct Knowledge Editing in Language Models",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.08165",
+      "date": "2026-12-03",
+      "title": "Can an LLM Write a Medical Classifier's Weights? A Controlled Test of Weight-Space Programming on Pediatric Chest X-rays",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.06649",
+      "date": "2026-12-03",
+      "title": "High-Probability Generalization Analysis of LoRA Training by SGD",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.06638",
+      "date": "2026-12-03",
+      "title": "Too Many Paths to Forget: Adaptive Layer Skipping Defeats Unlearning in Vision-Language Models",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2612.06629",
+      "date": "2026-12-03",
+      "title": "EvoFoundry: Turning Experience into Enterprise Agent Capability",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.06627",
+      "date": "2026-12-03",
+      "title": "Low-Cost Post-Training for Faster Pointing in Generalist VLMs",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.06133",
+      "date": "2026-12-03",
+      "title": "S$^2$Mem: From Sparse Cues to Decision-Relevant Memory in Vision-Language-Action Models",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.05958",
+      "date": "2026-12-03",
+      "title": "Tracing Perceptual Transfer in Vision-Language Models via Model Merging",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2612.05678",
+      "date": "2026-12-03",
+      "title": "SCULPT: Selective Class Unlearning with Layerwise Projection Transformations",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2612.05565",
+      "date": "2026-12-03",
+      "title": "Spectral Components Require Distinct Coefficients in Model Merging",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2612.05306",
+      "date": "2026-12-03",
+      "title": "Frozen Task Modules as Router Views for Rehearsal-Free Class-Incremental Learning",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.05185",
+      "date": "2026-12-03",
+      "title": "CORE: Counterfactual Robust Expert Learning for Backdoor-Resilient Continual Learning",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.05001",
+      "date": "2026-12-03",
+      "title": "Exploiting Symmetry in Low-Rank Decomposition for LoRA Fusion",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.04835",
+      "date": "2026-12-03",
+      "title": "TS-Edit: A Model Editing Framework for Adversarial Defense in Time-Series Foundation Models",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2612.03732",
+      "date": "2026-12-02",
+      "title": "AdaVGGT: Self-Supervised Test-Time Adaptation of VGGT",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.03585",
+      "date": "2026-12-02",
+      "title": "Fine-Tuning Large Models on Smaller GPUs: Does Streaming the Model One Layer at a Time (Layer-Streamed QLoRA) Match Standard QLoRA?",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.03464",
+      "date": "2026-12-02",
+      "title": "Radio2Map: Reading 3D Cities from Sparse Radio Measurements with an Image Editor",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.03299",
+      "date": "2026-12-02",
+      "title": "Merging RLVR-Trained Experts via Policy-Shift-Guided Spectral Alignment",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2612.03160",
+      "date": "2026-12-02",
+      "title": "PRESS-AD: PCA Residuals for Encoder Supervision and Scoring in Few-Shot Industrial Anomaly Detection",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.03035",
+      "date": "2026-12-02",
+      "title": "Can Employers Train AI on Workers' Skills and Physical Traits? Insights from Japanese Law on Managerial Prerogative, Restoration, and Machine Unlearning",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2612.02544",
+      "date": "2026-12-01",
+      "title": "LatentDuet: Streaming Autoregressive Video with Edge Generation and Cloud Corrections",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.02072",
+      "date": "2026-12-01",
+      "title": "CliffStop: How many steps do WAMs need?",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.02055",
+      "date": "2026-12-01",
+      "title": "Looking Back to Forget: Self-Anchored Unlearning Along the Generation Trajectory of Diffusion Language Models",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2612.01552",
+      "date": "2026-12-01",
+      "title": "SF-DST: Adapting Vision-Language Models for Anomaly Detection via Asymmetric Modulation and A-LoRA",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.01533",
+      "date": "2026-12-01",
+      "title": "DualSight: Learning to Disentangle Artifact and Semantic Features for Detection of Diffusion-Generated Images",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.01526",
+      "date": "2026-12-01",
+      "title": "ProLA: Proprioception-Aware Low-Rank Adaptation for Vision-Language-Action Models",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.01347",
+      "date": "2026-12-01",
+      "title": "CoG-Bio:Adapting Vision Foundation Models for Structured Ultrasound Biometry",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.01189",
+      "date": "2026-12-01",
+      "title": "FedReCall: Recalling Client-Specific Directions in Federated LoRA Fine-tuning",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.01168",
+      "date": "2026-12-01",
+      "title": "Neural Engineering with Weight-Space Programming: Efficient Tabular Predictors Built by LLMs",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.01133",
+      "date": "2026-12-01",
+      "title": "AUTOEMBED: Can Coding Agents Train Text Embedding Models?",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.01098",
+      "date": "2026-12-01",
+      "title": "LaVA: Flexible Machine Unlearning through Learnable Vector Arithmetic",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2612.01088",
+      "date": "2026-12-01",
+      "title": "Fine-Tuning GridSFM Efficiently: Low-Rank Adaptation of Neural Surrogates for AC Optimal Power Flow",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.00967",
+      "date": "2026-12-01",
+      "title": "The Slippery Slope: Dose-Controlled Measurement of Reward-Gaming Behavior in a Small Language Model",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.00615",
+      "date": "2026-12-01",
+      "title": "How Scoring Choices Affect Model Comparisons in Cross-Lingual Legal Document Classification",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.08130",
+      "date": "2026-11-30",
+      "title": "LSLoRA: Leakage Suppression SVD-Based Low-Rank Adaptation for Reduced Forgetting",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.02295",
+      "date": "2026-11-30",
+      "title": "SkillVec: Extracting Composable Skills via Weight-Space Editing",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2612.00549",
+      "date": "2026-11-30",
+      "title": "Recovering LoRA Adapter Weights from Log-Probabilities",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.00536",
+      "date": "2026-11-30",
+      "title": "Nonmember-Law Matching for Suppressing Unlearning Signatures",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2612.00534",
+      "date": "2026-11-30",
+      "title": "WADE: Wasserstein Distributional Alignment for Knowledge Erasure in LLMs",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2612.00402",
+      "date": "2026-11-30",
+      "title": "MELT: Multimodal Efficient Layer Trimming without Labels",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.41823",
+      "date": "2026-11-30",
+      "title": "Shrink by the Tail, Cap by the Mean: Per-Crop Dosing for Few-Shot Denoiser Adaptation",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.41732",
+      "date": "2026-11-30",
+      "title": "FLAME: Federated Laplace-Aligned Mixture of Experts for Personalized LLM Fine-Tuning",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.41576",
+      "date": "2026-11-30",
+      "title": "Generative Models are Generalist Multi-Task Dense Predictors",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.41264",
+      "date": "2026-11-30",
+      "title": "Post-training weight repair for simulation-based inference",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.41224",
+      "date": "2026-11-30",
+      "title": "LiT: Towards Efficient Training for Continual Learning Intelligence",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.41213",
+      "date": "2026-11-30",
+      "title": "An Adaptive Physics-Guided Framework for Lithium-Ion Battery Temperature Forecasting",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.40437",
+      "date": "2026-11-30",
+      "title": "PIF-3D: Segmentation-Free Point-Image Fusion for Fine-Grained Text-to-3D Retrieval",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.40421",
+      "date": "2026-11-30",
+      "title": "BiArbiter: Anchored One-Pass Bidirectional Multimodal Scoring for Unified Routing, Verification, and Decision-Making",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.40413",
+      "date": "2026-11-30",
+      "title": "SieveVL: Dual-Granularity Evidence Selection with Calibrated Abstention for Multimodal RAG",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.08126",
+      "date": "2026-11-29",
+      "title": "Natural-Image Stereograms for Feed-Forward 3D Models",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.40111",
+      "date": "2026-11-29",
+      "title": "Where You Backpropagate Matters: Token Hypothesis for Memory-Efficient Fine-Tuning",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.40030",
+      "date": "2026-11-29",
+      "title": "Can LLMs Recover Visual Evidence Lost to Token Compression?",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.39858",
+      "date": "2026-11-29",
+      "title": "Edits Without Abilities: Weight-Space Programming on a Small Vision-Language Model",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.39837",
+      "date": "2026-11-29",
+      "title": "Selecting the Minimizer: Test-Time Depth Completion Beyond the Measured Pixels",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.39725",
+      "date": "2026-11-29",
+      "title": "Continual Differential Privacy versus Retroactivity",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2611.39685",
+      "date": "2026-11-29",
+      "title": "Parameter-Efficient Multi-Task Reinforcement Learning for Vision-Language-Action Models",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.39480",
+      "date": "2026-11-29",
+      "title": "Say It Differently, Move the Same: Trustworthy Motion Generation for Language-Driven Humanoids",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2611.39395",
+      "date": "2026-11-29",
+      "title": "GenVLA: Execution-Conditioned Parameter Generation for Vision-Language-Action Policies",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.39092",
+      "date": "2026-11-28",
+      "title": "OpenVeil: detect, verify and mosaic people in video datasets before release, with an interactive human review tool",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.13763",
+      "date": "2026-11-27",
+      "title": "Can AI Agents Repair Patient World Models?",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.38350",
+      "date": "2026-11-27",
+      "title": "A Useful Weight Repair Can Carry a Second Behaviour in the Same Coordinates",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.37936",
+      "date": "2026-11-27",
+      "title": "Bench the Weights: Can AI Agents Debug Neural Networks?",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.37841",
+      "date": "2026-11-27",
+      "title": "Generalization, Explainability and Limitation of Weight-Space Programming",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.37767",
+      "date": "2026-11-27",
+      "title": "Let Expert Confidence Guide LoRA Merging: Margin-Aware Spectral Adaptation",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2611.37389",
+      "date": "2026-11-27",
+      "title": "PerLIC: Learned Lossless Compression with Small Integer CPU Decoders",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.37351",
+      "date": "2026-11-27",
+      "title": "Adaptable multimodal Key Information Extraction from Screenshots: Combining Vision and Language Information",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.37152",
+      "date": "2026-11-27",
+      "title": "Linearized Face Representations for Open-Set Identity Unlearning",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2611.37101",
+      "date": "2026-11-27",
+      "title": "FedRCA: Rank-Conjugate Adaptation for Heterogeneous-Rank Federated LoRA",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.37057",
+      "date": "2026-11-27",
+      "title": "Pub2FedIE: Public biomedical adapter preparation for efficient federated clinical information extraction with large language models",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.36995",
+      "date": "2026-11-27",
+      "title": "Statistical mechanics of episodic memory in LLMs",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.38097",
+      "date": "2026-11-26",
+      "title": "Steering Out of the Loop: Does Weight-Space Programming Add Reasoning Ability?",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.36676",
+      "date": "2026-11-26",
+      "title": "How Much Weight Can Your LLM Bench? Benchmarking Weight-Space Programming on Open Language Models",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.36481",
+      "date": "2026-11-26",
+      "title": "Collaboration through Diversity and Specialization via Orthogonality for Improved LoRA-based MoE",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.36405",
+      "date": "2026-11-26",
+      "title": "Efficient domain-adaptation of Whisper on resource constrained devices",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.36334",
+      "date": "2026-11-26",
+      "title": "BoschDreams-7V: Controllable Surround-View Video World Model for Long-Horizon Autonomous Driving",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.36255",
+      "date": "2026-11-26",
+      "title": "Investigating the Role of Reasoning Augmentation in Parameter-Efficient Fine-Tuning for Implicit Sentiment Analysis",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.36196",
+      "date": "2026-11-26",
+      "title": "Stiefel-Projected 4D Tucker Fast-Weight Memory: Zero-SVD Cubic-Kernel Linear Attention, Exact Subspace Unlearning and O(1) Multi-Hop Retrieval",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2611.36074",
+      "date": "2026-11-26",
+      "title": "SEARS: Semantic Expert Allocation with Retention-guided Synthesis for Multimodal Continual Instruction Tuning",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.36058",
+      "date": "2026-11-26",
+      "title": "GeoDINO: A Unified Geometry-Aware Framework for Multimodal Remote Sensing Semantic Segmentation Across Domains",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.35882",
+      "date": "2026-11-26",
+      "title": "Beyond Persona Prompting: Latent-Conditioned Language Models as Psychometrically Valid Synthetic Respondents",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.35875",
+      "date": "2026-11-26",
+      "title": "Explaining Without Forgetting: Bridging Off-the-Shelf Detectors with a Multimodal LLM for Explainable Deepfake Detection",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.35640",
+      "date": "2026-11-26",
+      "title": "LoRAccord: Label-Free Model Merging of LoRA Adapters for Vision-Language Models Trained on Data That Cannot Be Shared",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2611.35496",
+      "date": "2026-11-26",
+      "title": "CMCT-G: Cross-Modal Continual Unlearning with Modality and Task-Level Guidance",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2611.35363",
+      "date": "2026-11-26",
+      "title": "Knowledge Graph-Guided Temporal Behavior Interpretation with a Local LLM Agent in Smart Homes",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.35270",
+      "date": "2026-11-25",
+      "title": "How Are Multi-Adapter LLM Serving Systems Evaluated? An Empirical Study of Baselines, Workloads and Artifacts in 62 Multi-LoRA Serving Papers",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.35253",
+      "date": "2026-11-25",
+      "title": "Understanding Sparse Autoencoder Dictionary Size for Unlearning and Mechanistic Interpretability in LLMs",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2611.35082",
+      "date": "2026-11-25",
+      "title": "Task Singular Vectors go Functional: Model Merging in the Data Metric",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2611.34726",
+      "date": "2026-11-25",
+      "title": "Hierarchical Graph Metanetworks",
+      "terms": [
+        "weight space learning"
+      ]
+    },
+    {
+      "id": "2611.34612",
+      "date": "2026-11-25",
+      "title": "Do We Really Need an LLM for Weight-Space Programming? A Unified Forward-Only Optimization Framework and Its Capability Boundaries",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.34561",
+      "date": "2026-11-25",
+      "title": "Compact Vision-Language Navigation in Continuous Environmentsvia On-Policy Training and Route-Bearing Output",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.34206",
+      "date": "2026-11-25",
+      "title": "Text-Conditioned Low-Rank Adaptation of Time-Series Foundation Models for Multimodal Forecasting",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.34036",
+      "date": "2026-11-25",
+      "title": "Few-Shot Adaptation of Vision-Language Models via Agentic Model Editing",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2611.33998",
+      "date": "2026-11-25",
+      "title": "The Reference Matters: Displacement Probing for Weight-Space Learning",
+      "terms": [
+        "weight space learning"
+      ]
+    },
+    {
+      "id": "2611.33990",
+      "date": "2026-11-25",
+      "title": "geo-eval-harness: An Evaluation Harness for Geospatial Foundation Models",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.33973",
+      "date": "2026-11-25",
+      "title": "Kolpona: An Agentic Framework with Gradient-Free Neuron Programming for RTL Generation",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.33972",
+      "date": "2026-11-25",
+      "title": "Fine-Tuning Without Gradients? Closed-Form, LLM-Written Classifiers on a Frozen Encoder",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.33896",
+      "date": "2026-11-25",
+      "title": "Looped Models are Fast Multi-Token Predictors",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.33831",
+      "date": "2026-11-25",
+      "title": "Teaching a Multilingual Translation Model Regional Varieties: Castilian and Latin American Spanish, Asturian, Aragonese and Aranese with MADLAD-400-3B-MT",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.33353",
+      "date": "2026-11-24",
+      "title": "The Marauder's Map: Bézier Manifolds Reveal Hidden Surfaces for Model Merging and Ensembling",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2611.33315",
+      "date": "2026-11-24",
+      "title": "Large-scale Model Merging via Recovery-aware Task Weighting",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2611.33308",
+      "date": "2026-11-24",
+      "title": "Change Partners at Every Layer: Balanced Random Regrouping for Model Merging",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2611.33236",
+      "date": "2026-11-24",
+      "title": "KiRA: Kronecker Input-Gated Rank Adaptation for Parameter-Efficient Fine-Tuning of Pretrained Models",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.33031",
+      "date": "2026-11-24",
+      "title": "Can a Frontier LLM Repair a Quantized Network by Tool-Free Weight-Space Programming?",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.33011",
+      "date": "2026-11-24",
+      "title": "MESSI: Multi-Expert Soccer Skill Integration for Physics-Based Character Control",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.32632",
+      "date": "2026-11-24",
+      "title": "HazeFlux: Few-Step Generative Priors for Real-World Image Dehazing",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.31715",
+      "date": "2026-11-24",
+      "title": "Weight-Space Programming for Targeted Repair of Robot Foundation Models",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.31233",
+      "date": "2026-11-23",
+      "title": "TowerBridge: Bridging the Dual-Encoder Modality Gap via Weight-Space Programming",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.31117",
+      "date": "2026-11-23",
+      "title": "Self-Upgrading Embodied Agents",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.30825",
+      "date": "2026-11-23",
+      "title": "Doc-to-LoRA Analysis: Query Conditioning, Wrong Facts, and Distractor Interference",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.30667",
+      "date": "2026-11-23",
+      "title": "LLM-Guided Compositional Continual Learning for Robot Manipulation with Gated Low-Rank Experts",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.30592",
+      "date": "2026-11-23",
+      "title": "HOSE: Hierarchical Orthogonal Subspace Erasure for Concept Unlearning in Diffusion Models",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2611.30165",
+      "date": "2026-11-23",
+      "title": "Multimodal View Training: Learning More Through Different Modalities",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2611.30083",
+      "date": "2026-11-23",
+      "title": "MotionServe: Efficient Multi-Robot Serving by Exploiting Robot Execution Slack",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.29882",
+      "date": "2026-11-23",
+      "title": "Reparameterizing Your Object Detectors for Weight Space Programming",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.38002",
+      "date": "2026-11-22",
+      "title": "Detecting Missing Expected Events in Temporal Grounding with Opposite-Action Videos",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2611.29455",
+      "date": "2026-11-22",
+      "title": "PAWP-TTS: Phoneme-Aware Weight Programming for Compact Bilingual English-Nepali Speech Synthesis",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.29286",
+      "date": "2026-11-22",
+      "title": "LLM-Based Assistant for Dog Care Guidance",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.29285",
+      "date": "2026-11-22",
+      "title": "Compared to What? Calibrating Machine-Unlearning Diagnostics with Present, Absent and Suppressed Anchors",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2611.28855",
+      "date": "2026-11-21",
+      "title": "Dynamic Model Merging with Multi-Layer Aggregated Routing Evidence",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2611.28833",
+      "date": "2026-11-21",
+      "title": "Self-WSP: Can Language Models Improve Themselves Through Weight-Space Programming?",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.28781",
+      "date": "2026-11-21",
+      "title": "Where Does Weight-Space Programming Help in Repairing Vision Models?",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.28650",
+      "date": "2026-11-21",
+      "title": "Unlearning Model Identity: Ablating LoRA Weights from Question-Based Identity Tuning",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.28489",
+      "date": "2026-11-21",
+      "title": "Open Vision Banana: An Open Framework for Unified Visual Perception through Generation in RGB Space",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.28314",
+      "date": "2026-11-20",
+      "title": "INSEP: Refusal-Direction Inseparability as a Defense Against Abliteration",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.28308",
+      "date": "2026-11-20",
+      "title": "Probing Invisible Actuation Shifts for Test-time Calibration of Visuomotor Policies",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.27920",
+      "date": "2026-11-20",
+      "title": "Autonomous Parameter Surgery: How LLMs Implant Selective Backdoors into Language Models",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.27823",
+      "date": "2026-11-20",
+      "title": "Mixture of Latent Recursions for Low-Rank Adaptation",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.27652",
+      "date": "2026-11-20",
+      "title": "Auditing Post-Training Unlearning in Diffusion Language Models using Sparse Autoencoders",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2611.27550",
+      "date": "2026-11-20",
+      "title": "Altair-Nidhogg: Which Model-Merging Theories Hold for a One-Pass Decision Encoder? Soups, Task Arithmetic, TIES and DARE Against Joint Training and Prediction Ensembling",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2611.27543",
+      "date": "2026-11-20",
+      "title": "On the Limits of Observability for Evaluating Coverage in Machine Unlearning",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2611.27445",
+      "date": "2026-11-20",
+      "title": "Structurally Different, Functionally Persistent: Capability Regions Under Model Optimization",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2611.27425",
+      "date": "2026-11-20",
+      "title": "TrojanMaxxing: One-shotting VLM Backdoors with Weight-Space Programming",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.27377",
+      "date": "2026-11-20",
+      "title": "HR-Merge: Model Merging with Headroom-Weighted Residual Refinement",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2611.27369",
+      "date": "2026-11-20",
+      "title": "AMARIS: Merging Generalist and Specialist LLMs via Adaptive Subspace Inheritance",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2611.27208",
+      "date": "2026-11-20",
+      "title": "Parameter-Efficient Adaptation of Qwen3-VL for Handwritten Mathematical Expression Recognition",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.27201",
+      "date": "2026-11-20",
+      "title": "Backbone-Specific LoRA Geometry: Orthogonality, Superposition, and Provenance",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.27148",
+      "date": "2026-11-20",
+      "title": "Structure Over Scale: Rethinking Adaptation for Reinforcement Learning with Verifiable Rewards",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.27089",
+      "date": "2026-11-20",
+      "title": "Writing Weights or Training Them? Spatial Reasoning through Weight-Space Programming and Low-Rank Adaptation",
+      "terms": [
+        "weight-space programming",
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.27079",
+      "date": "2026-11-20",
+      "title": "Weight-space programming and mechanistic interpretability for model editing in particle physics",
+      "terms": [
+        "weight-space programming",
+        "model editing"
+      ]
+    },
+    {
+      "id": "2611.26931",
+      "date": "2026-11-20",
+      "title": "Improving the Optimisation Landscape for Particle Mixtures",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.28135",
+      "date": "2026-11-19",
+      "title": "Beyond Output Suppression: Mitigating Privacy Risks in LVLMs via Visual Intrinsic Privacy Erasure",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2611.26853",
+      "date": "2026-11-19",
+      "title": "LoCo-WAM: Test-Time Training as Long Context for World-Action Models",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.26841",
+      "date": "2026-11-19",
+      "title": "Weight-Space Programming Writes In-Context Learning and Matches Fine-Tuning in Language Models",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.26833",
+      "date": "2026-11-19",
+      "title": "Rethinking Full-Weight LoRA with Domain and Task Adapter Scaling for Question Answering over Portuguese Well Drilling Reports",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.26805",
+      "date": "2026-11-19",
+      "title": "LEAN: Library-Based Adaptation for Asynchronous, Federated Fine-Tuning",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.26408",
+      "date": "2026-11-19",
+      "title": "Training Vision Models for LLM-Driven Weight-Space Programming",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.25930",
+      "date": "2026-11-19",
+      "title": "Why Flat Drafts Stay Flat: Region-Mean Latents Govern Texture in Flow-Based Image Generation",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.25861",
+      "date": "2026-11-19",
+      "title": "Decoupled Knowledge Retrieval and Compact Memory Enable Reliable Lifelong Model Editing",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2611.25613",
+      "date": "2026-11-19",
+      "title": "Can an LLM Repair a Language Model in Weight Space Without Gradient Training?",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.25575",
+      "date": "2026-11-19",
+      "title": "Trajectory-Calibrated Merging of Embodied Policies",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2611.25476",
+      "date": "2026-11-19",
+      "title": "WeightCode: Installing New Capabilities into Neural Networks via Weight-Space Programming",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.25000",
+      "date": "2026-11-18",
+      "title": "Watch Where You Linearize: Predicting and Correcting Model-Merging Interference",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2611.24443",
+      "date": "2026-11-18",
+      "title": "NativeSeg: Native Vision Language Segmentation of 3D Computed Tomography via Spatial Visual Tokens and Verified Local Zoom",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.24330",
+      "date": "2026-11-18",
+      "title": "Can Weight-Space Programming Alter Learned Ethical Priorities?",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.24205",
+      "date": "2026-11-18",
+      "title": "Learning with Unlearning: Synaptic Role Partitioning for Simultaneous Continual Learning and Machine Unlearning",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2611.24049",
+      "date": "2026-11-18",
+      "title": "A Hybrid RAG Framework for Deceptive Review Detection: Integrating RoBERTa-LoRA, FAISS-Based Retrieval, and LLM Reasoning",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.23742",
+      "date": "2026-11-18",
+      "title": "Same Rank, Different Needs: Rethinking LoRA Redistribution in Federated Learning",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.23676",
+      "date": "2026-11-18",
+      "title": "Finetuning VLAs for Dexterous Manipulation: The Right Checkpoint Is All You Need",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.28097",
+      "date": "2026-11-17",
+      "title": "ORDO: Fine-Grained Motion Understanding in Video LLMs via Order-Dependent Supervision",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.23615",
+      "date": "2026-11-17",
+      "title": "Weight Space Programming for Vision Language Model Repair",
+      "terms": [
+        "weight-space programming",
+        "model editing"
+      ]
+    },
+    {
+      "id": "2611.23454",
+      "date": "2026-11-17",
+      "title": "LusoClin: A Synthetic Clinical Note Dataset for Medical Information Retrieval in European Portuguese",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.23205",
+      "date": "2026-11-17",
+      "title": "Fine-Tuning Gemma 4 Edge Models for MATLAB Signal-Processing Code with SFT and QLoRA on a Laptop iGPU",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.23158",
+      "date": "2026-11-17",
+      "title": "MoE--LoRA Methods for Multilingual Adaptation: A Systematic Empirical Study",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.22896",
+      "date": "2026-11-17",
+      "title": "Impact of Pretraining Length, Model Size, and Annotation Budget on Downstream Clinical Tasks of Foundation Models in Radiotherapy",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.22334",
+      "date": "2026-11-17",
+      "title": "BQ-LoRA: Binary-Quantized Low-Rank Adapters as Implicit Regularizers for Parameter-Efficient Fine-Tuning",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.22307",
+      "date": "2026-11-17",
+      "title": "Learning to Edit IFC Building Models: Verifiable Checkers as the Training Signal for Dependency-Aware Editing Agents",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2611.22273",
+      "date": "2026-11-17",
+      "title": "SARVIA: Fast-Adapting the Strong SAR Foundation Models That Are Already in Your MLLMs",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.22228",
+      "date": "2026-11-17",
+      "title": "What Does Weight-Space Programming Add to Diffusion Editing? Program Construction versus Score-Guided Refinement",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.22055",
+      "date": "2026-11-17",
+      "title": "Weight-Space Programming Doesn't Need Transformers",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.22013",
+      "date": "2026-11-17",
+      "title": "Weight-Space Programming for Materials Science",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.21958",
+      "date": "2026-11-16",
+      "title": "Weight-space programming for tractor guidance controller: large language models natively write neural network weights that steer a real tractor",
+      "terms": [
+        "weight-space programming",
+        "model editing"
+      ]
+    },
+    {
+      "id": "2611.21885",
+      "date": "2026-11-16",
+      "title": "Language Models Can Rewrite Their Own Weights",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2611.21702",
+      "date": "2026-11-16",
+      "title": "Watermark Evidence under Open-Weight LLM Modification: Exact Bounds for Low-Rank Output Watermarks",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2611.21449",
+      "date": "2026-11-16",
+      "title": "Replicating and Extending Weight-Space Programming: Frontier LLMs Compile Programs into Weights and Read Input Layers",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.21432",
+      "date": "2026-11-16",
+      "title": "Just sort it! A note on the LP behind rank-one anti-loop edits",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.21310",
+      "date": "2026-11-16",
+      "title": "Can AI Mature a Model's Geometry? Training-Free Weight Baking in LLMs",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2611.20953",
+      "date": "2026-11-16",
+      "title": "Same Fix, Different Weights: Replicating Weight-Space Programming with Claude",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.20759",
+      "date": "2026-11-16",
+      "title": "Instant Weight-Space Consolidation for Long-Term Memory in LLMs",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.20566",
+      "date": "2026-11-16",
+      "title": "Weight-Space Programming Changes How an LLM Uses Python for Computational Biology",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.20562",
+      "date": "2026-11-16",
+      "title": "One-Shot Calibration via Model Editing",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2611.20174",
+      "date": "2026-11-15",
+      "title": "Weights & Caches: LLMs Can Program Tabular Foundation Models",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.19578",
+      "date": "2026-11-14",
+      "title": "EndoComparer: Comparative Surgical Video Question Answering with Pseudo-Siamese Visual Adaptation and Perceive-then-Compare Reasoning",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.19292",
+      "date": "2026-11-14",
+      "title": "Zero-Shot Weight-Space Programming for Prediction and Classification of Target Variables in Structured Datasets",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.19213",
+      "date": "2026-11-14",
+      "title": "Incremental Learning of Vision-Language Models via Task Subspace Projection and Dynamic LoRA",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.19105",
+      "date": "2026-11-14",
+      "title": "Can Agentic LLMs Write Task-Based Parallel Code? A Study of OpenMP Tasking, HPX, StarPU and TTG",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2611.18553",
+      "date": "2026-11-13",
+      "title": "WeightBench: Evaluating Language Models as Weight-Space Programmers",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.18114",
+      "date": "2026-11-13",
+      "title": "Interpretable weight-space programming builds transparent transformers and brain encoding models",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.17728",
+      "date": "2026-11-13",
+      "title": "A Spectral Framework for Universal Proxy Regularization in Model Merging",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2611.18775",
+      "date": "2026-11-12",
+      "title": "Quantum-inspired orthogonal adapters for certifiably robust medical image classification",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.17395",
+      "date": "2026-11-12",
+      "title": "Can LLMs Write Backdoors? An Empirical Security Study of Weight-Space Programming",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.17191",
+      "date": "2026-11-12",
+      "title": "Maximizing Capacity Utilization of LoRA Adapters for Mitigating the Learning-Forgetting Trade-off",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.17103",
+      "date": "2026-11-12",
+      "title": "Joint Null-Space Projection for Data-Free Model Merging",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2611.17077",
+      "date": "2026-11-12",
+      "title": "SALT: State-Aligned Low-Rank Transfer for Single-Temporal Cross-Dataset Structural Localization in Remote Sensing",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.17072",
+      "date": "2026-11-12",
+      "title": "Reasoning Supervision and Capability Retention in LoRA Domain Adaptation",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.16981",
+      "date": "2026-11-12",
+      "title": "Compiling Known Rules into Compact Neural Agents: Weight-Space Programming on Unseen Games",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.16925",
+      "date": "2026-11-12",
+      "title": "Report of the 8th LSVOS Challenge: Mobile Unified Multimodal Understanding",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.16856",
+      "date": "2026-11-12",
+      "title": "Sustainable Federated Fine-Tuning with LoRA: Environmental Impact and Performance Footprint",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.16803",
+      "date": "2026-11-12",
+      "title": "Detection Is Not Early Warning: Evaluating Token-Level Alarms on Language Model Failures",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.16744",
+      "date": "2026-11-12",
+      "title": "Scale-Induced Semantic Shift in Visual Prompt Injection Against VLMs and Web Agents",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.16534",
+      "date": "2026-11-12",
+      "title": "Context-Predictive Low-Rank Adaptation for Face Presentation Attack Detection",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.16460",
+      "date": "2026-11-12",
+      "title": "Fine-Tuned Small Language Model for Synthetic Clinical Data Generation and Predictive Healthcare Analytics",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.16359",
+      "date": "2026-11-12",
+      "title": "IsharaBART: An efficient BART-Based Framework for Low-Resource Bangla Sign Language Translation",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.16260",
+      "date": "2026-11-12",
+      "title": "Low Language Transfer Speech-to-Text",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.15925",
+      "date": "2026-11-11",
+      "title": "ShadowBench: Exposing Lexical Anchoring and the Illusion of Forgetting in Large Language Models",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2611.15013",
+      "date": "2026-11-11",
+      "title": "Protecting Sensitive Knowledge Under LLM Unlearning: The Proxy Threat and a Superposition-Aware Defense",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2611.14978",
+      "date": "2026-11-11",
+      "title": "Hijacking a Trusted LLM in Real-World Quantized Deployments Only Requires a Disguised Adapter",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.14838",
+      "date": "2026-11-10",
+      "title": "Sophon: A Procedural Diagnostic for Spatial Reasoning in Vision-Language Models",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.14821",
+      "date": "2026-11-10",
+      "title": "From Classification to Generation: Vision-Language Models for Roman Imperial Coin Description",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.14397",
+      "date": "2026-11-10",
+      "title": "A Margin Perspective on LoRA: Robustness to Catastrophic Forgetting and Adapter Merging (MaLoRA)",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.14307",
+      "date": "2026-11-10",
+      "title": "TaoMate-R1: Temporal Role Specialization for Streaming Multi-Reference Video Generation",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.14210",
+      "date": "2026-11-10",
+      "title": "Tree-Ising: Repairing Language Models with Bit-Level Ising Edits",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.13845",
+      "date": "2026-11-10",
+      "title": "Alania-2: Turkish text-to-speech with instant and fine-tuned voice cloning",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.13758",
+      "date": "2026-11-10",
+      "title": "Mixed Signals: Weight-Space Programming for EEG and ECG",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.13453",
+      "date": "2026-11-10",
+      "title": "Camera3R: Feed-Forward 3D Reconstruction from Heterogeneous Camera Models",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2612.02470",
+      "date": "2026-11-09",
+      "title": "Initial Controlled Studies of Weight Space Programming in Biological Foundation Models",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.13331",
+      "date": "2026-11-09",
+      "title": "Stochastic Projections and Rank-Aware Learning Rates for Federated LoRA",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.13016",
+      "date": "2026-11-09",
+      "title": "Permutation-Based Pre-trained Model Merging via Reciprocal Orthogonality",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2611.12807",
+      "date": "2026-11-09",
+      "title": "Suppression Is Not Erasure: Mechanistic Analysis and Reactivation Boundaries of Subspace Projection for LoRA Backdoor Defense",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.12066",
+      "date": "2026-11-09",
+      "title": "Weight-Space Programming for Medical Imaging: Do We Still Need Training Data?",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.11906",
+      "date": "2026-11-09",
+      "title": "RBA: A Read-out Basis Adapter for Parameter-Efficient Interactive OCTA Vessel Segmentation with SEEM",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.11902",
+      "date": "2026-11-09",
+      "title": "Spectral Unlearning: Transformer Structure-Preserving Updates for Language Models",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2611.11761",
+      "date": "2026-11-09",
+      "title": "BridgeKV: Large-Model Prefill and Small-Model Decoding for LLM Inference via KV Cache Translation",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.18718",
+      "date": "2026-11-08",
+      "title": "Editable Video Context: Mid-Context KV-Cache Reuse for Context-Managing Video LLMs",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2611.11604",
+      "date": "2026-11-08",
+      "title": "Weight-Space Programming of Policies and Their Verification via Model Checking",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.11537",
+      "date": "2026-11-08",
+      "title": "Weight-Space Programming of Variational Quantum Circuits: Large Language Models Write Quantum Circuit Parameters Without an Optimizer",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.11433",
+      "date": "2026-11-08",
+      "title": "Unlearning at Speed: Rapid Activation Dampening for Efficient Machine Unlearning in Real-World Face Recognition",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2611.11327",
+      "date": "2026-11-08",
+      "title": "DIY Customized Speech Recognition for a Person with Speech Disabilities",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.11318",
+      "date": "2026-11-08",
+      "title": "PROLA: Principal-Orthogonal Low-rank Adaptation for Predictive Spatiotemporal Weather Downscaling",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.11177",
+      "date": "2026-11-08",
+      "title": "When Are Nearby Experts Composable? Cross-Task Model Merging in Neural Thickets",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2611.12961",
+      "date": "2026-11-07",
+      "title": "RBLA+: Efficient Rank-Specific LoRA Adapter Extraction for Federated Fine-Tuning with Heterogeneous Clients",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.12954",
+      "date": "2026-11-07",
+      "title": "Physics2Weight: Direct Neural Network Architecture and Weight Generation from Physical Laws Using Large Language Models",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.10881",
+      "date": "2026-11-07",
+      "title": "Robust and Efficient Continual Model Merging via Global Singular Subspace Separation and Restoration",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2611.10800",
+      "date": "2026-11-07",
+      "title": "Enhancing Mathematical Reasoning in Turkish Large Language Models with Search-Based Inference and Model Merging",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2611.10720",
+      "date": "2026-11-07",
+      "title": "Locating and Repairing Domain Shift in VLM Trajectory Planning",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.10455",
+      "date": "2026-11-07",
+      "title": "Bayesian Low-Rank Posteriors for Scalable Membership Inference",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.10450",
+      "date": "2026-11-07",
+      "title": "The Truth Beneath the Tokens: Prompt-Space Recovery of Knowledge Edits in Language Models",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2611.10405",
+      "date": "2026-11-07",
+      "title": "Yuanbao-Reranker: Document-Grounded Synthesis and Preference Distillation for Text Reranking",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2611.10397",
+      "date": "2026-11-07",
+      "title": "Regularization Amplifies Subliminal Learning",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.10248",
+      "date": "2026-11-06",
+      "title": "FedLoVA: Value-Only Aggregation for Federated LoRA Fine-Tuning of Large Language Models",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.10123",
+      "date": "2026-11-06",
+      "title": "All Quiet on the Neural Front: Language Models Do Not Report Injected Pain States",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.09652",
+      "date": "2026-11-06",
+      "title": "Breaking the Privacy Promise: Gradient Inversion Attacks on Federated Low-Rank Adapted Vision Transformers",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.09634",
+      "date": "2026-11-06",
+      "title": "Steerable Multi-Objective Group-Relative Preference Optimization with Jointly Trained Low-Rank Adapters",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.09559",
+      "date": "2026-11-06",
+      "title": "Can a Language Model Write the Weights? An Empirical Study of LLM-Written Scoring Networks for Column Generation and MILP Branching, with a Bus-Driver Scheduling Application",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.09454",
+      "date": "2026-11-06",
+      "title": "From LoRA to Language: Recovering Skill Documents from Adapters",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.09382",
+      "date": "2026-11-06",
+      "title": "Exploring Weight-Space Programming: Capabilities, Generalization, and Limitations",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.09376",
+      "date": "2026-11-06",
+      "title": "Can LLMs Debug Robots by Editing Their Weights?",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.09358",
+      "date": "2026-11-06",
+      "title": "GTCRN-SS: Lightweight Causal Speech Separation with Residual Allocation and Reconstruction Refinement",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.09271",
+      "date": "2026-11-06",
+      "title": "Zero-Shot Weight-Space Programming Across a Difficulty-Graded Ladder of Two-Player Games",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.08897",
+      "date": "2026-11-06",
+      "title": "Segmenting Geometric Textures of 3D Meshes",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2612.07194",
+      "date": "2026-11-05",
+      "title": "Extinguishing the Sparks of Weight-Space Programming: What Frontier LLMs Actually Do When They Read and Edit Neural Network Weights",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.08651",
+      "date": "2026-11-05",
+      "title": "Turkish Multimodal Video Fact-Checking: A New Dataset and a Comparison of Zero-Shot Agentic and Fine-Tuned Systems",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.08414",
+      "date": "2026-11-05",
+      "title": "Spectral and Subspace Dynamics of LoRA in Supervised Fine-Tuning and Reinforcement Learning",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.08070",
+      "date": "2026-11-05",
+      "title": "Can an LLM Actually Reason and Program about Neural Network's Weights or is it just memorization on steroids? Exploring \"Weight-Space Programming\"",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.07892",
+      "date": "2026-11-05",
+      "title": "DISCERN: Distributional Synthetic Replay for Retain-Free Incremental Machine Unlearning",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2611.07755",
+      "date": "2026-11-05",
+      "title": "Automated Video-to-QA Pipeline: End-to-End Question Generation and Verification Using Large Language Models",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.07610",
+      "date": "2026-11-05",
+      "title": "Embedding-Space Fingerprinting of LoRA Fine-Tunes: Recovering the Training-Data Domain from the Model Artifact Alone",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.07598",
+      "date": "2026-11-05",
+      "title": "Align Before Aggregation: Basis-Consistent Federated LoRA under Heterogeneous Ranks",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.07319",
+      "date": "2026-11-05",
+      "title": "WeightLoop: Weight-Space Programming with Experimental Feedback",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2612.30720",
+      "date": "2026-11-04",
+      "title": "Linear Token Unlearning: A Zero-Dependency Framework for Multimodal LLM Unlearning",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2612.02468",
+      "date": "2026-11-04",
+      "title": "Swarlekha: Resource-Constrained Adaptation of Chatterbox for Nepali Text-to-Speech and Zero-Shot Voice Cloning",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.07103",
+      "date": "2026-11-04",
+      "title": "A Night at the LLM Zoo: Data Conditioned Flow Matching for Generating Pretrained LLM Weights",
+      "terms": [
+        "weight space learning"
+      ]
+    },
+    {
+      "id": "2611.06783",
+      "date": "2026-11-04",
+      "title": "FedFiOT: Fisher-Weighted Optimal Transport for Model Merging in One-Shot and Few-Round Federated Learning",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2611.06681",
+      "date": "2026-11-04",
+      "title": "Do unlearning algorithms learn the right features?",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2611.06598",
+      "date": "2026-11-04",
+      "title": "The Behavioral Rate of Fine-Tuning: Compression as a Measure of Useful Information",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.06519",
+      "date": "2026-11-04",
+      "title": "IDSISA: Influence-Distilled Sharded Training for Efficient Machine Unlearning",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2611.06486",
+      "date": "2026-11-04",
+      "title": "Model Merging Does Not Require Uniform LoRA Ranks",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2611.06437",
+      "date": "2026-11-04",
+      "title": "OSD-JSCC: Neural Joint Source-Channel Coding with One-Step Diffusion",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.06238",
+      "date": "2026-11-04",
+      "title": "Zuse: A Decision Model for European Languages",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.06169",
+      "date": "2026-11-04",
+      "title": "CARE-FL: Federated Fine-Tuning of Multimodal LLMs in Resource-Constrained Edge Networks",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.06168",
+      "date": "2026-11-04",
+      "title": "Reasoning-Aware Cross-Modal Association Unlearning in Multimodal Large Reasoning Models",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2611.05866",
+      "date": "2026-11-04",
+      "title": "Auditable Unlearning for LLMs",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2611.05811",
+      "date": "2026-11-04",
+      "title": "ReTailor: A Residual Feature Tailoring Framework for Real-Time Cross-Sensor Pansharpening Adaptation",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.18690",
+      "date": "2026-11-03",
+      "title": "Perceptual Weight Space Programming for Diffusion Super-Resolution",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.05592",
+      "date": "2026-11-03",
+      "title": "Distinguishing Initial-Condition and Model Error Using Machine-Learning Weather Models",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.05544",
+      "date": "2026-11-03",
+      "title": "A Unified Framework for Training-Dataset Aggregation and Exact Machine Unlearning via Gibbs Probability Measures",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2611.05447",
+      "date": "2026-11-03",
+      "title": "The PAU Survey: Self-supervised image denoising for flux-preserving photometry",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.05341",
+      "date": "2026-11-03",
+      "title": "Weight-space programming for auditing clinical decision networks",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.04931",
+      "date": "2026-11-03",
+      "title": "Modulating Merging Strengths via Joint Loss Estimation for LoRA-based Continual Learning",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.04501",
+      "date": "2026-11-03",
+      "title": "Sample-Grained Approximate Unlearning with Provable Per-Sample Bounds",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2611.04462",
+      "date": "2026-11-03",
+      "title": "SaMA: Morpho Adaptation via Asymmetric Expansion of Kronecker Product",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.04434",
+      "date": "2026-11-03",
+      "title": "Sketchpad: certified exact arithmetic with a small vision-language model",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.04368",
+      "date": "2026-11-03",
+      "title": "RAFT: Reasoning-Aligned Fine-Tuning Improves Robustness of VLA Post-Training",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.04311",
+      "date": "2026-11-03",
+      "title": "Bilateral Protection for Private LoRA Inference with Intel TDX",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.04268",
+      "date": "2026-11-03",
+      "title": "Weight-Space Programming for Improving Image-Restoration Diffusion Models: Technical Conjectures and a Recursive Improvement Loop",
+      "terms": [
+        "weight-space programming"
+      ]
+    },
+    {
+      "id": "2611.04239",
+      "date": "2026-11-03",
+      "title": "LIRA: A More Interpretable Dynamic Loss-Informed Rank Allocation for Low-Rank Adaptation",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.04108",
+      "date": "2026-11-03",
+      "title": "Separating Common and Unique Directions for Model Merging",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2611.03955",
+      "date": "2026-11-02",
+      "title": "Forget What Comes Next: LLM Unlearning via Statistical Independence",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2611.03899",
+      "date": "2026-11-02",
+      "title": "EpiLoRA: Fusing Many LoRA Adapters into Low-Precision GEMMs for Serving and RL",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.03834",
+      "date": "2026-11-02",
+      "title": "Low-Rank Hierarchical Merging for Efficient Long-to-Short Reasoning",
+      "terms": [
+        "model merging"
+      ]
+    },
+    {
+      "id": "2611.03574",
+      "date": "2026-11-02",
+      "title": "BISECT: Bilevel Spectral Decomposition for Low-Rank Continual Learning",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.03445",
+      "date": "2026-11-02",
+      "title": "Error Accumulation in Second-Order Sequential Machine Unlearning",
+      "terms": [
+        "machine unlearning"
+      ]
+    },
+    {
+      "id": "2611.03339",
+      "date": "2026-11-02",
+      "title": "ArabGeoText: Tool-Augmented Vision-Language Models for Arabic Geospatial Text Spotting",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.03244",
+      "date": "2026-11-02",
+      "title": "Forecasting How RLHF Responds to Reward-Model Edits Before Training",
+      "terms": [
+        "model editing"
+      ]
+    },
+    {
+      "id": "2611.03015",
+      "date": "2026-11-02",
+      "title": "Comparative study of global pooling for pre-departure ship fuel consumption prediction: Advantages over per-ship and adaptation-based approaches",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.02964",
+      "date": "2026-11-02",
+      "title": "One Image Is Enough: Self-Generated Supervision for Personalizing Human Video Diffusion at Test Time",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.02769",
+      "date": "2026-11-02",
+      "title": "Unlocking the Potential of Vision Foundation Models for Multi-Task Dense Prediction via Mixture of Task Adapters",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    },
+    {
+      "id": "2611.02756",
+      "date": "2026-11-02",
+      "title": "DINOFAS: Bonafide-Centric Representation Learning for Face Anti-Spoofing",
+      "terms": [
+        "low-rank adaptation"
+      ]
+    }
+  ]
+}
