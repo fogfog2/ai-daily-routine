@@ -3048,7 +3048,7 @@
               "cost": 42.26
             },
             {
-              "score": 24.0,
+              "score": 24,
               "cost": 17.18
             },
             {
@@ -3494,7 +3494,7 @@
           "conditions": "미시도와 파싱 실패를 포함해 18개 중 각각 9·10·0개다. 목표 오류를 없애고 4,520개 상태에서 새 오류가 없어야 한다. 비용은 진단과 조건부 편집의 합이다.",
           "values": [
             {
-              "score": 50.0,
+              "score": 50,
               "cost": 0.143657
             },
             {
@@ -3502,7 +3502,7 @@
               "cost": 0.06617
             },
             {
-              "score": 0.0,
+              "score": 0,
               "cost": 0.074738
             }
           ]
@@ -3514,7 +3514,7 @@
           "conditions": "같은 저장 응답에서 JSON과 인덱스 표기를 정리해 다시 판정했다. 각각 9·10·7개이며 추가 호출은 없다. 정답 행동을 복원해도 원래 가중치와 같다고 볼 수는 없다.",
           "values": [
             {
-              "score": 50.0,
+              "score": 50,
               "cost": 0.143657
             },
             {
@@ -4194,6 +4194,449 @@
         }
       ],
       "code": "https://github.com/IoTUniurb/weight_space_programming/tree/14e79b942f668d49f4bbe9724df6ed26dc71220c"
+    },
+    {
+      "id": "independent-aa-claude-5-6-v51-low-2026-12-21",
+      "date": "2026-12-21",
+      "observed": "2026-12-24",
+      "title": "Claude 5.6 출시 이후 AA Intelligence v5.1 · low",
+      "publisher": "Artificial Analysis",
+      "kind": "independent",
+      "source": "https://artificialanalysis.ai/models/comparisons/claude-sonnet-5-6-vs-claude-opus-5-6",
+      "methodology": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "comparison_source": "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-claude-opus-5-6",
+      "conditions": "12월 21일 출시 기사 이후 24일 현행 비교표 관측. AA 독립 모델 API 평가(v5.1), 동일 이름 effort는 예산 같음을 뜻하지 않음. Claude는 Default Fallback. Neon은 https://artificialanalysis.ai/models/comparisons/gemini-4-neon-vs-claude-fable-5-2에서 확인; max 미공개(null). USD는 지수 가중 작업당 비용, 구독료 아님.",
+      "models": [
+        "Claude Opus 5.6",
+        "Claude Sonnet 5.6",
+        "GPT-6.3 Astra",
+        "Claude Fable 5.2",
+        "Gemini 4 Neon"
+      ],
+      "metrics": [
+        {
+          "name": "AA Intelligence Index v5.1",
+          "unit": "점",
+          "values": [
+            {
+              "score": 59,
+              "cost": 1.44
+            },
+            {
+              "score": 46,
+              "cost": 0.56
+            },
+            {
+              "score": 39,
+              "cost": 0.41
+            },
+            {
+              "score": 51,
+              "cost": 3.74
+            },
+            {
+              "score": 39,
+              "cost": 1.02
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "independent-aa-claude-5-6-v51-medium-2026-12-21",
+      "date": "2026-12-21",
+      "observed": "2026-12-24",
+      "title": "Claude 5.6 출시 이후 AA Intelligence v5.1 · medium",
+      "publisher": "Artificial Analysis",
+      "kind": "independent",
+      "source": "https://artificialanalysis.ai/models/comparisons/claude-sonnet-5-6-vs-claude-opus-5-6",
+      "methodology": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "comparison_source": "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-claude-opus-5-6",
+      "conditions": "12월 21일 출시 기사 이후 24일 현행 비교표 관측. AA 독립 모델 API 평가(v5.1), 동일 이름 effort는 예산 같음을 뜻하지 않음. Claude는 Default Fallback. Neon은 https://artificialanalysis.ai/models/comparisons/gemini-4-neon-vs-claude-fable-5-2에서 확인; max 미공개(null). USD는 지수 가중 작업당 비용, 구독료 아님.",
+      "models": [
+        "Claude Opus 5.6",
+        "Claude Sonnet 5.6",
+        "GPT-6.3 Astra",
+        "Claude Fable 5.2",
+        "Gemini 4 Neon"
+      ],
+      "metrics": [
+        {
+          "name": "AA Intelligence Index v5.1",
+          "unit": "점",
+          "values": [
+            {
+              "score": 59,
+              "cost": 1.62
+            },
+            {
+              "score": 49,
+              "cost": 0.74
+            },
+            {
+              "score": 54,
+              "cost": 1.2
+            },
+            {
+              "score": 54,
+              "cost": 4.57
+            },
+            {
+              "score": 51,
+              "cost": 2.18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "independent-aa-claude-5-6-v51-high-2026-12-21",
+      "date": "2026-12-21",
+      "observed": "2026-12-24",
+      "title": "Claude 5.6 출시 이후 AA Intelligence v5.1 · high",
+      "publisher": "Artificial Analysis",
+      "kind": "independent",
+      "source": "https://artificialanalysis.ai/models/comparisons/claude-sonnet-5-6-vs-claude-opus-5-6",
+      "methodology": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "comparison_source": "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-claude-opus-5-6",
+      "conditions": "12월 21일 출시 기사 이후 24일 현행 비교표 관측. AA 독립 모델 API 평가(v5.1), 동일 이름 effort는 예산 같음을 뜻하지 않음. Claude는 Default Fallback. Neon은 https://artificialanalysis.ai/models/comparisons/gemini-4-neon-vs-claude-fable-5-2에서 확인; max 미공개(null). USD는 지수 가중 작업당 비용, 구독료 아님.",
+      "models": [
+        "Claude Opus 5.6",
+        "Claude Sonnet 5.6",
+        "GPT-6.3 Astra",
+        "Claude Fable 5.2",
+        "Gemini 4 Neon"
+      ],
+      "metrics": [
+        {
+          "name": "AA Intelligence Index v5.1",
+          "unit": "점",
+          "values": [
+            {
+              "score": 61,
+              "cost": 2.2
+            },
+            {
+              "score": 54,
+              "cost": 1.42
+            },
+            {
+              "score": 58,
+              "cost": 2.39
+            },
+            {
+              "score": 58,
+              "cost": 11
+            },
+            {
+              "score": 57,
+              "cost": 4.36
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "independent-aa-claude-5-6-v51-xhigh-2026-12-21",
+      "date": "2026-12-21",
+      "observed": "2026-12-24",
+      "title": "Claude 5.6 출시 이후 AA Intelligence v5.1 · xhigh",
+      "publisher": "Artificial Analysis",
+      "kind": "independent",
+      "source": "https://artificialanalysis.ai/models/comparisons/claude-sonnet-5-6-vs-claude-opus-5-6",
+      "methodology": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "comparison_source": "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-claude-opus-5-6",
+      "conditions": "12월 21일 출시 기사 이후 24일 현행 비교표 관측. AA 독립 모델 API 평가(v5.1), 동일 이름 effort는 예산 같음을 뜻하지 않음. Claude는 Default Fallback. Neon은 https://artificialanalysis.ai/models/comparisons/gemini-4-neon-vs-claude-fable-5-2에서 확인; max 미공개(null). USD는 지수 가중 작업당 비용, 구독료 아님.",
+      "models": [
+        "Claude Opus 5.6",
+        "Claude Sonnet 5.6",
+        "GPT-6.3 Astra",
+        "Claude Fable 5.2",
+        "Gemini 4 Neon"
+      ],
+      "metrics": [
+        {
+          "name": "AA Intelligence Index v5.1",
+          "unit": "점",
+          "values": [
+            {
+              "score": 62,
+              "cost": 3.48
+            },
+            {
+              "score": 57,
+              "cost": 2.84
+            },
+            {
+              "score": 59,
+              "cost": 3.38
+            },
+            {
+              "score": 59,
+              "cost": 18.22
+            },
+            {
+              "score": 59,
+              "cost": 7.54
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "independent-aa-claude-5-6-v51-max-2026-12-21",
+      "date": "2026-12-21",
+      "observed": "2026-12-24",
+      "title": "Claude 5.6 출시 이후 AA Intelligence v5.1 · max",
+      "publisher": "Artificial Analysis",
+      "kind": "independent",
+      "source": "https://artificialanalysis.ai/models/comparisons/claude-sonnet-5-6-vs-claude-opus-5-6",
+      "methodology": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "comparison_source": "https://artificialanalysis.ai/models/comparisons/gpt-6-3-astra-vs-claude-opus-5-6",
+      "conditions": "12월 21일 출시 기사 이후 24일 현행 비교표 관측. AA 독립 모델 API 평가(v5.1), 동일 이름 effort는 예산 같음을 뜻하지 않음. Claude는 Default Fallback. Neon은 https://artificialanalysis.ai/models/comparisons/gemini-4-neon-vs-claude-fable-5-2에서 확인; max 미공개(null). USD는 지수 가중 작업당 비용, 구독료 아님.",
+      "models": [
+        "Claude Opus 5.6",
+        "Claude Sonnet 5.6",
+        "GPT-6.3 Astra",
+        "Claude Fable 5.2",
+        "Gemini 4 Neon"
+      ],
+      "metrics": [
+        {
+          "name": "AA Intelligence Index v5.1",
+          "unit": "점",
+          "values": [
+            {
+              "score": 65,
+              "cost": 11.54
+            },
+            {
+              "score": 59,
+              "cost": 7.96
+            },
+            {
+              "score": 61,
+              "cost": 8.71
+            },
+            {
+              "score": 62,
+              "cost": 32.67
+            },
+            {
+              "score": null,
+              "cost": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "official-anthropic-claude-5-6-2026-12-21",
+      "date": "2026-12-21",
+      "observed": "2026-12-24",
+      "title": "Claude Opus 5.6·Sonnet 5.6 공식 발표",
+      "publisher": "Anthropic",
+      "kind": "official",
+      "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "conditions": "공급사 발표 표. 달리 표시되지 않은 값은 각 모델의 최고 effort로, 동일 effort 및 동일 하네스를 가정하지 않는다. FrontierCode는 공식 Main이며 AA와 별도. 작업당 가격 미공개.",
+      "models": [
+        "Claude Opus 5.6",
+        "Claude Sonnet 5.6",
+        "GPT-6.3 Astra",
+        "Gemini 4 Neon",
+        "Gemini Helium"
+      ],
+      "metrics": [
+        {
+          "name": "Terminal-Bench 4.1",
+          "unit": "%",
+          "values": [
+            {
+              "score": 73,
+              "cost": null
+            },
+            {
+              "score": 67.9,
+              "cost": null
+            },
+            {
+              "score": 67.3,
+              "cost": null
+            },
+            {
+              "score": 65.2,
+              "cost": null
+            },
+            {
+              "score": 60,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "Terminal-Bench-Science 0.1",
+          "unit": "%",
+          "values": [
+            {
+              "score": 79.3,
+              "cost": null
+            },
+            {
+              "score": 74.9,
+              "cost": null
+            },
+            {
+              "score": 78.9,
+              "cost": null
+            },
+            {
+              "score": 70.5,
+              "cost": null
+            },
+            {
+              "score": 61,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "FrontierCode 2.0 Main",
+          "unit": "%",
+          "values": [
+            {
+              "score": 57.6,
+              "cost": null
+            },
+            {
+              "score": 52.1,
+              "cost": null
+            },
+            {
+              "score": 44.1,
+              "cost": null
+            },
+            {
+              "score": 46.2,
+              "cost": null
+            },
+            {
+              "score": 37,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "AA Intelligence Index v5.1",
+          "unit": "점",
+          "values": [
+            {
+              "score": 65,
+              "cost": null
+            },
+            {
+              "score": 59,
+              "cost": null
+            },
+            {
+              "score": 61,
+              "cost": null
+            },
+            {
+              "score": 59,
+              "cost": null
+            },
+            {
+              "score": 55,
+              "cost": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "independent-kimi-k32-flash-aa-2026-12-21",
+      "date": "2026-12-21",
+      "observed": "2026-12-24",
+      "title": "Kimi K3.2 Flash · AA Intelligence v5.1",
+      "publisher": "Artificial Analysis",
+      "kind": "independent",
+      "source": "https://artificialanalysis.ai/articles/kimi-k3-2-flash",
+      "methodology": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "conditions": "AA 12월 21일 원문 평가, K3.2 Flash 및 K3.1 Pro·MiniMax M4·DeepSeek Flash의 max 비교. 작업당 USD는 미확인, null. 가중치·라이선스 아직 미공개.",
+      "models": [
+        "Kimi K3.2 Flash (max)",
+        "Kimi K3.1 Pro (max)",
+        "MiniMax M4 (max)",
+        "DeepSeek V4.1 Flash 1214 (max)"
+      ],
+      "metrics": [
+        {
+          "name": "AA Intelligence Index v5.1",
+          "unit": "점",
+          "values": [
+            {
+              "score": 43,
+              "cost": null
+            },
+            {
+              "score": 43,
+              "cost": null
+            },
+            {
+              "score": 43,
+              "cost": null
+            },
+            {
+              "score": 38,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "FrontierPhysics",
+          "unit": "%",
+          "values": [
+            {
+              "score": 10,
+              "cost": null
+            },
+            {
+              "score": 5,
+              "cost": null
+            },
+            {
+              "score": null,
+              "cost": null
+            },
+            {
+              "score": null,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "FrontierCode-AA 2.0",
+          "unit": "%",
+          "values": [
+            {
+              "score": 30,
+              "cost": null
+            },
+            {
+              "score": 25,
+              "cost": null
+            },
+            {
+              "score": null,
+              "cost": null
+            },
+            {
+              "score": null,
+              "cost": null
+            }
+          ]
+        }
+      ]
     }
   ]
 }
