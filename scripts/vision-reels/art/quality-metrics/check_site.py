@@ -137,10 +137,16 @@ def test(offline):
                     urlopen(urljoin(url + "/docs/", path), timeout=60) as download,
                     (OUT / path.split("/")[-1]).open("rb") as expected,
                 ):
+                    if path.endswith((".vtt", ".txt")):
+                        # Git may check text out as CRLF on Windows and serve it as LF.
+                        assert download.read().replace(
+                            b"\r\n", b"\n"
+                        ) == expected.read().replace(b"\r\n", b"\n"), path
+                        continue
                     assert (
                         hashlib.file_digest(download, "sha256").digest()
                         == hashlib.file_digest(expected, "sha256").digest()
-                    )
+                    ), path
             assert not errors, errors
             print("passed", width)
             page.close()

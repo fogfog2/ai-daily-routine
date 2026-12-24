@@ -13,7 +13,7 @@ from scenes import (
     H,
 )
 from graphics import *
-import math, sys, subprocess, shutil
+import math, sys, subprocess
 from imageio_ffmpeg import get_ffmpeg_exe
 import av
 import soundfile as sf
@@ -163,7 +163,9 @@ def mux():
         check=True,
     )
     for name in ("ko.vtt", "script.txt"):
-        shutil.copyfile(WORK / name, OUT / name)
+        (OUT / name).write_text(
+            (WORK / name).read_text(encoding="utf8"), encoding="utf8", newline="\n"
+        )
 
 
 if __name__ == "__main__":
