@@ -159,6 +159,10 @@ SENSOR_SERIES = {item["episode"]: item for items in CANDIDATES.values() for item
                  if item["kind"] == "lesson" and item.get("episode") in range(58, 68)}
 
 
+THERMAL_SERIES = {item["episode"]: item for items in CANDIDATES.values() for item in items
+                  if item["kind"] == "lesson" and item.get("episode") in range(68, 71)}
+
+
 def validate_media(pages):
     """Check both local media and tracked MP4s omitted by a sparse checkout."""
     media = pages / "media/vision"
@@ -214,9 +218,13 @@ def candidate_panel(item):
     if number in SENSOR_SERIES:
         links += '<a href="../videos.html?series=58-67">58–67편 모아보기</a>'
         links += '<a href="#experiment">웹 실험</a><a href="#downloads">실험 자료</a>'
+    if number in THERMAL_SERIES:
+        links += '<a href="../videos.html?series=68-70">68–70편 모아보기</a>'
+        links += '<a href="#experiment">웹 실험</a><a href="#downloads">실험 자료</a>'
     if item.get("sourceUrl"):
         links += f'<a href="{escape(item["sourceUrl"], quote=True)}">참고 자료</a>'
-    series = SENSOR_SERIES if number in SENSOR_SERIES else LESSON_SERIES
+    series = next((group for group in (LESSON_SERIES, SENSOR_SERIES, THERMAL_SERIES)
+                   if number in group), {})
     if number in series:
         if next_lesson := series.get(number + 1):
             next_url = escape(next_lesson["document"]) + ".html#" + candidate_anchor(next_lesson)
@@ -251,6 +259,8 @@ def gallery_html():
             caption = f"{number}편 · {caption}"
         if number in LESSON_SERIES:
             series = ' data-series="34-55"'
+        elif number in THERMAL_SERIES:
+            series = ' data-series="68-70"'
         elif number in SENSOR_SERIES:
             series = ' data-series="58-67"'
         return f'''<article class="video-card" data-kind="{kind}"{series}{"" if kind == "lesson" else " hidden"}><a class="video-thumb" href="{link}" tabindex="-1" aria-hidden="true">{thumb}</a>

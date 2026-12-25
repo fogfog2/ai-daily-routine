@@ -89,3 +89,18 @@ class VisionReelsTest(unittest.TestCase):
                 self.assertIn(candidate_anchor(item), article)
                 self.assertIn(f"{key}/ko.vtt", article)
                 self.assertIn(f"{key}/script.txt", article)
+
+    def test_thermal_series(self):
+        from vision_reels import THERMAL_SERIES
+        self.assertEqual(sorted(THERMAL_SERIES), [68, 69, 70])
+        gallery = gallery_html()
+        self.assertEqual(gallery.count('data-series="68-70"'), 3)
+        self.assertIn('<option value="68-70">', gallery)
+        for n, item in THERMAL_SERIES.items():
+            page = insert(ARTICLE, item["document"])
+            for target in ['../videos.html?series=68-70', '#experiment', '#downloads']:
+                self.assertIn(f'href="{target}"', page)
+            if n < 70:
+                self.assertIn(candidate_anchor(THERMAL_SERIES[n + 1]), page)
+            else:
+                self.assertNotIn("다음 편 ·", page)

@@ -1,0 +1,32 @@
+{
+  "68": {
+    "slug": "graph-neural-networks", "module":"gnn", "folder":"gnn-thermal", "topic":"그래프 신경망", "tag":"GRAPH NEURAL NETWORKS",
+    "title":"이웃 센서의 값을 섞으면 잡음만 사라질까?",
+    "method":"9×9 가상 센서판에서 이웃 평균의 비중을 학습하고, 같은 연산을 32회까지 반복해 열점의 변화를 비교했습니다. Supertonic 3 한국어 F2 해설입니다.",
+    "paper":"Hamilton 외 · Inductive Representation Learning on Large Graphs (2017)",
+    "url":"https://arxiv.org/abs/1706.02216",
+    "code":"https://github.com/williamleif/GraphSAGE/blob/master/graphsage/aggregators.py",
+    "ref":"GraphSAGE · MeanAggregator",
+    "color":"#61E9C9"
+  },
+  "69": {
+    "slug": "autoencoders-vae", "module":"vae", "folder":"vae-thermal", "topic":"변분 오토인코더", "tag":"VARIATIONAL AUTOENCODER",
+    "title":"온도 81개를 숫자 둘로 줄여도 열점이 보일까?",
+    "method":"열점 하나로 학습한 2차원 VAE에 두 열점을 입력하고, 평균 지도와 복원 오차를 비교했습니다. Supertonic 3 한국어 F2 해설입니다.",
+    "paper":"Kingma · Welling · Auto-Encoding Variational Bayes (2014)",
+    "url":"https://arxiv.org/abs/1312.6114",
+    "code":"https://github.com/pytorch/examples/blob/main/vae/main.py",
+    "ref":"PyTorch 공식 예제 · VAE",
+    "color":"#C7ADFF"
+  },
+  "70": {
+    "slug":"diffusion-models", "module":"diffusion","folder":"ddpm-thermal", "topic":"확산 모델", "tag":"DENOISING DIFFUSION",
+    "title":"잡음에서 열점을 그릴 때 단계 번호가 왜 필요할까?",
+    "method":"25가지 온도 지도를 학습한 소형 DDPM에서 같은 난수로 단계 번호만 뒤집어 64단계 생성을 비교했습니다. Supertonic 3 한국어 F2 해설입니다.",
+    "paper":"Ho 외 · Denoising Diffusion Probabilistic Models (2020)",
+    "url":"https://arxiv.org/abs/2006.11239",
+    "code":"https://github.com/hojonathanho/diffusion/blob/master/diffusion_tf/diffusion_utils_2.py",
+    "ref":"DDPM · 저자 구현",
+    "color":"#72D6FF"
+  }
+}

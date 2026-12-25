@@ -500,5 +500,44 @@
     "preview": true,
     "transcript": true,
     "sourceUrl": "https://www.cns.nyu.edu/~lcv/ssim/"
+  },
+  {
+    "kind": "lesson",
+    "episode": 68,
+    "document": "graph-neural-networks",
+    "topic": "그래프 신경망",
+    "title": "이웃 센서의 값을 섞으면 잡음만 사라질까?",
+    "file": "gnn-thermal/overview.mp4",
+    "duration": "1분 43초",
+    "method": "9×9 가상 센서판에서 이웃 평균의 비중을 학습하고, 같은 연산을 32회까지 반복해 열점의 변화를 비교했습니다. Supertonic 3 한국어 F2 해설입니다.",
+    "preview": true,
+    "transcript": true,
+    "sourceUrl": "https://arxiv.org/abs/1706.02216"
+  },
+  {
+    "kind": "lesson",
+    "episode": 69,
+    "document": "autoencoders-vae",
+    "topic": "변분 오토인코더",
+    "title": "온도 81개를 숫자 둘로 줄여도 열점이 보일까?",
+    "file": "vae-thermal/overview.mp4",
+    "duration": "1분 46초",
+    "method": "열점 하나로 학습한 2차원 VAE에 두 열점을 입력하고, 평균 지도와 복원 오차를 비교했습니다. Supertonic 3 한국어 F2 해설입니다.",
+    "preview": true,
+    "transcript": true,
+    "sourceUrl": "https://arxiv.org/abs/1312.6114"
+  },
+  {
+    "kind": "lesson",
+    "episode": 70,
+    "document": "diffusion-models",
+    "topic": "확산 모델",
+    "title": "잡음에서 열점을 그릴 때 단계 번호가 왜 필요할까?",
+    "file": "ddpm-thermal/overview.mp4",
+    "duration": "1분 48초",
+    "method": "25가지 온도 지도를 학습한 소형 DDPM에서 같은 난수로 단계 번호만 뒤집어 64단계 생성을 비교했습니다. Supertonic 3 한국어 F2 해설입니다.",
+    "preview": true,
+    "transcript": true,
+    "sourceUrl": "https://arxiv.org/abs/2006.11239"
   }
 ]

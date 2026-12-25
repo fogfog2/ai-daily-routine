@@ -1,0 +1,73 @@
+<section id="experiment" class="thermal">
+  <style>
+    .thermal{scroll-margin-top:4rem;word-break:keep-all}
+    .thermal .th-stage{margin:1.2rem 0;padding:clamp(.8rem,3vw,1.7rem);background:#0a1424;color:#f7faff;border-radius:.6rem}
+    .thermal .th-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%;text-align:center;font-weight:700}
+    .thermal canvas{width:100%;height:auto;display:block;margin:.55rem auto 0;max-width:290px}
+    .thermal .th-scale{display:flex;align-items:center;justify-content:center;gap:.6rem;font-size:.85rem;margin:.8rem 0 1.2rem;color:#d7e5ff}
+    .thermal .th-scale i{display:block;height:.65rem;width:42%;background:linear-gradient(to right,#203967,#3853a1,#7156bb,#ad499d,#e64f6f,#ff7d4d,#ffc555,#ffed8c)}
+    .thermal .th-stage label{display:flex;justify-content:space-between;align-items:center;font-size:1rem;font-weight:700}
+    .thermal input{display:block;width:100%;margin:.3rem 0;accent-color:#70edcf;cursor:pointer;min-height:2.6rem}
+    .thermal output{color:#80efd2;font-weight:bold}
+    .thermal .th-result{font-size:1rem;line-height:1.7;min-height:3.5em;color:#e3efff;font-variant-numeric:tabular-nums}
+    .thermal .th-legend{font-size:.87rem;color:#b2c5de;border-top:1px solid #42516b;padding-top:.75rem;margin-top:.6rem}
+    .thermal details{border-bottom:1px solid var(--rule);padding:.8rem 0}
+    .thermal summary{cursor:pointer;font-weight:700}
+    .thermal .th-files{display:flex;gap:.65rem;flex-wrap:wrap}
+    .thermal .th-files a{display:block;padding:.5rem .75rem;font-size:.9rem;border:1px solid var(--rule-strong);border-radius:.3rem}
+    .thermal #downloads{scroll-margin-top:4rem}
+  </style>
+  <h2><span class="n">실험 @@NUMBER@@</span>@@QUESTION@@</h2>
+  <p>@@HOW@@</p>
+  <div class="th-stage">
+    <div class="th-pair">
+      <div>@@LEFT@@<canvas width="450" height="450" role="img" aria-label="@@LEFT@@ 온도 지도"></canvas></div>
+      <div>@@RIGHT@@<canvas width="450" height="450" role="img" aria-label="@@RIGHT@@ 온도 지도"></canvas></div>
+    </div>
+    <div class="th-scale">≤ 20°C <i></i> ≥ 40°C</div>
+    <label for="th-range">@@TITLE@@<output id="th-out" for="th-range"></output></label>
+    <input id="th-range" type="range" min="0" max="@@MAX@@" value="@@START@@" step="1">
+    <div class="th-result" role="status"></div>
+    <div class="th-legend">9 × 9 가상 센서판의 첫 사례다. 오차는 256장 전체에서 구했다. 온도 눈금을 벗어난 값은 그림에서만 양 끝 색으로 표시한다.</div>
+    <noscript>슬라이더를 사용하려면 자바스크립트를 켜세요. 아래 도판에서도 결과를 비교할 수 있습니다.</noscript>
+  </div>
+  @@SUMMARY@@
+  <h3 id="downloads">본편과 실험 자료</h3>
+  <div class="th-files">@@DOWNLOADS@@</div>
+  <p>원 논문 <a href="@@URL@@">@@PAPER@@</a> · 구현 참고 <a href="@@CODE@@">@@REF@@</a></p>
+  <p>직접 만든 축소 실험이다. 열점에서 멀어지면 온도가 가우스 함수에 따라 낮아지도록 했다. 실제 장비에서 측정한 값이나 논문의 성능 수치와 구분해 읽어야 한다.</p>
+  <script>
+  (function(){
+    const d=@@DATA@@;
+    const root=document.querySelector('.thermal');
+    const slider=root.querySelector('#th-range');
+    const canvases=root.querySelectorAll('canvas');
+    function paint(canvas,field) {
+      const ctx=canvas.getContext('2d');
+      ctx.fillStyle='#0a1424';
+      ctx.fillRect(0,0,450,450);
+      field.forEach((v,i)=>{
+        const rgb=d.colors[Math.min(255,Math.max(0,Math.round(v*255)))];
+        ctx.fillStyle='rgb('+rgb.join(',')+')';
+        ctx.fillRect(50*(i%9)+1,50*Math.floor(i/9)+1,48,48);
+      });
+    }
+    function update() {
+      const j=Number(slider.value);
+      const state=d.n===69?(j+1)+'개':j+'회';
+      root.querySelector('output').value=state;
+      slider.setAttribute('aria-valuetext',state);
+      paint(canvases[0],d.left[d.n===68?0:j]);
+      paint(canvases[1],d.right[j]);
+      let msg;
+      if(d.n===68) msg='전체 RMSE '+d.scores[j].toFixed(2)+'°C · 최고 온도 평균 '+d.peaks[j].toFixed(1)+'°C (기준 '+d.ref.toFixed(1)+'°C)';
+      if(d.n===69) msg='전체 RMSE · 평균 지도 '+d.baseline[j].toFixed(2)+'°C / VAE 복원 '+d.scores[j].toFixed(2)+'°C';
+      if(d.n===70) msg=j===64?'최종 평균 최근접 오차 · 정상 '+d.scores[0].toFixed(2)+'°C / 반전 '+d.scores[1].toFixed(2)+'°C':
+        '다음 단계 입력 · 정상 '+(64-j)+' / 반전 '+(j+1)+' · 중간 잡음도 온도 눈금으로 환산했다.';
+      root.querySelector('.th-result').textContent=msg;
+    }
+    slider.addEventListener('input',update);
+    update();
+  })();
+  </script>
+</section>

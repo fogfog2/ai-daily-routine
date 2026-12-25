@@ -2,6 +2,7 @@
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from build import write
+from thermal_lab import thermal_section
 
 LIGHT = dict(paper="#f0f1ef", panel="#e6e8e4", ink="#161a15", **{
     "ink-soft": "#4f574c", "ink-faint": "#7e8779", "rule": "#d1d5cd",
@@ -252,7 +253,7 @@ write(
         ("약점", "흐릿함 · 사후 붕괴"),
         ("현재 용도", "확산 모델의 압축기"),
     ],
-    body=BODY,
+    body=thermal_section(69) + BODY,
     reading=READING,
     light=LIGHT,
     dark=DARK,
