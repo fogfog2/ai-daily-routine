@@ -1,0 +1,30 @@
+[
+  {
+    "condition": "0°",
+    "value": "0.00",
+    "detail": "최고 상관  1.000",
+    "file": "example-0.jpg",
+    "point": "표시한 점의 오차 0.00 px  ·  성공"
+  },
+  {
+    "condition": "10°",
+    "value": "0.95",
+    "detail": "최고 상관  0.800",
+    "file": "example-1.jpg",
+    "point": "표시한 점의 오차 0.95 px  ·  성공"
+  },
+  {
+    "condition": "25°",
+    "value": "0.39",
+    "detail": "최고 상관  0.534",
+    "file": "example-2.jpg",
+    "point": "표시한 점의 오차 0.39 px  ·  성공"
+  },
+  {
+    "condition": "45°",
+    "value": "220.41",
+    "detail": "최고 상관  0.548",
+    "file": "example-3.jpg",
+    "point": "표시한 점의 오차 220.41 px  ·  실패"
+  }
+]

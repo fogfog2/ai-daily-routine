@@ -57,7 +57,8 @@ NOTES = {
         [
             "학습 2,048장   ·   시험 256장",
             "평가점 20,736개   ·   낮을수록 좋음",
-            "시험 RMSE   /   3.01 → 1.65°C",
+            "시험 RMSE   /   갱신 전",
+            "시험 RMSE   /   한 번 갱신",
         ],
         [
             "학습한 비율 고정   ·   반복 횟수만 변경",
@@ -289,7 +290,7 @@ def graph(im, s, k, u, t):
         pair(im, ST[0, sample], ST[1, sample], "잡음 포함", "1회 갱신", 300, 400)
         legend(im, 568)
         txt(im, 490, 673, "전체 점 RMSE  ·  °C", 37, M)
-        bars(im, [("갱신 전", scores[0], M), ("1회", scores[1], TEAL)], 771, u, 4)
+        bars(im, [("갱신 전", scores[0], M), ("1회", scores[1], TEAL)], 771, u, 4, show=max(0,k-1))
     elif s == 5:
         r = round([u, 1 + u * 31, 32][k])
         pair(im, CLEAN, ST[r, 0], "잡음 없는 기준", f"{r}회 갱신", 269, 337)
@@ -309,7 +310,7 @@ def graph(im, s, k, u, t):
             764,
             u,
             40,
-            fmt=".1f",
+            fmt=".1f", show=min(k+1,2),
         )
 
 
@@ -418,6 +419,7 @@ def latent(im, s, k, u, t):
             786,
             u,
             6,
+            show=k if s==4 else (0 if s==5 and k<2 else 2),
         )
 
 
@@ -489,7 +491,7 @@ def diffusion(im, s, k, u, t):
         pair(im, ST[-1, j, 0], bank[ix], "생성 예시", "가장 가까운 기준", 293, 392)
         legend(im, 559)
         txt(im, 490, 665, "256장의 평균 최근접 오차  ·  °C", 37, M)
-        bars(im, [("정상", scores[0], TEAL), ("번호 반전", scores[1], HOT)], 772, u, 7)
+        bars(im, [("정상", scores[0], TEAL), ("번호 반전", scores[1], HOT)], 772, u, 7, show=k)
     else:
         if k == 0:
             txt(im, 490, 68, "가장 가깝게 선택된 기준 위치  ·  장", 40, INK)
@@ -511,7 +513,19 @@ def diffusion(im, s, k, u, t):
 
 def scene(s, k, u, t):
     im = Image.new("RGB", (980, 990), BG)
-    if s == 0:
+    if s == 0 and k == 0:
+        if N == 68:
+            pair(im, CLEAN, ST[0,0], "잡음 없는 기준", "잡음을 더한 입력", 410)
+            hint = "같은 열점   /   주변의 온도 차이"
+        elif N == 69:
+            pair(im, CLEAN, avg, "열점 하나", "학습 지도 평균", 410)
+            hint = "한 장의 위치와 여러 장의 평균"
+        else:
+            pair(im, ST[0,0,0], bank[0], "시작 잡음", "학습 무늬 예시", 410)
+            hint = "같은 온도 범위로 표시한 두 입력"
+        legend(im, 734)
+        txt(im, 490, 895, hint, 41, TEAL)
+    elif s == 0:
         shot(im, k, u)
     else:
         {68: graph, 69: latent, 70: diffusion}[N](im, s, k, u, t)

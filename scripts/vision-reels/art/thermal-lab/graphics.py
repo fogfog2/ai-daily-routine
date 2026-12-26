@@ -244,12 +244,15 @@ def board(im, field, angle, tilt=0.65, center=(490, 422), scale=7.05, links=Fals
     return p
 
 
-def bars(im, rows, y, u, mx, unit="°C", fmt=".2f"):
+def bars(im, rows, y, u, mx, unit="°C", fmt=".2f", show=None):
     for j, (s, v, col) in enumerate(rows):
         yy = y + 105 * j
         txt(im, 36, yy, s, 37, INK, "b", "l", 210)
         box(im, 261, yy - 13, 482, 26, L)
-        box(im, 261, yy - 13, 482 * min(v / mx, 1) * ease(u * 2 + 0.18), 26, col)
+        if show is not None and j >= show:
+            txt(im, 947, yy, "?", 40, M, "mb", "r", 192)
+            continue
+        box(im, 261, yy - 13, 482 * min(v / mx, 1), 26, col)
         txt(im, 947, yy, f"{v:{fmt}}{unit}", 40, col, "mb", "r", 192)
 
 

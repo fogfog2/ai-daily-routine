@@ -46,7 +46,7 @@ def inspect(n):
     ]
     vtt = (OUT / "ko.vtt").read_text("utf-8")
     transcript = (OUT / "script.txt").read_text("utf-8")
-    assert len(cues) == vtt.count(" --> ") == 18
+    assert len(cues) == vtt.count(" --> ") == sum(len(p['lines']) for p in story(n))
     with av.open(str(mp4)) as movie:
         v = movie.streams.video[0]
         a = movie.streams.audio[0]

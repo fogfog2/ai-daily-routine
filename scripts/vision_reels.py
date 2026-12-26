@@ -159,6 +159,9 @@ SENSOR_SERIES = {item["episode"]: item for items in CANDIDATES.values() for item
                  if item["kind"] == "lesson" and item.get("episode") in range(58, 68)}
 
 
+PRODUCE_SERIES = {item["episode"]: item for items in CANDIDATES.values() for item in items
+                  if item["kind"] == "lesson" and item.get("episode") in range(71, 76)}
+
 THERMAL_SERIES = {item["episode"]: item for items in CANDIDATES.values() for item in items
                   if item["kind"] == "lesson" and item.get("episode") in range(68, 71)}
 
@@ -208,8 +211,8 @@ def candidate_panel(item):
     links = '<a href="../videos.html">영상 보관함</a>'
     if item.get("transcript"):
         folder = "../media/vision/" + escape(path.rsplit("/", 1)[0])
-        track = f'<track kind="captions" src="{folder}/ko.vtt" srclang="ko" label="한국어">'
-        links += f'<a href="{folder}/script.txt">시간표와 전체 대본</a>'
+        track = f'<track kind="captions" src="{folder}/ko.vtt{revision}" srclang="ko" label="한국어">'
+        links += f'<a href="{folder}/script.txt{revision}">시간표와 전체 대본</a>'
     number = item.get("episode")
     if number:
         label = f"{number}편 본편 · {item['duration']}"
@@ -218,12 +221,15 @@ def candidate_panel(item):
     if number in SENSOR_SERIES:
         links += '<a href="../videos.html?series=58-67">58–67편 모아보기</a>'
         links += '<a href="#experiment">웹 실험</a><a href="#downloads">실험 자료</a>'
+    if number in PRODUCE_SERIES:
+        links += '<a href="../videos.html?series=71-75">71–75편 모아보기</a>'
+        links += '<a href="#experiment">웹 실험</a><a href="#downloads">실험 자료</a>'
     if number in THERMAL_SERIES:
         links += '<a href="../videos.html?series=68-70">68–70편 모아보기</a>'
         links += '<a href="#experiment">웹 실험</a><a href="#downloads">실험 자료</a>'
     if item.get("sourceUrl"):
         links += f'<a href="{escape(item["sourceUrl"], quote=True)}">참고 자료</a>'
-    series = next((group for group in (LESSON_SERIES, SENSOR_SERIES, THERMAL_SERIES)
+    series = next((group for group in (LESSON_SERIES, SENSOR_SERIES, THERMAL_SERIES, PRODUCE_SERIES)
                    if number in group), {})
     if number in series:
         if next_lesson := series.get(number + 1):
@@ -247,6 +253,14 @@ def candidate_panels(slug):
     return f'<div id="{anchor}">{panels}</div>'
 
 
+def episode_details(episode):
+    """A re-edited lesson keeps its original URL and vote key."""
+    spec = json.loads((STUDIO / f"{episode}.json").read_text("utf-8"))
+    edition = spec.get("edition", {})
+    seconds = edition["seconds"] if edition else sum(s["seconds"] for s in spec["scenes"])
+    return spec, edition, f"{seconds // 60}분 {seconds % 60:02}초"
+
+
 def gallery_html():
     cards = []
 
@@ -259,6 +273,8 @@ def gallery_html():
             caption = f"{number}편 · {caption}"
         if number in LESSON_SERIES:
             series = ' data-series="34-55"'
+        elif number in PRODUCE_SERIES:
+            series = ' data-series="71-75"'
         elif number in THERMAL_SERIES:
             series = ' data-series="68-70"'
         elif number in SENSOR_SERIES:
@@ -276,11 +292,10 @@ def gallery_html():
     cards.extend(candidate_card(item) for item in candidates if item.get("kind") == "lesson")
     for slug, entries in EPISODES.items():
         for index, (episode, topic, *_) in enumerate(entries):
-            spec = json.loads((STUDIO / f"{episode}.json").read_text("utf-8"))
+            spec, edition, duration = episode_details(episode)
             anchor = "video-explainer" if index == 0 else f"video-{episode}"
-            seconds = sum(scene["seconds"] for scene in spec["scenes"])
-            cards.append(card(slug, anchor, topic, spec["title"], ORIGINAL_METHOD, f"{episode}/video.mp4",
-                              f"{episode}/poster.jpg", duration=f"{seconds // 60}분 {seconds % 60:02}초"))
+            cards.append(card(slug, anchor, topic, spec["title"], edition.get("method", ORIGINAL_METHOD),
+                              f"{episode}/video.mp4", f"{episode}/poster.jpg", duration=duration))
     cards.extend(candidate_card(item) for item in candidates if item["kind"] == "lab")
     template = (STUDIO / "candidates/gallery.html").read_text("utf-8")
     return template.replace("<!-- video-cards -->", "\n".join(cards))
@@ -290,9 +305,12 @@ def panel_html(entry, index):
     episode, topic, prompt, options = entry
     anchor = "video-explainer" if index == 0 else f"video-{episode}"
     prefix = "vr" if index == 0 else f"vr-{episode}"
-    spec = json.loads((STUDIO / f"{episode}.json").read_text(encoding="utf-8"))
-    seconds = sum(scene["seconds"] for scene in spec["scenes"])
+    spec, edition, duration = episode_details(episode)
     media = f"../media/vision/{episode}"
+    extra = ""
+    for path, label in edition.get("links", []):
+        url = path if path.startswith("#") else f"{media}/{path}"
+        extra += f'<a href="{escape(url)}">{escape(label)}</a>'
     choices, images = [], []
     for i, (label, explanation) in enumerate(options):
         key = "ab"[i]
@@ -306,12 +324,12 @@ def panel_html(entry, index):
             f"<p>{escape(explanation)}</p></div>"
         )
     return f'''<details class="vision-reel" id="{anchor}">
-  <summary><span>영상 기반 설명 보기</span><small>{topic} · {seconds // 60}분 {seconds % 60:02}초</small></summary>
+  <summary><span>영상 기반 설명 보기</span><small>{topic} · {duration}</small></summary>
   <div class="vr-content">
     <p class="vr-title">{escape(spec["title"])}</p>
-    <p><strong>제작 방식</strong> · {ORIGINAL_METHOD}</p>
+    <p><strong>제작 방식</strong> · {escape(edition.get("method", ORIGINAL_METHOD))}</p>
     <div class="vr-layout">
-      <video controls playsinline preload="none" data-poster="{media}/poster.jpg" width="720" height="1280"
+      <video controls playsinline preload="none" data-poster="{media}/poster.jpg" width="{edition.get('width', 720)}" height="{edition.get('height', 1280)}"
              aria-label="{topic} 한국어 해설 영상" src="{media}/video.mp4">
         <track kind="captions" src="{media}/ko.vtt" srclang="ko" label="한국어">
         <a href="{media}/video.mp4">영상 파일 열기</a>
@@ -323,7 +341,7 @@ def panel_html(entry, index):
     </div>
     {vote_controls(f"{episode}/video.mp4")}
     <div class="vr-links"><a href="../videos.html">영상 보관함에서 내 평가 보기</a>
-      <a href="{media}/script.txt">시간표와 전체 대본</a>
+      <a href="{media}/script.txt">시간표와 전체 대본</a>{extra}
       <a href="{escape(spec["sourceUrl"], quote=True)}">{escape(spec["source"])}</a>
       <a href="{media}/video.mp4" download>MP4 다운로드</a></div>
   </div>

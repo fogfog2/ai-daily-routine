@@ -1,0 +1,30 @@
+[
+  {
+    "condition": "0단계",
+    "value": "0",
+    "detail": "추적 성공   0 / 32",
+    "file": "example-0.jpg",
+    "point": "표시한 점의 오차 33.55 px  ·  실패"
+  },
+  {
+    "condition": "1단계",
+    "value": "10",
+    "detail": "추적 성공   10 / 32",
+    "file": "example-1.jpg",
+    "point": "표시한 점의 오차 33.51 px  ·  실패"
+  },
+  {
+    "condition": "2단계",
+    "value": "16",
+    "detail": "추적 성공   16 / 32",
+    "file": "example-2.jpg",
+    "point": "표시한 점의 오차 33.51 px  ·  실패"
+  },
+  {
+    "condition": "3단계",
+    "value": "29",
+    "detail": "추적 성공   29 / 32",
+    "file": "example-3.jpg",
+    "point": "표시한 점의 오차 0.00 px  ·  성공"
+  }
+]

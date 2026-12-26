@@ -7,7 +7,6 @@ from scenes import (
     OUT,
     FPS,
     frame,
-    opening_frames,
     Image,
     W,
     H,
@@ -22,8 +21,6 @@ from scipy.signal import resample_poly
 
 def encode(s):
     ids = [i for i, q in enumerate(CUES) if q["scene"] == s]
-    if s == 0:
-        assert len(opening_frames()) == 99
     f0 = math.ceil(CUES[ids[0]]["start"] * FPS) if s else 0
     f1 = math.ceil(CUES[ids[-1]]["until"] * FPS)
     idx = ids[0]
@@ -129,7 +126,6 @@ def cover():
 
 
 def mux():
-    assert (WORK / "lens.mp4").is_file()
     parts = []
     for i in range(8):
         with av.open(str(WORK / f"part{i}.mp4")) as chapter:

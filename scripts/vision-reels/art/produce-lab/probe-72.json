@@ -1,0 +1,30 @@
+[
+  {
+    "condition": "σ 0 px",
+    "value": "32",
+    "detail": "반경 3 px 안에 재검출   32 / 32",
+    "file": "example-0.jpg",
+    "point": "표시한 점의 오차 0.00 px  ·  성공"
+  },
+  {
+    "condition": "σ 1 px",
+    "value": "15",
+    "detail": "반경 3 px 안에 재검출   15 / 32",
+    "file": "example-1.jpg",
+    "point": "표시한 점의 오차 0.00 px  ·  성공"
+  },
+  {
+    "condition": "σ 2 px",
+    "value": "4",
+    "detail": "반경 3 px 안에 재검출   4 / 32",
+    "file": "example-2.jpg",
+    "point": "표시한 점의 오차 31.11 px  ·  실패"
+  },
+  {
+    "condition": "σ 4 px",
+    "value": "0",
+    "detail": "반경 3 px 안에 재검출   0 / 32",
+    "file": "example-3.jpg",
+    "point": "표시한 점의 오차 29.00 px  ·  실패"
+  }
+]

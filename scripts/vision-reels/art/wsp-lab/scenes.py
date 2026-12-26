@@ -271,7 +271,7 @@ def scene(s, k, u, t):
             im,
             70,
             792,
-            840 * DATA["base"]["rows"][2]["score"] / 1.6 * (u if not k else 1),
+            840 * DATA["base"]["rows"][2]["score"] / 1.6,
             17,
             TEAL if k < 2 else HOT,
         )
@@ -296,7 +296,14 @@ def scene(s, k, u, t):
             "drift": "B   /   센서 오차 −0.2 mm",
         }[mode]
         txt(im, 490, 98, title, 52, TEAL if s != 5 else GOLD)
-        lattice(im, DATA[mode], ease(u * 3) if k == 0 or (s == 3 and k == 2) else 1)
+        if s == 5 and k == 0:
+            row = DATA["drift"]["rows"][3]
+            txt(im, 490, 304, f"실제 편차    {row['offset']:.1f} mm", 59, INK)
+            txt(im, 490, 450, "↓    −0.2 mm", 48, GOLD)
+            txt(im, 490, 607, f"센서 입력    {row['reading']:.1f} mm", 59, TEAL)
+            txt(im, 490, 844, "기준 1.0 mm   /   세 조명의 판정은?", 42, M)
+            return im
+        lattice(im, DATA[mode], 1)
         if s == 5 and k or s == 4 and k == 1:
             box(im, 549, 342, 114, 428, None, GOLD, 5)
     return im

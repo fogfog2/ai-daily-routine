@@ -11,6 +11,7 @@ from functools import lru_cache
 
 import av
 import numpy as np
+import numpy as np
 from bench import readings, shot
 from graphs import panel, path, score, value
 from imageio_ffmpeg import get_ffmpeg_exe
@@ -32,7 +33,7 @@ from ink import (
     stamp,
     txt,
 )
-from lesson import HERE, SITE, WORK, meta, read
+from lesson import HERE, SITE, WORK, meta, read, cuts
 from mechanism import blank, caption, chain, mechanism
 from PIL import Image
 
@@ -134,6 +135,50 @@ PARTS = ["QUESTION", "OBSERVATIONS", "MECHANISM", "MODEL", "COMPARISON", "LIMITS
 FR = 24
 
 
+# Keys are the original camera shot and the sentence within that shot.
+# A result stays hidden until its own line. Retain a common scale across reveals.
+REVEALS = {
+    58: {13: "s1 s2", 15: "turn turn turn"},
+    59: {13: "s1 s2"},
+    60: {12: "config config", 13: "raw s1", 14: "s2 s3"},
+    61: {13: "s1 s2"},
+    62: {13: "s0 s1 s2"},
+    63: {12: "s0 s1", 13: "s2 s3", 14: "s3 s3"},
+    64: {12: "s0 s1", 13: "s2 s3"},
+    65: {13: "s1 s2", 14: "s2 s3"},
+    66: {12: "fit0 s1"},
+    67: {11: "s0 s1", 15: "fit2 fit2"},
+}
+
+
+@lru_cache(None)
+def plan(n):
+    result = []
+    for i, part, _ in cuts(n):
+        action = REVEALS[n].get(i)
+        result.append((i, action.split()[part] if action else ACT[n].split()[i]))
+    return result
+
+
+def turning_point(p):
+    from graphs import axes
+    d = readings(58)
+    j = int(np.argmin(abs(d["x"]-1.5)))
+    ref, est = d["ref"][j], d["y"][1,j]
+    txt(p,490,68,"방향 전환  /  실험 시각 1.50초",44)
+    txt(p,130,154,"위치 (mm)",31,M,"b","l")
+    xy = axes(p,130,205,765,420,[1,2,0,20])
+    for series, color in [(d["ref"], INK), (d["y"][1],TEAL)]:
+        path(p,[xy(t,v) for t,v in zip(d["x"],series) if 1<=t<=2],color,7)
+        circle(p,*xy(1.5,series[j]),12,color)
+    line(p,xy(1.5,ref),xy(1.5,est),"#C84C21",6)
+    txt(p,490,718,"시간 (초)",31,M)
+    txt(p,255,811,f"기준  {ref:.2f} mm",40)
+    txt(p,724,811,f"등속 가정  {est:.2f} mm",40,TEAL)
+    txt(p,490,911,f"순간 오차  {est-ref:+.2f} mm",46,"#C84C21")
+    return p
+
+
 @lru_cache(48)
 def tile(n, idx):
     m = meta(n)
@@ -152,38 +197,32 @@ def tile(n, idx):
     txt(p, 56, 1523, f"AI CONCEPTS     /     {n}", 27, MINT, "mb", "l")
     t = int(q["start"])
     txt(p, 1022, 1523, f"{t // 60:02d}:{t % 60:02d}", 27, MINT, "mono", "r")
-    for sz in range(49, 36, -1):
+    for sz in range(49, 29, -1):
         lines = []
         for w in q["text"].split():
             if not lines or font(sz, "r").getlength(lines[-1] + " " + w) > 970:
                 lines.append(w)
             else:
                 lines[-1] += " " + w
-        if len(lines) <= 4:
+        if len(lines) <= 2:
             break
-    assert len(lines) <= 4
+    assert len(lines) <= 2
     for j, v in enumerate(lines):
         txt(p, 56, 1610 + j * 70, v, sz, PAPER, "r", "l", 971)
     line(p, (57, 1877), (1023, 1877), "#365565", 6)
-    a = ACT[n].split()[idx]
+    idx, a = plan(n)[idx]
     note = m["topic"]
-    if idx < 6:
+    if a == "turn":
+        note = "추정 위치 − 기준 위치  /  한 시점"
+    elif idx < 6:
         note = DETAIL[n][idx]
     elif a[0] == "m":
         note = m["topic"] + "    /    계산 원리"
     elif a.startswith(("fit", "learn")):
-        note = (
-            m["names"][int(a[-1])]
-            + "    /    "
-            + m["metric"]
-            + "  "
-            + value(n, int(a[-1]))
-            if a.startswith("fit")
-            else "학습 중 저장한 예측    /    " + m["names"][int(a[-1])]
-        )
+        note = ("학습 중 저장한 예측" if a.startswith("learn") else "합성 실험") + "    /    " + m["names"][int(a[-1])]
     elif a in ("intro", "end"):
         note = "합성 실험    /    " + m["rig"]
-    elif a in ("s1", "s2", "s3", "raw"):
+    elif a in ("s0", "s1", "s2", "s3", "raw"):
         note = "같은 기록에서 세 조건을 비교"
     elif a == "extra":
         note = "2,000 rpm 초과 구간만 평가"
@@ -196,22 +235,21 @@ def tile(n, idx):
 
 
 def scene(n, i, u):
-    a = ACT[n].split()[i]
+    i, a = plan(n)[i]
     m = meta(n)
     p = blank()
-    if a in ("intro", "setup", "end"):
+    if a == "turn":
+        return turning_point(p)
+    if a in ("intro", "end"):
+        # Compare the same input and reference on the first and last frame.
+        case = {60:0, 63:0, 64:2, 65:0, 66:0}.get(n,-1)
+        return panel(n, case, 1., "overview" if n==64 and a=="intro" else "main")
+    if a == "setup":
         v = ["intro", "setup", "end"].index(a)
         mid = shot(n, u, 958, 600, 2, v)
         middle(p, mid, 490, 334)
-        if a == "intro":
-            caption(p, m["title"], 760, INK, 47)
-            caption(p, "합성 실험  /  " + m["rig"], 886, TEAL, 36)
-        elif a == "setup":
-            caption(p, m["rig"] + "    /    관측 조건", 748, INK, 41)
-            caption(p, m["xlabel"] + "     ×     " + m["ylabel"], 879, TEAL, 38)
-        else:
-            caption(p, m["topic"], 762, INK, 50)
-            caption(p, DETAIL[n][2], 888, TEAL, 37)
+        caption(p, m["rig"] + "    /    관측 조건", 748, INK, 41)
+        caption(p, m["xlabel"] + "     ×     " + m["ylabel"], 879, TEAL, 38)
         return p
     if a in ("source", "input", "truth"):
         return panel(n, -1, round(u, 2), "truth" if a == "truth" else "main")
@@ -221,6 +259,14 @@ def scene(n, i, u):
         )
     if a == "trees":
         return panel(n, 2, round(u, 2), "trees")
+    if a == "config":
+        caption(p, "세 신경망에서 맞춘 조건")
+        for z, word in enumerate(["입력 9칸", "사용하지 않는 칸은 0", "같은 시작 가중치", "같은 학습 횟수"]):
+            y = 216 + 186*z
+            on = (z<2)==(u<.5)
+            box(p,135,y-55,710,112,TEAL if on else L)
+            caption(p,word,y,PAPER if on else INK,38)
+        return p
     if a == "raw":
         caption(p, "오차를 비교하는 순서")
         words = [
@@ -235,7 +281,7 @@ def scene(n, i, u):
             box(p, 135, y - 55, 710, 112, TEAL if on else L)
             caption(p, word, y, PAPER if on else INK, 38)
         return p
-    if a in ("s1", "s2", "s3", "extra"):
+    if a in ("s0", "s1", "s2", "s3", "extra"):
         return score(
             p, n, u, int(a[-1]) if a[0] == "s" else 0 if a == "raw" else 3, a == "extra"
         )
@@ -248,7 +294,12 @@ def scene(n, i, u):
 
 def frame(n, i, t, cues):
     q = cues[i]
-    u = ease((t - q["start"]) / (q["end"] - q["start"]))
+    first = last = i
+    while first and plan(n)[first-1] == plan(n)[i]:
+        first -= 1
+    while last+1 < len(cues) and plan(n)[last+1] == plan(n)[i]:
+        last += 1
+    u = ease((t-cues[first]["start"])/(cues[last]["end"]-cues[first]["start"]))
     p = tile(n, i).copy()
     p.paste(scene(n, i, u), (50, 342))
     line(p, (57, 1877), (57 + round(966 * t / cues[-1]["until"]), 1877), MINT, 6)
@@ -302,7 +353,7 @@ def poster(n):
 
 def proof(n):
     cues = read(n, "timeline.json")
-    img = Image.new("RGB", (6 * 180, 3 * 320), L)
+    img = Image.new("RGB", (6 * 180, math.ceil(len(cues)/6) * 320), L)
     for i, q in enumerate(cues):
         for f in [0.0, 1.0, 0.73]:
             p = frame(n, i, q["start"] * (1 - f) + q["end"] * f, cues)

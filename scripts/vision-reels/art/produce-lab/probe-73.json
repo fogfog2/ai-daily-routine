@@ -1,0 +1,30 @@
+[
+  {
+    "condition": "전체",
+    "value": "125",
+    "detail": "남긴 400쌍   ·   정답 275쌍",
+    "file": "example-0.jpg",
+    "point": "표시한 점의 오차 189.64 px  ·  채택"
+  },
+  {
+    "condition": "< 0.9",
+    "value": "42",
+    "detail": "남긴 299쌍   ·   정답 257쌍",
+    "file": "example-1.jpg",
+    "point": "표시한 점의 오차 189.64 px  ·  채택"
+  },
+  {
+    "condition": "< 0.75",
+    "value": "11",
+    "detail": "남긴 232쌍   ·   정답 221쌍",
+    "file": "example-2.jpg",
+    "point": "표시한 점의 오차 189.64 px  ·  제외"
+  },
+  {
+    "condition": "< 0.55",
+    "value": "5",
+    "detail": "남긴 185쌍   ·   정답 180쌍",
+    "file": "example-3.jpg",
+    "point": "표시한 점의 오차 189.64 px  ·  제외"
+  }
+]

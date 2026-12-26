@@ -106,7 +106,7 @@ def graph(p, n, j, x, y, w, h, sz=30, u=1, mode="main"):
                 )
             else:
                 for i in range(round(len(a) * u)):
-                    hit = d["y"][j, i] <= 20
+                    hit = mode != "overview" and d["y"][j, i] <= 20
                     truth = d["labels"][i]
                     cx, cy = xy(a[i], b[i])
                     r = round(sz * (0.45 if hit else 0.29))
@@ -220,7 +220,7 @@ def panel(n, j, u=1.0, mode="main"):
         PALETTE[j] if j >= 0 else INK,
     )
     graph(p, n, j, 132, 219, 790, 511, 30, u, mode)
-    txt(p, 490, 916, key(n, j), 32, M, "r", "m", 935)
+    txt(p, 490, 916, "주황은 두 센서의 관계를 바꾼 기록" if mode == "overview" else key(n, j), 32, M, "r", "m", 935)
     return p
 
 
@@ -235,11 +235,11 @@ def score(p, n, u, show=3, extra=False):
         txt(p, 67, y, k, 40, INK, "b", "l")
         box(p, 67, y + 69, 845, 55, L)
         if j >= show:
+            txt(p, 910, y, "?", 54, M, "b", "r")
             continue
         c = PALETTE[j]
-        frac = clip(u * 1.4) if j == show - 1 else 1
         if v > 0:
-            box(p, 67, y + 69, 845 * v / top * frac, 55, c)
+            box(p, 67, y + 69, 845 * v / top, 55, c)
         txt(p, 910, y, f"{v:.2f}W" if extra else value(n, j), 54, c, "b", "r")
     txt(
         p,
@@ -251,7 +251,10 @@ def score(p, n, u, show=3, extra=False):
         if n == 64
         else "목표 포함률 90%"
         if n == 67
-        else "오차가 작을수록 기준에 가깝습니다",
+        else {58: "8초 전체  ·  161시점  /  작을수록 정확",
+              59: "미관측 188곳", 60: "시험 180곳", 61: "시험 80장",
+              63: "2,000 rpm 초과" if extra else "학습 범위 안",
+              65: "관측 종료 후의 위치", 66: "시험 하중 80개"}[n],
         33,
         M,
     )

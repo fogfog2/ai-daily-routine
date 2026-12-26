@@ -58,16 +58,16 @@ def page(i):
     line(im, (56, 1351), (1024, 1351), L, 3)
     txt(im, 540, 1411, NOTES[s][k], 39, TEAL, "b", "m", 961)
     box(im, 0, 1475, 1080, 445, D)
-    for sz in range(49, 40, -1):
+    for sz in range(49, 32, -1):
         lines = []
         for w in q["text"].split():
             if not lines or font(sz, "r").getlength(lines[-1] + " " + w) > 955:
                 lines.append(w)
             else:
                 lines[-1] += " " + w
-        if len(lines) <= 3:
+        if len(lines) <= 2:
             break
-    assert len(lines) <= 4
+    assert len(lines) <= 2
     for j, v in enumerate(lines):
         txt(im, 57, 1634 + 70 * (j - (len(lines) - 1) / 2), v, sz, PAPER, "r", "l", 967)
     line(im, (57, 1828), (1022, 1828), "#385465", 7)

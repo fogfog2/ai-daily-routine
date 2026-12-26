@@ -8,9 +8,10 @@
     "kind": "lesson",
     "episode": 58,
     "sourceUrl": "https://cs-www.cs.yale.edu/homes/yry/readings/general/Kalman1960.pdf",
-    "duration": "2분 13초",
+    "duration": "2분 09초",
     "preview": true,
-    "transcript": true
+    "transcript": true,
+    "revision": "20261226"
   },
   {
     "document": "gaussian-process-regression",
@@ -21,9 +22,10 @@
     "kind": "lesson",
     "episode": 59,
     "sourceUrl": "https://gaussianprocess.org/gpml/chapters/RW2.pdf",
-    "duration": "2분 16초",
+    "duration": "2분 09초",
     "preview": true,
-    "transcript": true
+    "transcript": true,
+    "revision": "20261226"
   },
   {
     "document": "fourier-features",
@@ -34,9 +36,10 @@
     "kind": "lesson",
     "episode": 60,
     "sourceUrl": "https://bmild.github.io/fourfeat/",
-    "duration": "2분 18초",
+    "duration": "2분 11초",
     "preview": true,
-    "transcript": true
+    "transcript": true,
+    "revision": "20261226"
   },
   {
     "document": "principal-component-analysis",
@@ -47,9 +50,10 @@
     "kind": "lesson",
     "episode": 61,
     "sourceUrl": "https://zenodo.org/records/1430636",
-    "duration": "2분 15초",
+    "duration": "2분 08초",
     "preview": true,
-    "transcript": true
+    "transcript": true,
+    "revision": "20261226"
   },
   {
     "document": "k-means-clustering",
@@ -60,9 +64,10 @@
     "kind": "lesson",
     "episode": 62,
     "sourceUrl": "https://web.stanford.edu/class/ee398a/handouts/papers/Lloyd%20-%20Least%20Squares%20Q%20in%20PCM.pdf",
-    "duration": "2분 19초",
+    "duration": "2분 09초",
     "preview": true,
-    "transcript": true
+    "transcript": true,
+    "revision": "20261226"
   },
   {
     "document": "random-forest-regression",
@@ -73,9 +78,10 @@
     "kind": "lesson",
     "episode": 63,
     "sourceUrl": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf",
-    "duration": "2분 20초",
+    "duration": "2분 12초",
     "preview": true,
-    "transcript": true
+    "transcript": true,
+    "revision": "20261226"
   },
   {
     "document": "isolation-forest",
@@ -86,9 +92,10 @@
     "kind": "lesson",
     "episode": 64,
     "sourceUrl": "https://doi.org/10.1109/ICDM.2008.17",
-    "duration": "2분 20초",
+    "duration": "2분 13초",
     "preview": true,
-    "transcript": true
+    "transcript": true,
+    "revision": "20261226"
   },
   {
     "document": "neural-ode",
@@ -99,9 +106,10 @@
     "kind": "lesson",
     "episode": 65,
     "sourceUrl": "https://arxiv.org/abs/1806.07366",
-    "duration": "2분 31초",
+    "duration": "2분 24초",
     "preview": true,
-    "transcript": true
+    "transcript": true,
+    "revision": "20261226"
   },
   {
     "document": "deep-operator-network",
@@ -112,9 +120,10 @@
     "kind": "lesson",
     "episode": 66,
     "sourceUrl": "https://arxiv.org/abs/1910.03193",
-    "duration": "2분 19초",
+    "duration": "2분 12초",
     "preview": true,
-    "transcript": true
+    "transcript": true,
+    "revision": "20261226"
   },
   {
     "document": "conformal-prediction",
@@ -125,9 +134,10 @@
     "kind": "lesson",
     "episode": 67,
     "sourceUrl": "https://arxiv.org/abs/1604.04173",
-    "duration": "2분 29초",
+    "duration": "2분 19초",
     "preview": true,
-    "transcript": true
+    "transcript": true,
+    "revision": "20261226"
   },
   {
     "document": "physics-informed-neural-networks",
@@ -487,7 +497,8 @@
     "method": "가상 금속판의 3D 투영과 선형 분류기의 18개 판정 결과를 그렸습니다. Supertonic 3 한국어 F2로 수정 전후의 차이를 해설합니다.",
     "preview": true,
     "transcript": true,
-    "sourceUrl": "https://rikiyat.github.io/blog/weight-space-programming/"
+    "sourceUrl": "https://rikiyat.github.io/blog/weight-space-programming/",
+    "revision": "20261226"
   },
   {
     "kind": "lesson",
@@ -495,11 +506,12 @@
     "topic": "화질 평가 지표",
     "title": "PSNR은 같은데 왜 한쪽만 거칠어 보일까?",
     "file": "quality-metrics/overview.mp4",
-    "duration": "3분 18초",
-    "method": "3D 카메라 한 장에서 PSNR·SSIM·LPIPS를 계산했습니다. Mitsuba 3로 도입 장면을 렌더링하고 Supertonic 3 한국어 F2와 Sound 셔터음으로 편집했습니다.",
+    "duration": "3분 14초",
+    "method": "같은 배경의 밝기 변화와 잡음을 확대해 PSNR·SSIM·LPIPS를 비교했습니다. Mitsuba로 만든 가상 카메라와 Supertonic 3 한국어 F2 해설을 사용했습니다.",
     "preview": true,
     "transcript": true,
-    "sourceUrl": "https://www.cns.nyu.edu/~lcv/ssim/"
+    "sourceUrl": "https://www.cns.nyu.edu/~lcv/ssim/",
+    "revision": "20261226"
   },
   {
     "kind": "lesson",
@@ -508,11 +520,12 @@
     "topic": "그래프 신경망",
     "title": "이웃 센서의 값을 섞으면 잡음만 사라질까?",
     "file": "gnn-thermal/overview.mp4",
-    "duration": "1분 43초",
+    "duration": "1분 44초",
     "method": "9×9 가상 센서판에서 이웃 평균의 비중을 학습하고, 같은 연산을 32회까지 반복해 열점의 변화를 비교했습니다. Supertonic 3 한국어 F2 해설입니다.",
     "preview": true,
     "transcript": true,
-    "sourceUrl": "https://arxiv.org/abs/1706.02216"
+    "sourceUrl": "https://arxiv.org/abs/1706.02216",
+    "revision": "20261226"
   },
   {
     "kind": "lesson",
@@ -525,7 +538,8 @@
     "method": "열점 하나로 학습한 2차원 VAE에 두 열점을 입력하고, 평균 지도와 복원 오차를 비교했습니다. Supertonic 3 한국어 F2 해설입니다.",
     "preview": true,
     "transcript": true,
-    "sourceUrl": "https://arxiv.org/abs/1312.6114"
+    "sourceUrl": "https://arxiv.org/abs/1312.6114",
+    "revision": "20261226"
   },
   {
     "kind": "lesson",
@@ -538,6 +552,72 @@
     "method": "25가지 온도 지도를 학습한 소형 DDPM에서 같은 난수로 단계 번호만 뒤집어 64단계 생성을 비교했습니다. Supertonic 3 한국어 F2 해설입니다.",
     "preview": true,
     "transcript": true,
-    "sourceUrl": "https://arxiv.org/abs/2006.11239"
+    "sourceUrl": "https://arxiv.org/abs/2006.11239",
+    "revision": "20261226"
+  },
+  {
+    "kind": "lesson",
+    "episode": 71,
+    "document": "template-correlation",
+    "topic": "정규화 상관 매칭",
+    "title": "딸기 사진을 돌리면 왜 다른 씨를 고를까?",
+    "file": "template-correlation/overview.mp4",
+    "duration": "1분 15초",
+    "method": "사진만 돌리고 61×61 조각은 고정해 최고점이 옮겨 가는 과정을 비교했습니다. Supertonic 3 한국어 F2 해설입니다.",
+    "preview": true,
+    "transcript": true,
+    "sourceUrl": "https://www.scribblethink.org/Work/nvisionInterface/nip.html"
+  },
+  {
+    "kind": "lesson",
+    "episode": 72,
+    "document": "harris-repeatability",
+    "topic": "해리스 코너 검출",
+    "title": "흐려진 딸기에서 같은 점을 다시 찾을 수 있을까?",
+    "file": "harris-repeatability/overview.mp4",
+    "duration": "1분 20초",
+    "method": "해리스 반응이 큰 32개 지점을 고르고 가우스 흐림에 따른 위치 변화를 측정했습니다. Supertonic 3 한국어 F2 해설입니다.",
+    "preview": true,
+    "transcript": true,
+    "sourceUrl": "https://www.bmva-archive.org.uk/bmvc/1988/avc-88-023.pdf"
+  },
+  {
+    "kind": "lesson",
+    "episode": 73,
+    "document": "orb-ratio-test",
+    "topic": "ORB와 거리 비율 검사",
+    "title": "가장 닮은 딸기 씨를 고르면 왜 틀릴까?",
+    "file": "orb-ratio-test/overview.mp4",
+    "duration": "1분 19초",
+    "method": "35° 회전 사진에서 ORB 후보 400쌍을 두 이웃의 해밍 거리 비율로 걸렀습니다. Supertonic 3 한국어 F2 해설입니다.",
+    "preview": true,
+    "transcript": true,
+    "sourceUrl": "https://doi.org/10.1109/ICCV.2011.6126544"
+  },
+  {
+    "kind": "lesson",
+    "episode": 74,
+    "document": "ransac-inliers",
+    "topic": "RANSAC과 기하 검증",
+    "title": "같은 딸기 씨의 엉뚱한 점도 회전 검사를 통과할까?",
+    "file": "ransac-inliers/overview.mp4",
+    "duration": "1분 18초",
+    "method": "ORB 후보 400쌍에서 RANSAC의 허용 거리만 바꿔 채택된 점과 실제 오차를 대조했습니다. Supertonic 3 한국어 F2 해설입니다.",
+    "preview": true,
+    "transcript": true,
+    "sourceUrl": "https://doi.org/10.1145/358669.358692"
+  },
+  {
+    "kind": "lesson",
+    "episode": 75,
+    "document": "pyramidal-lk",
+    "topic": "피라미드 루카스·카나데",
+    "title": "빠르게 지나간 딸기를 작게 보면 왜 더 잘 따라갈까?",
+    "file": "pyramidal-lk/overview.mp4",
+    "duration": "1분 24초",
+    "method": "같은 32픽셀 이동에서 시작 해상도만 바꿔 해리스 점 32개의 추적 오차를 측정했습니다. Supertonic 3 한국어 F2 해설입니다.",
+    "preview": true,
+    "transcript": true,
+    "sourceUrl": "https://www.ri.cmu.edu/publications/an-iterative-image-registration-technique-with-an-application-to-stereo-vision-ijcai/"
   }
 ]

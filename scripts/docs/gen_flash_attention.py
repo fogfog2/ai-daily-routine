@@ -99,6 +99,40 @@ BODY = r"""
       이 하나 덕분에 행 전체를 보지 않고도 정확한 softmax를 조립할 수 있다.
     </p>
 
+    <figure id="flash-row" style="padding:1.25rem; margin:1.5rem 0; scroll-margin-top:4rem">
+      <strong>영상 속 계산 실험 · 마지막 가중치를 바꿔 보세요</strong>
+      <p>값은 1, 3, 5로 고정합니다. 첫 두 칸의 지수 가중치는 1과 2입니다. 마지막 가중치가 2를 넘으면 최고 점수가 바뀝니다.</p>
+      <label for="flash-weight">마지막 지수 가중치 <b id="flash-current">4</b></label>
+      <input id="flash-weight" type="range" min="1" max="8" value="4" step="1"
+             style="display:block;width:100%;accent-color:var(--accent);margin:.75rem 0">
+      <output for="flash-weight" style="font-variant-numeric:tabular-nums">
+        <span id="flash-factor">이전 두 합에 곱할 비율 0.500</span>
+        <span style="display:flex;gap:1em;flex-wrap:wrap;margin:.75rem 0">
+          <span>한꺼번에 <b id="flash-ref">3.857</b></span>
+          <span>블록별 <b id="flash-tiled" style="color:var(--accent)">3.857</b></span>
+          <span>보정 생략 <b id="flash-skip" style="color:var(--warn)">3.400</b></span>
+        </span>
+      </output>
+      <a href="#video-explainer">해설 영상으로 돌아가기</a> · <a href="https://github.com/Dao-AILab/flash-attention">공식 구현</a>
+    </figure>
+    <script>
+      (() => {
+        const el = name => document.getElementById('flash-' + name);
+        const update = () => {
+          const w = Number(el('weight').value);
+          const largest = Math.max(2, w), scale = 2 / largest, last = w / largest;
+          const result = a => (3.5 * a + 5 * last) / (1.5 * a + last);
+          el('current').textContent = w;
+          el('factor').textContent = '이전 두 합에 곱할 비율 ' + scale.toFixed(3);
+          el('ref').textContent = ((7 + 5 * w) / (3 + w)).toFixed(3);
+          el('tiled').textContent = result(scale).toFixed(3);
+          el('skip').textContent = result(1).toFixed(3);
+        };
+        el('weight').addEventListener('input', update);
+        update();
+      })();
+    </script>
+
     <figure>
       <div class="plate">
         <svg viewBox="0 0 700 250" role="img" aria-label="표준 어텐션과 FlashAttention의 메모리 이동 비교. 표준은 N×N 중간 행렬을 HBM에 여러 번 쓰고 읽지만, FlashAttention은 Q·K·V 블록만 SRAM으로 가져와 그 안에서 계산을 끝내고 출력만 HBM에 쓴다.">

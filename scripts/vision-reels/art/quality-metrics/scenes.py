@@ -2,9 +2,7 @@
 
 from graphics import *
 from math import pi, sin
-import cv2
 
-cv2.setNumThreads(1)
 CUES = json.loads((WORK / "timeline.json").read_text(encoding="utf8"))
 FPS = 24
 DURATION = CUES[-1]["until"]
@@ -83,52 +81,19 @@ def image_pair(im, progress=1, metric="", region=None, keys=KEY):
         box(im, 60, y + 48, 6, h, col)
 
 
-@cache
-def opening_frames():
-    if not (WORK / "lens.mp4").exists():
-        return []
-    movie = cv2.VideoCapture(str(WORK / "lens.mp4"))
-    images = []
-    while True:
-        ok, frame = movie.read()
-        if not ok:
-            break
-        images.append(Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)))
-    movie.release()
-    return images
-
-
 def intro(im, k, p, t):
+    image_pair(im, 1, "psnr" if k >= 1 else "", (150, 0, 390, 100) if k<2 else (40, 30, 280, 130))
     if k == 0:
-        frames = opening_frames()
-        f = frames[min(len(frames) - 1, round(t * 24))] if frames else raw("studio")
-        im.paste(f.resize((1080, 720), Image.Resampling.LANCZOS), (0, 385))
-        txt(im, 60, 1186, "같은 원본", 46, A)
-        txt(im, 1020, 1186, "두 가지 변화", 46, B, "b", "r")
-        txt(im, 60, 1292, "PSNR    /    SSIM    /    LPIPS", 49, INK, "m")
-        note(im, "도입 영상  ·  3D 경로 추적 렌더링")
-    else:
-        image_pair(
-            im,
-            ease(p * 1.45) if k == 1 else 1,
-            "psnr" if k == 3 else "",
-            (150, 0, 390, 100),
-        )
-        if k == 1:
-            for y in [434, 935]:
-                edge(im, 306, y + 14, 291, 116, GOLD, 5)
-        if k == 2:
-            y = 434 if p < 0.45 else 935
-            edge(im, 60, y, 960, 399, COL[int(p >= 0.45)], 5)
-        note(
-            im,
-            [
-                "",
-                "같은 위치를 4배 확대",
-                "밝기 +10   /   픽셀별 ±10",
-                "회색조 8비트   ·   직접 계산",
-            ][k],
-        )
+        edge(im, 306, 949, 291, 116, GOLD, 5)
+    if k >= 2:
+        a = int(data("reference").convert("L").getpixel((100,90)))
+        for j, key in enumerate(KEY):
+            diff = int(data(key).convert("L").getpixel((100,90))) - a
+            y = 434 + 501*j
+            edge(im, 285, y+224, 34, 34, GOLD, 4)
+            box(im, 620, y+275, 380, 100, BG)
+            txt(im, 810, y+325, f"({diff:+d})² = {diff**2}" if k==3 else f"{diff:+d}", 53, COL[j], "m","c")
+    note(im, "같은 배경을 4배 확대" if k<2 else "픽셀 (100, 90)에서 계산한 밝기 차이")
 
 
 def setup(im, k, p, t):
@@ -341,7 +306,7 @@ def maps(im, k, p, t):
             im.paste(picture(key, 464, 309), (x, 492))
             im.paste(picture("ssim" + key, 464, 306), (x, 815))
             txt(im, x + 232, 1245, f"{R[key]['ssim']:.3f}", 88, INK, "e", "c")
-            box(im, x, 1343, round(464 * ease(p * 1.8) * R[key]["ssim"]), 7, COL[j])
+            box(im, x, 1343, round(464 * R[key]["ssim"]), 7, COL[j])
         note(im, "평균 SSIM    /    같은 색 범위 0~1")
     else:
         txt(im, 60, 395, "평균 SSIM", 44)
@@ -444,11 +409,7 @@ def learned(im, k, p, t):
             for j, key in enumerate(KEY):
                 v = R[key]["layers"][i]
                 box(im, 172, yy - 27 + j * 32, 806, 22, CARD, 3)
-                wd = (
-                    round(806 * v / 0.14 * ease((p * 1.6 - i * 0.1) * 2))
-                    if k == 2
-                    else round(806 * v / 0.14)
-                )
+                wd = round(806 * v / 0.14)
                 box(im, 172, yy - 27 + j * 32, wd, 22, COL[j], 3)
                 if j == 1 and i == 3:
                     txt(im, 1010, yy - 26, f"{v:.3f}", 31, INK, "m", "r")
@@ -542,7 +503,7 @@ def shifted(im, k, p, t):
 
 def finish(im, k, p, t):
     if k == 0:
-        image_pair(im, ease(p * 2.1), "psnr", (150, 0, 390, 100))
+        image_pair(im, 1, "psnr", (150, 0, 390, 100))
         note(im, "같은 오차 크기   /   서로 다른 무늬")
     elif k < 4:
         key = "ssimB10" if k == 1 and p > 0.43 else "B10" if k != 3 else "reference"
@@ -624,7 +585,7 @@ def page(i):
             im, 540, 1623 + 74 * (j - (len(lines) - 1) * 0.5), s, 49, INK, "b", "c", 969
         )
     txt(im, 60, 1822, "IQA  LAB", 31, SILVER, "m")
-    txt(im, 1020, 1822, clock(DURATION), 32, SILVER, "m", "r")
+    txt(im, 1020, 1822, clock(round(DURATION)), 32, SILVER, "m", "r")
     return im
 
 

@@ -32,6 +32,16 @@ class VisionReelsTest(unittest.TestCase):
     def test_unpublished_article(self):
         self.assertEqual(insert(ARTICLE, "embeddings"), ARTICLE)
 
+    def test_flashattention_keeps_original_vote_key_and_narrated_edition(self):
+        panel = insert(ARTICLE, "flash-attention")
+        for html in (panel, gallery_html()):
+            self.assertEqual(html.count('data-video-id="flashattention-online/video.mp4"'), 1)
+            self.assertIn("FlashAttention · 2분 49초", html)
+            self.assertIn("Supertonic 3 한국어 F2", html)
+        self.assertIn('width="1080" height="1920"', panel)
+        for name in ("ko.vtt", "script.txt", "flashattention.pdf", "experiment.zip"):
+            self.assertIn(f"flashattention-online/{name}", panel)
+
     def test_only_lessons_can_be_added_to_the_publication_catalog(self):
         catalog = json.loads((STUDIO / "candidates/catalog.json").read_text("utf-8"))
         self.assertTrue(catalog)
@@ -102,5 +112,20 @@ class VisionReelsTest(unittest.TestCase):
                 self.assertIn(f'href="{target}"', page)
             if n < 70:
                 self.assertIn(candidate_anchor(THERMAL_SERIES[n + 1]), page)
+            else:
+                self.assertNotIn("다음 편 ·", page)
+
+    def test_produce_series(self):
+        from vision_reels import PRODUCE_SERIES
+        self.assertEqual(sorted(PRODUCE_SERIES), [71, 72, 73, 74, 75])
+        gallery = gallery_html()
+        self.assertEqual(gallery.count('data-series="71-75"'), 5)
+        self.assertIn('<option value="71-75">', gallery)
+        for n, item in PRODUCE_SERIES.items():
+            page = insert(ARTICLE, item["document"])
+            for target in ['../videos.html?series=71-75', '#experiment', '#downloads']:
+                self.assertIn(f'href="{target}"', page)
+            if n < 75:
+                self.assertIn(candidate_anchor(PRODUCE_SERIES[n + 1]), page)
             else:
                 self.assertNotIn("다음 편 ·", page)
