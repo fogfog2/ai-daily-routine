@@ -352,6 +352,9 @@ DOCS = [
      "", "gradient-checkpointing", "infra",
      "활성값을 버리고 필요할 때 다시 계산하는 거래. √n 지점의 유래.", "2026-08-10", ["common", "systems", "efficiency"]),
 
+    ("Qwen-Image-3.5 연속 편집", "도장 색만 바꾸면 다른 픽셀은 그대로일까?",
+     "", "qwen-iterative-edit", "apply",
+     "직전 결과를 다시 입력하는 방법을 설명하고, 공개 야간 포스터 두 장에서 도장 밖의 RGB 차이를 직접 셉니다.", "2026-12-31", ["vision", "generative"]),
     ("RAG", "모델 밖에 기억을 두다",
      "3e03a99a-8acb-47b5-bdc9-9c269de55b78", "rag", "apply",
      "지식을 가중치에서 꺼내 외부로 옮기는 선택과 그 대가.", "2026-08-09", ["llm", "systems", "feature"]),

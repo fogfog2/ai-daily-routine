@@ -619,5 +619,18 @@
     "preview": true,
     "transcript": true,
     "sourceUrl": "https://www.ri.cmu.edu/publications/an-iterative-image-registration-technique-with-an-application-to-stereo-vision-ijcai/"
+  },
+  {
+    "kind": "lesson",
+    "episode": 78,
+    "document": "qwen-iterative-edit",
+    "topic": "Qwen-Image-3.5 연속 편집",
+    "title": "도장 색만 바꾸면 다른 픽셀은 그대로일까?",
+    "file": "qwen-iterative-edit/overview.mp4",
+    "duration": "1분 28초",
+    "method": "AI Daily 12월 31일 편. 알리바바 클라우드가 공개한 야간 포스터 두 장에서 같은 좌표의 RGB를 비교하고 측정 범위를 넓혀 차이를 확인했습니다. Supertonic 3 한국어 F2 해설입니다.",
+    "preview": true,
+    "transcript": true,
+    "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/qwen-image-edit-guide"
   }
 ]
