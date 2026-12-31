@@ -1,5 +1,9 @@
 # DOCS-BACKLOG — 문서 후보 목록
 
+## 게시 대기
+
+- **온디바이스 손 관절 추적** (`hand-tracking`, 76편) · 가려진 손끝도 믿을 수 있을까? 손 관절 21점과 사과를 한 기기에서 검출하고 가림에 따른 위치 변화와 병렬 처리 시간을 비교한다. 2026-12-26에 목록만 등록돼 공개 주소가 404를 반환했다. 문서와 영상 자료를 게시할 때 `detect` 단계와 `vision`, `detection` 태그로 함께 등록한다.
+
 ## 2026-12-12 검토 후 우선순위
 
 등록한 실무 노트는 EMA, SWA, Model Soups, Task Arithmetic, TIES, Hard Negative Mining, Open-set/OOD, Roofline, 구조 재매개변수화, 양자화 오차 분석이다. 과거 후보표보다 현재 카탈로그를 먼저 확인한다.

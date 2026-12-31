@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import build
 from build import write
+from ondevice_sr import sections
+
+if __name__ == "__main__" and len(sys.argv) > 1:
+    build.OUT_DIR = pathlib.Path(sys.argv[1]).resolve() / "docs"
 
 LIGHT = dict(paper="#f0f1f0", panel="#e5e8e6", ink="#13191a", **{
     "ink-soft": "#4b5658", "ink-faint": "#7a8586", "rule": "#ccd3d2",
@@ -18,15 +23,15 @@ BODY = r"""
   <section>
     <h2><span class="n">01</span>정답이 하나가 아닌 문제</h2>
     <p>
-      저해상 이미지를 크게 만드는 일은 <strong>정보를 되살리는 것이 아니라 지어내는 것</strong>이다.
-      이 사실을 먼저 받아들여야 이 분야의 모든 설계 선택이 이해된다.
+      작은 사진 한 장을 크게 만들 때, 관측값만으로는 원래의 세부를 하나로 정할 수 없다.
+      반면 조금씩 다른 위치에서 촬영한 여러 장에는 <strong>한 장에 없던 단서</strong>가 남기도 한다.
     </p>
     <p>
       4배 확대를 생각해 보자. 저해상 픽셀 하나가 고해상 픽셀 <code>4×4 = 16</code>개에 대응한다.
-      우리가 아는 것은 그 16개의 <em>평균에 가까운 값</em> 하나뿐이고, 나머지는 알 수 없다.
+      각 4×4 영역을 평균해서 축소했다면 한 채널에서 아는 값은 그 16개의 <em>평균 하나</em>뿐이다.
     </p>
     <div class="eq">
-      <span class="cap">배율이 올라갈수록 지어내야 할 양이 제곱으로 는다</span>
+      <span class="cap">배율이 올라갈수록 출력 픽셀 수가 제곱으로 는다</span>
       <div class="line">배율 2 → 저해상 픽셀 1개당 미지수 <strong>4</strong>개</div>
       <div class="line">배율 3 → 미지수 <strong>9</strong>개</div>
       <div class="line">배율 4 → 미지수 <strong>16</strong>개</div>
@@ -37,13 +42,12 @@ BODY = r"""
     <p>
       수학에서는 이런 것을 <strong>불량조건 역문제</strong>라고 부른다.
       답이 여럿이므로 "무엇을 정답으로 볼 것인가"를 정해야 하고,
-      그 선택이 곧 손실 함수가 된다. 그리고 다음 절에서 보듯,
-      가장 자연스러워 보이는 선택이 가장 나쁜 결과를 낳는다.
+      그 선택이 곧 손실 함수가 된다. 글자를 정확히 읽어야 할 때와 사진의 질감을 살릴 때는 서로 다른 기준이 필요하다.
     </p>
   </section>
 
   <section>
-    <h2><span class="n">02</span>MSE 를 쓰면 흐려진다 — 이유는 평균이다</h2>
+    <h2><span class="n">02</span>평균제곱오차를 줄이면 왜 흐려질까?</h2>
     <p>
       복원 문제이니 픽셀 차이를 줄이는 것이 자연스러워 보인다.
       실제로 초기 연구들은 MSE 를 썼고, <a href="image-quality-metrics.html"><strong>PSNR</strong></a> 이라는 지표도 여기서 나온다.
@@ -79,16 +83,15 @@ BODY = r"""
   </section>
 
   <section>
-    <h2><span class="n">03</span>목표를 바꾼다 — 지각 손실과 적대 손실</h2>
+    <h2><span class="n">03</span>질감을 살리는 지각 손실과 적대 손실</h2>
     <p>
-      해법은 <strong>"픽셀이 같아야 한다"는 요구를 버리는 것</strong>이다.
-      대신 <em>"보기에 같아야 한다"</em>로 목표를 바꾼다.
+      질감이 중요한 사진에는 <strong>지각 손실과 적대 손실</strong>을 쓸 수 있다. 용도에 따라 픽셀 손실도 함께 둔다.
     </p>
     <p>
       <strong>지각 손실</strong>은 픽셀이 아니라 <em>사전학습된 분류망의 특징 공간</em>에서 거리를 잰다.
       VGG 같은 망의 중간 층 활성값을 비교하는 것이다.
       벽돌 무늬의 위상이 달라도 "벽돌 질감"이라는 특징이 같으면 손실이 작다.
-      평균을 낼 이유가 사라진다.
+      픽셀 위치가 조금 어긋나더라도 질감을 보존할 여지가 생긴다.
     </p>
     <div class="eq">
       <span class="cap">SRGAN 의 지각 손실 — 두 항의 합</span>
@@ -195,7 +198,7 @@ BODY = r"""
   </section>
 
   <section>
-    <h2><span class="n">04</span>어디서 확대할 것인가 — sub-pixel 합성곱</h2>
+    <h2><span class="n">04</span>어디서 확대할까? 서브픽셀 합성곱</h2>
     <p>
       구조 설계에서 의외로 중요한 선택이 하나 있다.
       <strong>언제 해상도를 키우는가</strong>다.
@@ -203,7 +206,7 @@ BODY = r"""
     <p>
       초기 SRCNN 은 <em>먼저 bicubic 으로 확대한 뒤</em> 3층 합성곱으로 다듬었다.
       단순하지만 낭비가 크다 — 모든 연산이 <strong>확대된 큰 해상도</strong>에서 일어난다.
-      4배 확대라면 연산량이 16배가 된다.
+      같은 채널 수와 필터 크기라면 4배 확대 후 한 합성곱 층이 처리할 위치는 16배가 된다.
     </p>
     <p>
       <strong>ESPCN</strong> 이 이 순서를 뒤집었다.
@@ -241,7 +244,7 @@ BODY = r"""
   </section>
 
   <section>
-    <h2><span class="n">05</span>실제 저해상은 bicubic 이 아니다</h2>
+    <h2><span class="n">05</span>실제 사진에는 여러 열화가 겹친다</h2>
     <p>
       학계 벤치마크의 오랜 관행은 고해상 이미지를 <strong>bicubic 축소</strong>해서
       저해상 입력을 만드는 것이었다. 데이터를 무한히 만들 수 있어 편리하다.
@@ -264,7 +267,7 @@ BODY = r"""
           <tr><th>세대</th><th>대표</th><th>핵심</th><th>대가</th></tr>
         </thead>
         <tbody>
-          <tr><td>MSE 기반</td><td>SRCNN · EDSR</td><td>픽셀 오차 최소화</td><td class="hi">흐림</td></tr>
+          <tr><td>픽셀 손실</td><td>SRCNN · EDSR</td><td>픽셀 오차 최소화</td><td class="hi">흐림</td></tr>
           <tr><td>적대 기반</td><td>SRGAN · ESRGAN</td><td class="hi">지각 + 적대 손실</td><td>없던 세부를 지어냄</td></tr>
           <tr><td>실사진 대응</td><td>Real-ESRGAN</td><td class="hi">복합 열화 모델링</td><td>학습 설계가 복잡</td></tr>
           <tr><td>확산 기반</td><td>StableSR · OSEDiff</td><td class="hi">생성 사전지식 활용</td><td>느리고 무겁다</td></tr>
@@ -272,29 +275,13 @@ BODY = r"""
       </table>
     </div>
     <p>
-      최근 흐름은 <a href="diffusion-models.html">확산 모델</a>을 쓰는 쪽이다.
-      대규모로 학습된 생성 모델이 <em>"자연스러운 이미지란 무엇인가"</em>를 이미 알고 있으므로,
-      그 사전지식을 복원에 빌려 쓴다. 품질은 좋지만 값이 비싸다 —
-      SDXL 급 백본은 모바일에서 이미지 한 장에 수 초, 메모리 수백 MB를 쓴다는 보고가 있다.
-    </p>
-    <div class="note">
-      <b>그래서 증류가 들어온다.</b> 2026년 NTIRE 의 모바일 초해상 챌린지에서
-      상위 접근은 <em>한 단계 확산 교사를 작은 학생으로 증류</em>하고
-      U-Net 을 가지치기한 뒤 경량 디코더를 붙이는 구성이었다.
-      <a href="knowledge-distillation.html">지식 증류</a>와
-      <a href="pruning-sparsity.html">가지치기</a>가 여기서 만난다.
-      영상 쪽에서도 한 단계 확산으로 스트리밍 초해상을 노리는 연구가 나와 있다.
-    </div>
-    <p>
-      마지막으로 실무에서 가장 중요한 점을 짚어 둔다.
-      <strong>초해상은 지어내는 기술이므로 용도를 가린다.</strong>
-      감상용 이미지라면 그럴듯한 세부가 이득이지만,
-      번호판이나 얼굴처럼 <em>지어낸 세부가 판단 근거가 되는</em> 곳에서는 위험하다.
-      모델이 만든 것은 "원래 있었을 법한 것"이지 "원래 있던 것"이 아니다.
-      <a href="hallucination.html">환각</a> 문서에서 본 것과 같은 성질이 이미지에서 나타나는 셈이다.
+      <a href="diffusion-models.html">확산 모델</a>은 학습 데이터에서 익힌 이미지의 규칙성을 활용해 미세한 질감을 추정한다.
+      반복 추론 비용을 줄이기 위해 <a href="knowledge-distillation.html">지식 증류</a>로 단계를 줄이거나 작은 디코더를 사용한다.
+      감상용 사진에 어울리는 세부라도 번호판, 얼굴, 과일 표면의 흠집을 판정하는 근거로 쓰려면 원본에서 다시 확인해야 한다.
+      이미지에서도 <a href="hallucination.html">환각</a>이 일어날 수 있다.
     </p>
   </section>
-"""
+""" + sections()
 
 READING = [
     "Dong et al., <em>Image Super-Resolution Using Deep Convolutional Networks</em> (arXiv:1501.00092) — SRCNN. 딥러닝 초해상의 출발점.",
@@ -308,27 +295,25 @@ READING = [
 
 write(
     "super-resolution.html",
-    title="Super-Resolution — 없는 픽셀을 지어내는 일",
-    eyebrow="Vision · Image Restoration · 2015–2026",
+    title="Super-Resolution · 온디바이스 화질 향상과 영상 초해상도",
+    eyebrow="Vision · Image Restoration · On-device AI",
     h1="Super-Resolution",
-    subtitle="없는 픽셀을 지어내는 일 — 정확함과 그럴듯함은 같은 방향이 아니다",
+    subtitle="온디바이스 화질 향상 · 딸기 씨를 선명하게 만드는 데 몇 장이 필요할까?",
     dek=(
-        "4배 확대에서 저해상 픽셀 하나는 고해상 픽셀 16개에 대응한다. "
-        "같은 입력을 만드는 답이 무수히 많다는 뜻이다. "
-        "픽셀 오차를 줄이면 <strong>그 답들의 평균</strong>이 최적해가 되어 흐려진다 — "
-        "PSNR 은 높은데 눈에는 나쁜 결과가 여기서 나온다. "
-        "그래서 목표를 \"픽셀이 같게\"에서 \"보기에 같게\"로 바꿔야 했다."
+        "휴대폰에서 사진을 확대할 때는 새로 그린 무늬와 실제로 관측한 세부를 구별해야 한다. "
+        "촬영 단계의 RAW 연사부터 모바일 NPU의 단일 이미지 복원, 이전 화면을 기억하는 영상 초해상도까지 살펴본다. "
+        '<a href="#on-device">기술별 선택 기준</a>과 <a href="#experiment">NanoVSR 비교 실험</a>에서 '
+        "화질과 지연을 함께 따져 보자."
     ),
     spec=[
-        ("문제 성격", "불량조건 역문제"),
-        ("MSE 의 함정", "여러 답의 평균"),
-        ("SRGAN", "지각 + 적대 손실"),
-        ("확대 위치", "마지막 (sub-pixel)"),
-        ("실사진 대응", "복합 열화 모델링"),
+        ("복원 목표", "픽셀 정확도와 질감"),
+        ("모바일 추론", "INT8 · FP16"),
+        ("영상 복원", "NanoVSR ×4"),
+        ("실험 입력", "딸기 사진 1장"),
     ],
     body=BODY,
     reading=READING,
     light=LIGHT,
     dark=DARK,
-    date="2026-08-11",
+    date="2027-01-01",
 )

@@ -684,5 +684,19 @@
     "preview": true,
     "transcript": true,
     "sourceUrl": "https://arxiv.org/html/2612.47176v1"
+  },
+  {
+    "kind": "lesson",
+    "episode": 83,
+    "document": "super-resolution",
+    "topic": "온디바이스 초해상도 · NanoVSR",
+    "title": "딸기 씨를 선명하게 만들려면 이전 화면이 필요할까?",
+    "file": "nano-sr/overview.mp4",
+    "duration": "3분 03초",
+    "method": "딸기 사진 한 장으로 만든 영상에 NanoVSR 공식 모델을 실행했습니다. 이전 일곱 장이 화면 전체와 씨 주변의 오차를 어떻게 바꾸는지 비교합니다. Supertonic 3 한국어 F2 해설입니다.",
+    "preview": true,
+    "transcript": true,
+    "experiment": true,
+    "sourceUrl": "https://arxiv.org/html/2607.10495v1"
   }
 ]
