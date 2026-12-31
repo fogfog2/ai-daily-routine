@@ -632,5 +632,18 @@
     "preview": true,
     "transcript": true,
     "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/qwen-image-edit-guide"
+  },
+  {
+    "kind": "lesson",
+    "episode": 79,
+    "document": "snapback-depth",
+    "topic": "SnapBack 깊이 경계 보정",
+    "title": "오렌지 껍질 끝의 점은 왜 허공에 뜰까?",
+    "file": "snapback-depth/overview.mp4",
+    "duration": "1분 46초",
+    "method": "AI Daily 12월 29일 연구 소개. 오렌지와 벽 사이를 입체로 살펴보고, 합성 단면 여덟 칸에서 색 경계를 옮겨 오차를 계산했습니다. 논문 결과와 자체 실험을 구별한 Supertonic 3 한국어 F2 해설입니다.",
+    "preview": true,
+    "transcript": true,
+    "sourceUrl": "https://arxiv.org/html/2612.47022v1"
   }
 ]

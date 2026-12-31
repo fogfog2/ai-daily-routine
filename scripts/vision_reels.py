@@ -227,7 +227,7 @@ def candidate_panel(item):
     if number in THERMAL_SERIES:
         links += '<a href="../videos.html?series=68-70">68–70편 모아보기</a>'
         links += '<a href="#experiment">웹 실험</a><a href="#downloads">실험 자료</a>'
-    if item["document"] == "qwen-iterative-edit":
+    if item["document"] in ("qwen-iterative-edit", "snapback-depth"):
         links += '<a href="#experiment">웹 실험</a><a href="#downloads">실험 자료</a>'
     if item.get("sourceUrl"):
         links += f'<a href="{escape(item["sourceUrl"], quote=True)}">참고 자료</a>'
