@@ -5291,6 +5291,202 @@
           ]
         }
       ]
+    },
+    {
+      "id": "independent-kimi-k32-flash-aa-v511-2026-12-28",
+      "date": "2026-12-28",
+      "observed": "2026-12-31",
+      "title": "Kimi K3.2 Flash · AA v5.1.1 effort·비용",
+      "publisher": "Artificial Analysis",
+      "kind": "independent",
+      "source": "https://artificialanalysis.ai/models/comparisons/kimi-k3-2-flash-vs-kimi-k3-1-pro",
+      "methodology": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "conditions": "12월 28일 effort별 AA 결과 공개, 31일 비교표 재확인. Index 작업당 가중 평균 USD(구독료 아님), 개별 평가 비용 미공개. K3.2 Flash API 백만 토큰 입력 $0.30/출력 $1.20/캐시 $0.006, K3.1 Pro 입력 $2/출력 $10. 이전 v5.1 카드 보존.",
+      "models": [
+        "Kimi K3.2 Flash (low)",
+        "Kimi K3.2 Flash (medium)",
+        "Kimi K3.2 Flash (high)",
+        "Kimi K3.2 Flash (xhigh)",
+        "Kimi K3.2 Flash (max)",
+        "Kimi K3.1 Pro (max)"
+      ],
+      "metrics": [
+        {
+          "name": "AA Intelligence Index v5.1.1",
+          "unit": "점",
+          "values": [
+            {
+              "score": 28,
+              "cost": 0.24
+            },
+            {
+              "score": 33,
+              "cost": 0.4
+            },
+            {
+              "score": 39,
+              "cost": 0.55
+            },
+            {
+              "score": 41,
+              "cost": 0.67
+            },
+            {
+              "score": 44,
+              "cost": 1.13
+            },
+            {
+              "score": 43,
+              "cost": 4.55
+            }
+          ]
+        },
+        {
+          "name": "AutomationBench-AA v1.5",
+          "unit": "%",
+          "values": [
+            {
+              "score": 65.7,
+              "cost": null
+            },
+            {
+              "score": 71.8,
+              "cost": null
+            },
+            {
+              "score": 74.8,
+              "cost": null
+            },
+            {
+              "score": 76.4,
+              "cost": null
+            },
+            {
+              "score": 75.7,
+              "cost": null
+            },
+            {
+              "score": 73.2,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "Terminal-Bench-Science 0.1",
+          "unit": "%",
+          "values": [
+            {
+              "score": 23.3,
+              "cost": null
+            },
+            {
+              "score": 25.7,
+              "cost": null
+            },
+            {
+              "score": 38.6,
+              "cost": null
+            },
+            {
+              "score": 33.3,
+              "cost": null
+            },
+            {
+              "score": 37.6,
+              "cost": null
+            },
+            {
+              "score": 34.3,
+              "cost": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "official-minicpm-o55-2026-12-29",
+      "date": "2026-12-29",
+      "observed": "2026-12-31",
+      "title": "MiniCPM-o 5.5 · 실시간 멀티모달",
+      "publisher": "OpenBMB",
+      "kind": "official",
+      "source": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+      "comparison_source": "https://github.com/OpenBMB/MiniCPM-o",
+      "conditions": "12월 29일 가중치 공개 및 공급사 모델 카드 수치. 각 벤치마크별 공급사 명시 비교군만 기록; 다른 모델 값 미확인(null), 작업당 비용 미공개. 독립 AA LLM Index와 분리.",
+      "models": [
+        "MiniCPM-o 5.5",
+        "Doubao-Seed-Realtime-1.0",
+        "GPT-Live-1",
+        "Gemini 4 Live"
+      ],
+      "metrics": [
+        {
+          "name": "Omni-StreamingEval",
+          "unit": "점",
+          "values": [
+            {
+              "score": 76.6,
+              "cost": null
+            },
+            {
+              "score": 61.5,
+              "cost": null
+            },
+            {
+              "score": null,
+              "cost": null
+            },
+            {
+              "score": null,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "FDB v1.5",
+          "unit": "점",
+          "values": [
+            {
+              "score": 86.4,
+              "cost": null
+            },
+            {
+              "score": null,
+              "cost": null
+            },
+            {
+              "score": 80.1,
+              "cost": null
+            },
+            {
+              "score": null,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "FDB v3",
+          "unit": "점",
+          "values": [
+            {
+              "score": 60,
+              "cost": null
+            },
+            {
+              "score": null,
+              "cost": null
+            },
+            {
+              "score": null,
+              "cost": null
+            },
+            {
+              "score": 59,
+              "cost": null
+            }
+          ]
+        }
+      ]
     }
   ]
 }
