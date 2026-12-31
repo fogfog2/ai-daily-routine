@@ -407,5 +407,7 @@
   "2610.18083": "AReaL-RSI: Adaptive Scaling and Coordination of Recursive Self-Improvement",
   "2612.16657": "UnWSP: Discovering Concept Unlearning Interventions through Weight-Space Programming",
   "2612.47022": "SnapBack: Sharp Object Boundaries without Retraining the Depth Model",
-  "2612.47016": "Bounded Visual-Token Memory for Streaming VLMs: Structural Priors, Granularity, and Readout Dilution"
+  "2612.47016": "Bounded Visual-Token Memory for Streaming VLMs: Structural Priors, Granularity, and Readout Dilution",
+  "2612.39637": "SPAR: Learning VLM Risk from Structured Peer Agreement",
+  "2612.47176": "Toner: Improving Muon and AdamW with Input Geometry"
 }

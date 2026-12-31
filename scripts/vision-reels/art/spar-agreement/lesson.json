@@ -1,0 +1,16 @@
+{
+  "n": 81,
+  "slug": "spar-agreement",
+  "name": "SPAR 답변 위험도",
+  "question": "다른 AI 셋이 모두 반대하면 오답일까?",
+  "gen": "gen_spar.py",
+  "date": "2027-01-01",
+  "day": "2026.12.23",
+  "method": "같은 배 그림에 대해 네 모델의 가상 답변을 놓고, 기준 답과의 불일치와 나머지 세 답 사이의 차이를 따로 계산했습니다.",
+  "tag": "safety",
+  "duration": "1분 46초",
+  "arxiv": "2612.39637",
+  "paper": "SPAR: Learning VLM Risk from Structured Peer Agreement",
+  "table": "S4.T3",
+  "tableTitle": "표 3 · 모델 계열과 데이터가 동시에 바뀐 평가"
+}

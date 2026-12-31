@@ -658,5 +658,31 @@
     "preview": true,
     "transcript": true,
     "sourceUrl": "https://arxiv.org/html/2612.47016v1"
+  },
+  {
+    "kind": "lesson",
+    "episode": 81,
+    "document": "spar-agreement",
+    "topic": "SPAR 답변 위험도",
+    "title": "다른 AI 셋이 모두 반대하면 오답일까?",
+    "file": "spar-agreement/overview.mp4",
+    "duration": "1분 46초",
+    "method": "AI Daily 12월 23일 연구 소개. 같은 배 그림에 대해 네 모델의 가상 답변을 놓고, 기준 답과의 불일치와 나머지 세 답 사이의 차이를 따로 계산했습니다. Supertonic 3 한국어 F2 해설입니다.",
+    "preview": true,
+    "transcript": true,
+    "sourceUrl": "https://arxiv.org/html/2612.39637v1"
+  },
+  {
+    "kind": "lesson",
+    "episode": 82,
+    "document": "toner-geometry",
+    "topic": "Toner 입력 특징 보정",
+    "title": "색 점수만 네 배로 키우면 학습도 달라질까?",
+    "file": "toner-geometry/overview.mp4",
+    "duration": "1분 51초",
+    "method": "AI Daily 12월 29일 연구 소개. 네 가지 가상 과일의 색과 모양 점수로 작은 행렬을 한 번 학습하고, 입력 보정 전후의 출력을 저자 코드와 대조했습니다. Supertonic 3 한국어 F2 해설입니다.",
+    "preview": true,
+    "transcript": true,
+    "sourceUrl": "https://arxiv.org/html/2612.47176v1"
   }
 ]

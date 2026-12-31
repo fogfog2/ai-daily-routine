@@ -1,0 +1,16 @@
+{
+  "n": 82,
+  "slug": "toner-geometry",
+  "name": "Toner 입력 특징 보정",
+  "question": "색 점수만 네 배로 키우면 학습도 달라질까?",
+  "gen": "gen_toner_geometry.py",
+  "date": "2027-01-01",
+  "day": "2026.12.29",
+  "method": "네 가지 가상 과일의 색과 모양 점수로 작은 행렬을 한 번 학습하고, 입력 보정 전후의 출력을 저자 코드와 대조했습니다.",
+  "tag": "training",
+  "duration": "1분 51초",
+  "arxiv": "2612.47176",
+  "paper": "Toner: Improving Muon and AdamW with Input Geometry",
+  "table": "S4.T1",
+  "tableTitle": "표 1 · 같은 양을 학습하는 데 든 시간과 메모리"
+}
