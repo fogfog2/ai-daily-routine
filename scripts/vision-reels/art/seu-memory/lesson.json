@@ -1,0 +1,16 @@
+{
+  "n": 80,
+  "slug": "seu-memory",
+  "name": "SEU-Mem 영상 기억",
+  "question": "여덟 번째 딸기 상자, 초록 스티커는 어느 쪽이었을까?",
+  "gen": "gen_seu_memory.py",
+  "date": "2026-12-31",
+  "day": "2026.12.29",
+  "method": "딸기 상자 22개를 같은 448토큰으로 기억하도록 하고, 초록 스티커의 크기와 등장 순서에 따라 좌우를 구별하는지 확인했습니다.",
+  "tag": "efficiency",
+  "duration": "2분 9초",
+  "arxiv": "2612.47016",
+  "paper": "Bounded Visual-Token Memory for Streaming VLMs: Structural Priors, Granularity, and Readout Dilution",
+  "table": "S5.T3",
+  "tableTitle": "표 3 · 448토큰을 읽는 두 조건의 정답률"
+}

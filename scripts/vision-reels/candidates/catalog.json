@@ -645,5 +645,18 @@
     "preview": true,
     "transcript": true,
     "sourceUrl": "https://arxiv.org/html/2612.47022v1"
+  },
+  {
+    "kind": "lesson",
+    "episode": 80,
+    "document": "seu-memory",
+    "topic": "SEU-Mem 영상 기억",
+    "title": "여덟 번째 딸기 상자, 초록 스티커는 어느 쪽이었을까?",
+    "file": "seu-memory/overview.mp4",
+    "duration": "2분 9초",
+    "method": "AI Daily 12월 29일 연구 소개. 딸기 상자 22개를 같은 448토큰으로 기억하도록 하고, 초록 스티커의 크기와 등장 순서에 따라 좌우를 구별하는지 확인했습니다. Supertonic 3 한국어 F2 해설입니다.",
+    "preview": true,
+    "transcript": true,
+    "sourceUrl": "https://arxiv.org/html/2612.47016v1"
   }
 ]

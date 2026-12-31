@@ -1,0 +1,564 @@
+{
+  "tokens": 448,
+  "recent": 2,
+  "history": 320,
+  "n": 22,
+  "example": 8,
+  "keep": [
+    [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ]
+  ],
+  "cases": [
+    {
+      "px": 80,
+      "frame": 1,
+      "ranks": [
+        1,
+        1
+      ],
+      "full": false,
+      "pooled": true,
+      "pooled_color_only": false
+    },
+    {
+      "px": 80,
+      "frame": 2,
+      "ranks": [
+        1,
+        1
+      ],
+      "full": false,
+      "pooled": true,
+      "pooled_color_only": false
+    },
+    {
+      "px": 80,
+      "frame": 3,
+      "ranks": [
+        1,
+        1
+      ],
+      "full": false,
+      "pooled": true,
+      "pooled_color_only": false
+    },
+    {
+      "px": 80,
+      "frame": 4,
+      "ranks": [
+        1,
+        1
+      ],
+      "full": false,
+      "pooled": true,
+      "pooled_color_only": false
+    },
+    {
+      "px": 80,
+      "frame": 5,
+      "ranks": [
+        1,
+        1
+      ],
+      "full": false,
+      "pooled": true,
+      "pooled_color_only": false
+    },
+    {
+      "px": 80,
+      "frame": 6,
+      "ranks": [
+        1,
+        1
+      ],
+      "full": false,
+      "pooled": true,
+      "pooled_color_only": false
+    },
+    {
+      "px": 80,
+      "frame": 7,
+      "ranks": [
+        1,
+        1
+      ],
+      "full": false,
+      "pooled": true,
+      "pooled_color_only": false
+    },
+    {
+      "px": 80,
+      "frame": 8,
+      "ranks": [
+        1,
+        1
+      ],
+      "full": false,
+      "pooled": true,
+      "pooled_color_only": false
+    },
+    {
+      "px": 80,
+      "frame": 9,
+      "ranks": [
+        1,
+        1
+      ],
+      "full": false,
+      "pooled": true,
+      "pooled_color_only": false
+    },
+    {
+      "px": 80,
+      "frame": 10,
+      "ranks": [
+        1,
+        1
+      ],
+      "full": false,
+      "pooled": true,
+      "pooled_color_only": false
+    },
+    {
+      "px": 80,
+      "frame": 11,
+      "ranks": [
+        1,
+        1
+      ],
+      "full": false,
+      "pooled": true,
+      "pooled_color_only": false
+    },
+    {
+      "px": 80,
+      "frame": 12,
+      "ranks": [
+        1,
+        1
+      ],
+      "full": false,
+      "pooled": true,
+      "pooled_color_only": false
+    },
+    {
+      "px": 80,
+      "frame": 13,
+      "ranks": [
+        1,
+        1
+      ],
+      "full": false,
+      "pooled": true,
+      "pooled_color_only": false
+    },
+    {
+      "px": 80,
+      "frame": 14,
+      "ranks": [
+        1,
+        1
+      ],
+      "full": false,
+      "pooled": true,
+      "pooled_color_only": false
+    },
+    {
+      "px": 80,
+      "frame": 15,
+      "ranks": [
+        1,
+        1
+      ],
+      "full": false,
+      "pooled": true,
+      "pooled_color_only": false
+    },
+    {
+      "px": 80,
+      "frame": 16,
+      "ranks": [
+        1,
+        1
+      ],
+      "full": true,
+      "pooled": true,
+      "pooled_color_only": false
+    },
+    {
+      "px": 80,
+      "frame": 17,
+      "ranks": [
+        1,
+        1
+      ],
+      "full": true,
+      "pooled": true,
+      "pooled_color_only": false
+    },
+    {
+      "px": 80,
+      "frame": 18,
+      "ranks": [
+        1,
+        1
+      ],
+      "full": true,
+      "pooled": true,
+      "pooled_color_only": false
+    },
+    {
+      "px": 80,
+      "frame": 19,
+      "ranks": [
+        1,
+        1
+      ],
+      "full": true,
+      "pooled": true,
+      "pooled_color_only": false
+    },
+    {
+      "px": 80,
+      "frame": 20,
+      "ranks": [
+        1,
+        1
+      ],
+      "full": true,
+      "pooled": true,
+      "pooled_color_only": false
+    },
+    {
+      "px": 80,
+      "frame": 21,
+      "ranks": [
+        1,
+        1
+      ],
+      "full": true,
+      "pooled": true,
+      "pooled_color_only": true
+    },
+    {
+      "px": 80,
+      "frame": 22,
+      "ranks": [
+        1,
+        1
+      ],
+      "full": true,
+      "pooled": true,
+      "pooled_color_only": true
+    },
+    {
+      "px": 24,
+      "frame": 1,
+      "ranks": [
+        17,
+        17
+      ],
+      "full": false,
+      "pooled": false,
+      "pooled_color_only": false
+    },
+    {
+      "px": 24,
+      "frame": 2,
+      "ranks": [
+        17,
+        17
+      ],
+      "full": false,
+      "pooled": false,
+      "pooled_color_only": false
+    },
+    {
+      "px": 24,
+      "frame": 3,
+      "ranks": [
+        17,
+        17
+      ],
+      "full": false,
+      "pooled": false,
+      "pooled_color_only": false
+    },
+    {
+      "px": 24,
+      "frame": 4,
+      "ranks": [
+        17,
+        17
+      ],
+      "full": false,
+      "pooled": false,
+      "pooled_color_only": false
+    },
+    {
+      "px": 24,
+      "frame": 5,
+      "ranks": [
+        17,
+        17
+      ],
+      "full": false,
+      "pooled": false,
+      "pooled_color_only": false
+    },
+    {
+      "px": 24,
+      "frame": 6,
+      "ranks": [
+        17,
+        17
+      ],
+      "full": false,
+      "pooled": false,
+      "pooled_color_only": false
+    },
+    {
+      "px": 24,
+      "frame": 7,
+      "ranks": [
+        17,
+        17
+      ],
+      "full": false,
+      "pooled": false,
+      "pooled_color_only": false
+    },
+    {
+      "px": 24,
+      "frame": 8,
+      "ranks": [
+        17,
+        17
+      ],
+      "full": false,
+      "pooled": false,
+      "pooled_color_only": false
+    },
+    {
+      "px": 24,
+      "frame": 9,
+      "ranks": [
+        17,
+        17
+      ],
+      "full": false,
+      "pooled": false,
+      "pooled_color_only": false
+    },
+    {
+      "px": 24,
+      "frame": 10,
+      "ranks": [
+        17,
+        17
+      ],
+      "full": false,
+      "pooled": false,
+      "pooled_color_only": false
+    },
+    {
+      "px": 24,
+      "frame": 11,
+      "ranks": [
+        17,
+        17
+      ],
+      "full": false,
+      "pooled": false,
+      "pooled_color_only": false
+    },
+    {
+      "px": 24,
+      "frame": 12,
+      "ranks": [
+        17,
+        17
+      ],
+      "full": false,
+      "pooled": false,
+      "pooled_color_only": false
+    },
+    {
+      "px": 24,
+      "frame": 13,
+      "ranks": [
+        17,
+        17
+      ],
+      "full": false,
+      "pooled": false,
+      "pooled_color_only": false
+    },
+    {
+      "px": 24,
+      "frame": 14,
+      "ranks": [
+        17,
+        17
+      ],
+      "full": false,
+      "pooled": false,
+      "pooled_color_only": false
+    },
+    {
+      "px": 24,
+      "frame": 15,
+      "ranks": [
+        17,
+        17
+      ],
+      "full": false,
+      "pooled": false,
+      "pooled_color_only": false
+    },
+    {
+      "px": 24,
+      "frame": 16,
+      "ranks": [
+        17,
+        17
+      ],
+      "full": true,
+      "pooled": false,
+      "pooled_color_only": false
+    },
+    {
+      "px": 24,
+      "frame": 17,
+      "ranks": [
+        17,
+        17
+      ],
+      "full": true,
+      "pooled": false,
+      "pooled_color_only": false
+    },
+    {
+      "px": 24,
+      "frame": 18,
+      "ranks": [
+        17,
+        17
+      ],
+      "full": true,
+      "pooled": false,
+      "pooled_color_only": false
+    },
+    {
+      "px": 24,
+      "frame": 19,
+      "ranks": [
+        17,
+        17
+      ],
+      "full": true,
+      "pooled": false,
+      "pooled_color_only": false
+    },
+    {
+      "px": 24,
+      "frame": 20,
+      "ranks": [
+        17,
+        17
+      ],
+      "full": true,
+      "pooled": false,
+      "pooled_color_only": false
+    },
+    {
+      "px": 24,
+      "frame": 21,
+      "ranks": [
+        17,
+        17
+      ],
+      "full": true,
+      "pooled": true,
+      "pooled_color_only": true
+    },
+    {
+      "px": 24,
+      "frame": 22,
+      "ranks": [
+        17,
+        17
+      ],
+      "full": true,
+      "pooled": true,
+      "pooled_color_only": true
+    }
+  ],
+  "top": [
+    [
+      1,
+      54,
+      38,
+      22,
+      49,
+      33,
+      36,
+      52,
+      17,
+      35,
+      20,
+      51,
+      50,
+      34,
+      19
+    ],
+    [
+      54,
+      38,
+      22,
+      49,
+      33,
+      36,
+      52,
+      17,
+      35,
+      20,
+      51,
+      50,
+      34,
+      19,
+      3
+    ]
+  ]
+}

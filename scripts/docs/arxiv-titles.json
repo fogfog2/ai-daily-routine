@@ -406,5 +406,6 @@
   "2605.19729": "LIFT and PLACE: A Simple, Stable, and Effective Knowledge Distillation Framework for Lightweight Diffusion Models",
   "2610.18083": "AReaL-RSI: Adaptive Scaling and Coordination of Recursive Self-Improvement",
   "2612.16657": "UnWSP: Discovering Concept Unlearning Interventions through Weight-Space Programming",
-  "2612.47022": "SnapBack: Sharp Object Boundaries without Retraining the Depth Model"
+  "2612.47022": "SnapBack: Sharp Object Boundaries without Retraining the Depth Model",
+  "2612.47016": "Bounded Visual-Token Memory for Streaming VLMs: Structural Priors, Granularity, and Readout Dilution"
 }
