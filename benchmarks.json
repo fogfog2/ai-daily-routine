@@ -5487,6 +5487,169 @@
           ]
         }
       ]
+    },
+    {
+      "id": "independent-grok5-aa-v511-2026-12-31",
+      "date": "2026-12-31",
+      "observed": "2027-01-01",
+      "title": "Grok 5 · AA v5.1.1 성능과 비용",
+      "publisher": "Artificial Analysis",
+      "kind": "independent",
+      "source": "https://artificialanalysis.ai/articles/grok-5",
+      "comparison_source": "https://artificialanalysis.ai/models/grok-4-7",
+      "methodology": "https://artificialanalysis.ai/models/grok-5",
+      "conditions": "12월 31일 AA 원 발표 및 1월 1일 Grok 4.7 모델 페이지 관측(34점/$14.48; 발표의 +25점은 반올림/시점 차이 가능). Grok 5 요청 기반 제한 접근, 일반 공개 API 아님. 가중 작업당 토큰 USD는 구독료가 아님. 개별 평가 비용 및 미확인 high 세부 결과 null.",
+      "models": [
+        "Grok 5 (high)",
+        "Grok 5 (max)",
+        "Grok 4.7 (xhigh)"
+      ],
+      "metrics": [
+        {
+          "name": "AA Intelligence Index v5.1.1",
+          "unit": "점",
+          "values": [
+            {
+              "score": 60,
+              "cost": 2.98
+            },
+            {
+              "score": 60,
+              "cost": 6.97
+            },
+            {
+              "score": 34,
+              "cost": 14.48
+            }
+          ]
+        },
+        {
+          "name": "Terminal-Bench 4.1",
+          "unit": "%",
+          "values": [
+            {
+              "score": null,
+              "cost": null
+            },
+            {
+              "score": 68,
+              "cost": null
+            },
+            {
+              "score": 25,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "Terminal-Bench-Science 0.1",
+          "unit": "%",
+          "values": [
+            {
+              "score": null,
+              "cost": null
+            },
+            {
+              "score": 79,
+              "cost": null
+            },
+            {
+              "score": 13,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "AA-Briefcase v1.1",
+          "unit": "Elo",
+          "values": [
+            {
+              "score": null,
+              "cost": null
+            },
+            {
+              "score": 1822,
+              "cost": null
+            },
+            {
+              "score": 1628,
+              "cost": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "official-cradiov5b-2026-12-28",
+      "date": "2026-12-28",
+      "observed": "2027-01-01",
+      "title": "C-RADIOv5-B · 소형 비전 인코더 비교",
+      "publisher": "NVIDIA",
+      "kind": "official",
+      "source": "https://huggingface.co/nvidia/C-RADIOv5-B",
+      "conditions": "공급사 기존 B 모델과 신규 B 모델 비교. ImageNet-1k 50,000 validation, short side 512 aspect ratio, FP32/TF32. Zero-shot text adaptor도 변경; KNN k=20 정규화 임베딩. ADE20K/VOC linear probe 40,000 iterations 512 crop/sliding window, best checkpoint. 작업당 가격 미공개.",
+      "models": [
+        "C-RADIOv5-B",
+        "C-RADIOv3-B"
+      ],
+      "metrics": [
+        {
+          "name": "ImageNet-1k zero-shot top1",
+          "unit": "%",
+          "values": [
+            {
+              "score": 81.1,
+              "cost": null
+            },
+            {
+              "score": 71.01,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "ImageNet-1k KNN top1",
+          "unit": "%",
+          "values": [
+            {
+              "score": 85.12,
+              "cost": null
+            },
+            {
+              "score": 81.64,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "ADE20K linear probe mIoU",
+          "unit": "%",
+          "values": [
+            {
+              "score": 53.18,
+              "cost": null
+            },
+            {
+              "score": 50.79,
+              "cost": null
+            }
+          ]
+        },
+        {
+          "name": "Pascal VOC linear probe mIoU",
+          "unit": "%",
+          "values": [
+            {
+              "score": 88.2,
+              "cost": null
+            },
+            {
+              "score": 86.21,
+              "cost": null
+            }
+          ]
+        }
+      ]
     }
   ]
 }

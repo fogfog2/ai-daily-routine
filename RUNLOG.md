@@ -4,6 +4,7 @@
 
 | 날짜 | 결과 | 건수 | 분류 구성 / 비고 |
 |---|---|---|---|
+| 2027-01-01 | 일회성 뉴스·최신 모델 갱신 | 연구·비전기술 3건·제품 2건 / 비교 2건 | 30일 UTC Typed Streaming Decisions, Weight-Space 3D localization; 28일 C-RADIOv5-B; 30일 Qwen-Audio-4, 31일 Grok 5 독립 평가. Grok 5 제한 접근, AA v5.1.1 점수·비용과 C-RADIO 제조사 비교 별도, Qwen ASR WER/분당 비용은 뉴스에만. 원 날짜·기존 비교 보존, 원본 Python validate(기존 base+새 카드) 및 parse_day(수정한 3일) 메모리 검사 통과, 전체 쓰기 빌드 미실행. 자동 일정 변경 없음. |
 | 2026-12-31 | 일회성 뉴스·최신 모델 갱신 | 연구 3건·모델 2건 / 비교 2건 | 29~30일 원 발표: Toner, SEU-Mem, SnapBack, MiniCPM-o 5.5 가중치, Qwen-Image-3.5. AA Kimi K3.2 Flash v5.1.1 effort·비용 공개 비교 및 MiniCPM 공급사 실시간 평가 추가. Qwen 비교 점수 미확인, 가격만 뉴스에 기록. 접근 못한 자료: AA 일부 날짜별 changelog 링크, Qwen 블로그 직접 열기 실패(공식 Alibaba Cloud 가이드 대체 확인). 원본 Python validate(기존 base+새 카드)·parse_day(신규 두 날짜) 메모리 검사 통과, 전체 쓰기 빌드 미실행. 중복·이전 데이터 보존 확인. 자동 일정 변경 없음. |
 | 2026-12-28 | 일회성 뉴스·최신 모델 갱신 | 연구·평가 3건·모델 2건 / 비교 8건 | 24일 원 발표 누락 보강: Looped WSP, StreamFork, DeepRSI v1.1, Hy4.1 flash, Ling-3.3-flash(25일 평가). AA v5.1.1의 5개 effort 비교 별도 보존, 공급사 비교·독립 평가 분리. 기존 아카이브·역사적 지표·기술 문서 유지. JS 대체 파서 및 스키마·중복·열 수·이전 데이터 검사, Python 전체 빌드 미실행. 자동 일정 변경 없음. |
 | 2026-12-25 | 일회성 기술 문서 검토·게시 (12/24 검토) | 기존 1편 보강 | [Model Soups](https://fogfog2.github.io/ai-concepts/docs/model-soups.html): 2층 선형 설명용 예제 4x vs 6.25x, 가상 AP 명시, ICML 2022 표 4의 동일 비교군 수치 90.72→90.94%·84.38→85.02%, 논문과 공개 코드의 동률 규칙 구분. 12/24 생성기 AST·12개 예제·대상 HTML check.py 통과, 생성기 본문 기존 HTML과 일치 확인. 체크아웃 미비로 전체 ship-docs 미실행. 12/25 커넥터로 원본 및 공개 HTML main 반영, 다른 기술 및 영상·뉴스·벤치마크 보존, 자동 일정 변경 없음. |
