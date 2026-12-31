@@ -1,153 +1,204 @@
-"""Print and reproduction package generated from the exact film data."""
+"""Produce the WSP handout, replay data and sprites from the recorded experiment."""
 
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from experiment import generate
-from graphics import BG, DATA, HERE, HOT, INK, OUT, TEAL, WORK, Image, L, M, line, txt
-from playwright.sync_api import sync_playwright
-from scenes import plate
+from film import line, roundbox, txt
+from graphics import (
+    DATA,
+    FULL,
+    HERE,
+    MEAS,
+    OUT,
+    TOUCH,
+    WORK,
+    D,
+    answer,
+    paste,
+    photo,
+    view,
+)
+from graphics import (
+    RED as TAGGED,
+)
+from PIL import Image
+from reportlab import rl_config
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.pdfgen.canvas import Canvas
+
+PAPER_URL = "https://rikiyat.github.io/blog/weight-space-programming/"
+SITE = "https://fogfog2.github.io/ai-concepts/docs/wsp-lab.html#experiment"
+INK = "#102236"
+TEAL = "#00695d"
+MUTE = "#485f71"
+RED = "#b84221"
+BLUE = "#005585"
+PAPER = "#f7f8f6"
+GRID = "#c4d2d6"
+
+
+def label(p, x, y, s, sz=50, c=INK, w=1250):
+    txt(p, x, y, s, sz, c, "b", "l", w)
+
+
+def page(k, title, footer):
+    p = Image.new("RGB", (3000, 1750), PAPER)
+    label(
+        p,
+        114,
+        105,
+        "AI CONCEPTS     /     WSP      +      LAB",
+        45,
+        TEAL,
+    )
+    txt(p, 2878, 105, f"2027.01.01     /     0{k}", 45, MUTE, "mb", "r")
+    line(p, (115, 168), (2880, 168), INK, 4)
+    label(p, 112, 285, title, 93, INK, 2770)
+    line(p, (115, 1568), (2880, 1568), GRID, 3)
+    label(p, 116, 1650, footer, 42, MUTE, 2700)
+    return p
+
 
 NOTES = [
-    (
-        "가상 검사대와 정답 규칙",
-        "위치와 조명을 따로 기록한다",
-        "60 × 40 × 6 mm 금속판의 관통 구멍 지름은 10 mm다. 위치 센서가 중심 편차를 정확하게 알려 준다고 가정한다. 실제 카메라에서 추출한 측정값은 사용하지 않았다.",
-        "중심 편차가 1 mm 이상이면 불량이다. 밝은 조명 아래서 편차가 0.8 mm인 정상 판이 거부됐다. 판을 그대로 둔 채 조명만 바꿔도 판정이 바뀌는지 확인한다.",
-    ),
-    (
-        "가중치를 직접 편집하는 두 단계",
-        "실패를 확인하고 한 번에 한 값만 바꾼다",
-        "밝기 지수는 어두울 때 −1, 보통일 때 0, 밝을 때 +1이다. 점수가 판정 기준 이상이면 거부한다. 밝은 조건의 정상 판은 원본 점수가 1.2다. 기준을 올려도, 밝기 계수를 없애도 이 사례는 해결된다.",
-        "WSP에서 언어 모델은 목표와 대상 가중치를 읽고 수정할 값을 제안한다. 여기서는 직접 정한 수치로 원리를 보였다. 언어 모델이 스스로 수정안을 찾아낸 실험은 아니다.",
-    ),
-    (
-        "조명 세 가지에서 생긴 오판",
-        "실패 한 건을 고친 뒤 다른 입력을 살핀다",
-        "여섯 형상을 조명 세 가지에서 반복했다. 각 방식에서 정상 9건과 불량 9건을 판정했다. 밝은 6건은 설계에, 나머지 12건은 보존 확인에 썼다. 18개 조건은 독립 표본이 아니다.",
-        "밝기 항을 뺀 후처리도 B와 같은 결과를 낸다. 센서가 0.2 mm만큼 작게 읽으면 편차 1 mm인 판을 세 번 놓친다. 프롬프트에 비교할 보정 방법과 새 조건의 허용 오류를 명시한다.",
-    ),
+    [
+        "입력은 840 × 720 픽셀 합성 팩이다. 각 픽셀의 빨강 값이 82 이상이며 초록의 1.5배 이상, 파랑의 1.4배 이상이면 남긴다.",
+        "대각선을 포함해 서로 이어진 픽셀 600개 이상을 한 덩어리로 센다. 위에서 190픽셀까지는 가격표가 붙는 구역이다.",
+        "왼쪽과 오른쪽은 같은 배치다. 파란 가격표는 색 조건에 걸리지 않으므로 원래 검사기도 수량을 맞힌다.",
+    ],
+    [
+        "WSP 원 연구에서는 언어 모델이 가중치를 읽고 고치는 코드를 작성했다. 여기서는 두 입력을 받는 마지막 한 층을 사람이 직접 고쳤다.",
+        "두 팩 모두 원래 출력은 6이다. 편향만 바꾸면 두 값이 함께 움직인다. 위쪽에서 센 개수에 곱하는 가중치를 0에서 −1로 바꾸면 구분할 수 있다.",
+        "이 계산에서는 원래 출력에서 위쪽 개수를 빼는 후처리와 직접 편집이 똑같이 작동한다. 더 복잡한 신경망에도 성립한다는 뜻은 아니다.",
+    ],
+    [
+        "보통 팩은 4·5·6알과 가격표 없음·파랑·빨강을 두 배치로 그린 18장이다. 겹침 팩은 6알만 같은 가격표와 두 배치로 조합한 6장이다.",
+        "겹침 팩 중 빨간 가격표가 있는 2장은 원래 검사기가 개수를 맞힌다. 토마토에서 빠진 하나와 가격표에서 더한 하나가 우연히 상쇄됐다.",
+        "한 알씩 분리하는 과정과 가격표 구역이 고정된다는 조건을 따로 확인해야 한다. 실제 매장에서의 정확도나 언어 모델의 편집 성공률은 측정하지 않았다.",
+    ],
 ]
 
 
-def figures():
-    for i, (title, *_) in enumerate(NOTES, 1):
-        im = Image.new("RGB", (3000, 1670), BG)
-        txt(
-            im,
-            125,
-            123,
-            "WEIGHT SPACE PROGRAMMING    /    0" + str(i),
-            48,
-            TEAL,
-            "mb",
-            "l",
-        )
-        txt(im, 120, 304, title, 105, INK, "b", "l")
-        line(im, (120, 442), (2880, 442), L, 4)
-        if i == 1:
-            model = Image.new("RGB", (1510, 1120), BG)
-            plate(model, 755, 500, 19.8, 0.42, 0.9, 0.8)
-            im.paste(model, (0, 495))
-            rows = [
-                "가상 판   60 × 40 × 6 mm",
-                "구멍 지름   10 mm",
-                "중심 편차   0.8 mm",
-                "불량 조건   편차 ≥ 1 mm",
-                "기대 판정   정상",
-            ]
-            for j, v in enumerate(rows):
-                txt(im, 1650, 660 + 190 * j, v, 67, TEAL if j == 4 else INK, "b", "l")
-        elif i == 2:
+def draw():
+    p = page(
+        1,
+        "다섯 알인데 여섯 알로 보인 이유",
+        "직접 생성한 합성 입력   /   같은 배치의 5알 팩 2장   /   가운데는 왼쪽 입력에서 추출한 빨간 영역",
+    )
+    for j, (name, mask, title) in enumerate(
+        [
+            (TAGGED, False, "빨간 가격표"),
+            (TAGGED, True, "검사기가 센 영역"),
+            ("A-5-blue", False, "파란 가격표로 교체"),
+        ]
+    ):
+        x = 570 + j * 930
+        txt(p, x, 495, title, 61, TEAL)
+        paste(p, view(name, mask), x, 960)
+        if mask:
+            roundbox(p, x - 418, 603, 835, 185, 30, None, "#ffdd7a", 8)
+        r, b = DATA[name]["x"]
+        txt(p, x, 1435, f"전체 {r}개   ·   위쪽 {b}개", 60, RED if b else TEAL)
+    p.save(OUT / "figure-1.png")
+    p = page(
+        2,
+        "전체 개수에서 무엇을 뺄까?",
+        "합성 입력 2장   /   R은 전체, P는 위쪽 띠의 빨간 덩어리 수   /   원래 가중치 [1, 0], 편집 후 [1, −1]   /   단위는 알",
+    )
+    xs = [395, 978, 1462, 2040, 2636]
+    for x, title in zip(
+        xs, ["포장", "정답", "원본   R", "편향   R − 1", "편집   R − P"]
+    ):
+        txt(p, x, 488, title, 54, MUTE)
+    for j, name in enumerate([TAGGED, FULL]):
+        y = 815 + 485 * j
+        line(p, (115, y - 247), (2876, y - 247), GRID, 3)
+        paste(p, photo(name, False, 410), xs[0], y)
+        truth = DATA[name]["truth"]
+        txt(p, xs[1], y, truth, 94, INK)
+        for x, method in zip(xs[2:], ["base", "bias", "patch"]):
+            a = answer(name, method)
+            r, b = DATA[name]["x"]
+            eq = {
+                "base": str(a),
+                "bias": f"{r} − 1 = {a}",
+                "patch": f"{r} − {b} = {a}",
+            }[method]
+            col = TEAL if a == truth else RED
+            txt(p, x, y - 35, eq, 76, col)
+            txt(p, x, y + 84, "정답" if a == truth else "오답", 41, col)
+    p.save(OUT / "figure-2.png")
+    p = page(
+        3,
+        "두 알이 붙으면 가중치를 고쳐도 놓친다",
+        "합성 팩 총 24장   /   맞힌 장수 ÷ 조건별 전체 장수   /   오른쪽은 가격표가 빨간 6알 팩의 겹친 부분",
+    )
+    for x, title in zip(
+        [406, 1026, 1570, 2400],
+        ["계산 방식", "보통 팩", "겹침 팩", "두 알이 한 덩어리로"],
+    ):
+        txt(p, x, 486, title, 56, MUTE)
+    for j, (name, method) in enumerate(
+        zip(["원본", "항상 1 빼기", "가중치 편집", "출력에서 P 빼기"], D)
+    ):
+        y = 696 + 233 * j
+        line(p, (115, y - 112), (1810, y - 112), GRID, 3)
+        txt(p, 406, y, name, 57, INK)
+        for x, key, n in [(1026, "hits", 18), (1570, "stress", 6)]:
             txt(
-                im,
-                1500,
-                630,
-                "점수 = 편차의 수치 (mm) + 밝기 계수 × 밝기 지수",
-                77,
-                TEAL,
+                p, x, y, f"{D[method][key]} / {n}", 72, RED if key == "stress" else TEAL
             )
-            cols = [["밝음  /  편차 0.8 mm", "밝기 계수", "판정 기준", "점수", "판정"]]
-            for key, label in zip(
-                ["base", "threshold", "patch"],
-                ["원본", "A   기준 변경", "B   가중치 편집"],
-            ):
-                v = DATA[key]
-                r = v["rows"][2]
-                cols.append(
-                    [
-                        label,
-                        v["weight"],
-                        v["threshold"],
-                        r["score"],
-                        "거부" if r["reject"] else "통과",
-                    ]
-                )
-            for j, row in enumerate(cols):
-                for x, v in zip([600, 1340, 1820, 2280, 2690], row):
-                    txt(
-                        im,
-                        x,
-                        864 + 194 * j,
-                        v,
-                        62,
-                        M if not j else HOT if v == "거부" else INK,
-                    )
-        else:
-            cols = [["조건별 건수", "정상 거부 / 9", "불량 누락 / 9", "전체 오판 / 18"]]
-            for key, label in zip(
-                DATA,
-                ["원본", "A   기준 1.4", "B   밝기 계수 0", "B + 센서 오차 −0.2 mm"],
-            ):
-                v = DATA[key]
-                cols.append([label, v["fp"], v["fn"], v["fp"] + v["fn"]])
-            for j, row in enumerate(cols):
-                for x, v in zip([615, 1440, 1990, 2580], row):
-                    txt(
-                        im,
-                        x,
-                        590 + 222 * j,
-                        v,
-                        64,
-                        M if not j else TEAL if j == 3 else HOT if j == 4 else INK,
-                    )
-        im.save(OUT / f"figure-{i}.png")
+    for j, mask in enumerate([False, True]):
+        paste(
+            p,
+            view(TOUCH, mask).crop((304, 429, 682, 690)).resize((605, 418)),
+            2400,
+            804 + 473 * j,
+        )
+    p.save(OUT / "figure-3.png")
 
 
-def package():
-    assert generate() == DATA
-    with ZipFile(OUT / "experiment.zip", "w", compression=ZIP_DEFLATED) as z:
-        z.write(HERE / "experiment.py", "experiment.py")
-        z.write(HERE / "experiment.md", "README.md")
-        z.write(WORK / "values.json", "values.json")
-    doc = """<!doctype html><html lang="ko"><meta charset="utf-8"><title>WSP · 가중치 편집 실험</title>
-    <style>@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font-family:'Noto Sans KR',sans-serif;word-break:keep-all;color:#162634}
-    section{padding:17mm;width:210mm;height:296mm;position:relative;break-before:page}
-    header{color:#106C64;font-size:11pt;font-weight:700;margin-bottom:9mm}
-    img{width:100%}h1{font-size:18pt;margin:9mm 0 5mm}p{font-size:12pt;line-height:1.83}
-    footer{position:absolute;bottom:15mm;width:176mm;border-top:1px solid #acc1c1;padding-top:5mm;font-size:10pt}a{color:#106c64}</style>"""
-    for i, (_, title, first, second) in enumerate(NOTES, 1):
-        doc += f"""<section><header>AI CONCEPTS　 /　가중치 직접 편집　　　　　합성 실험 　 0{i} / 03</header>
-        <img src="{OUT.as_uri()}/figure-{i}.png"><h1>{title}</h1><p>{first}</p><p>{second}</p>
-        <footer>원 보고　<a href="https://rikiyat.github.io/blog/weight-space-programming/">Takehi et al. · Sparks of Weight-Space Programming (2026)</a><br>
-        대조군 설계 참고　<a href="https://arxiv.org/abs/2612.35333">Metzl et al. · arXiv 2612.35333</a></footer></section>"""
-    page = WORK / "note.html"
-    page.write_text(doc, encoding="utf8")
-    with sync_playwright() as p:
-        b = p.chromium.launch(channel="chrome")
-        tab = b.new_page()
-        tab.goto(page.as_uri())
-        tab.emulate_media(media="print")
-        tab.evaluate("document.fonts.ready")
-        assert tab.evaluate("[...document.images].every(i=>i.naturalWidth===3000)")
-        assert tab.evaluate(
-            "[...document.querySelectorAll('footer')].every(f=>f.getBoundingClientRect().top>f.previousElementSibling.getBoundingClientRect().bottom)"
-        )
-        tab.pdf(
-            path=OUT / "wsp-lab.pdf", prefer_css_page_size=True, print_background=True
-        )
-        b.close()
+def sprites():
+    for mask, file in [(False, "packs.webp"), (True, "masks.png")]:
+        atlas = Image.new("RGB", (4 * 448, 6 * 384))
+        for j, row in enumerate(MEAS):
+            atlas.paste(photo(row["id"], mask, 448), (448 * (j % 4), 384 * (j // 4)))
+        atlas.save(OUT / file, quality=92, method=5, optimize=True)
+
+
+def notes():
+    rl_config.useA85 = False
+    pdfmetrics.registerFont(TTFont("KR", "C:/Windows/Fonts/malgun.ttf"))
+    c = Canvas(str(OUT / "wsp-lab.pdf"), pagesize=(842, 595))
+    c.setTitle("WSP 검증 실험 · 방울토마토와 가격표")
+    c.setAuthor("AI Concepts")
+    for i, paragraph in enumerate(NOTES, 1):
+        c.drawImage(str(OUT / f"figure-{i}.png"), 25, 124, 792, 462)
+        c.setFont("KR", 11)
+        c.setFillColorRGB(0.06, 0.14, 0.23)
+        for j, s in enumerate(paragraph):
+            assert pdfmetrics.stringWidth(s, "KR", 11) < 785
+            c.drawString(52, 100 - 21 * j, s)
+        c.setFont("KR", 10)
+        c.setFillColorRGB(0.01, 0.42, 0.37)
+        for j, (s, url) in enumerate([("원 보고", PAPER_URL), ("웹 실험", SITE)]):
+            x = 52 + 132 * j
+            c.drawString(x, 33, s)
+            c.linkURL(url, (x, 28, x + 108, 50))
+        c.showPage()
+    c.save()
 
 
 if __name__ == "__main__":
-    figures()
-    package()
+    draw()
+    notes()
+    sprites()
+    with ZipFile(OUT / "experiment.zip", "w", ZIP_DEFLATED) as z:
+        for name in ("experiment.py", "scenes.py"):
+            z.write(HERE / name, name)
+        z.write(HERE / "experiment.md", "README.md")
+        for name in ("values.json", "measurements.json"):
+            z.write(WORK / name, name)
+        for name in [TAGGED, FULL, TOUCH]:
+            for folder in ("inputs", "masks"):
+                file = f"{folder}/{name}.png"
+                z.write(WORK / file, file)

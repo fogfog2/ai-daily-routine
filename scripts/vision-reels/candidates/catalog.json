@@ -491,14 +491,14 @@
     "kind": "lesson",
     "document": "wsp-lab",
     "topic": "Weight Space Programming",
-    "title": "WSP 검증 실험 · 같은 부품인데 왜 불량이 됐을까?",
+    "title": "WSP 검증 실험 · 방울토마토 다섯 알을 왜 여섯 알로 셌을까?",
     "file": "wsp-lab/overview.mp4",
-    "duration": "1분 45초",
-    "method": "가상 금속판의 3D 투영과 선형 분류기의 18개 판정 결과를 그렸습니다. Supertonic 3 한국어 F2로 수정 전후의 차이를 해설합니다.",
+    "duration": "2분 06초",
+    "method": "합성 팩 24장에서 직접 추출한 빨간 영역으로 가중치 편집과 보정을 비교했습니다. Supertonic 3 한국어 F2로 겹친 두 알을 놓치는 이유를 설명합니다.",
     "preview": true,
     "transcript": true,
     "sourceUrl": "https://rikiyat.github.io/blog/weight-space-programming/",
-    "revision": "20261226"
+    "revision": "20270101-tomato"
   },
   {
     "kind": "lesson",

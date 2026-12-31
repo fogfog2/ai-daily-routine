@@ -1,26 +1,36 @@
-# WSP 검증 실험
+# WSP 검증 실험 · 방울토마토와 가격표
 
-[실험 설계와 경계 조건](experiment.md) · [대본](story.txt) · [허브 관리](../../../../wsp/README.md)
+[실험 설계와 재현](experiment.md) · [대본](story.txt) · [허브 관리](../../../../wsp/README.md)
 
-실험 코드만 실행할 때는 Python 3.10 이상과 표준 라이브러리를 쓴다. 영상은 프로젝트 공통 Supertonic 3 한국어 F2 프로필과 art/vit/speech.py를 사용한다. Python 3.12, NumPy, Pillow, PyAV, imageio-ffmpeg, soundfile, Supertonic, Playwright, Chrome과 Windows Noto Sans KR 가변 글꼴, Consolas가 있는 제작 환경에서 두 저장소와 video-runtime의 상위 폴더를 기준으로 실행한다.
+실험에는 Python 3.12, NumPy, Pillow, OpenCV가 필요하다. 영상은 공통 Supertonic 3 한국어 F2 프로필과 art/vit/speech.py를 쓴다. PyAV, imageio-ffmpeg, soundfile, Supertonic, ReportLab, pypdf, Playwright, Chrome, Windows 글꼴 Noto Sans KR 가변체, 맑은 고딕, Segoe UI와 Consolas가 있는 제작 환경에서 실행한다.
 
 ```powershell
 $py = (Resolve-Path video-runtime/venv/Scripts/python.exe).Path
 $art = (Resolve-Path ai-daily-routine/scripts/vision-reels/art/wsp-lab).Path
-New-Item -ItemType Directory -Force video-runtime/wsp-lab | Out-Null
-Push-Location video-runtime/wsp-lab
-& $py "$art/experiment.py"
-Pop-Location
+$env:WSP_LAB_WORK = Join-Path $PWD video-runtime/wsp-tomatoes
+& $py "$art/experiment.py" $env:WSP_LAB_WORK
 & $py "$art/voice_track.py"
 & $py "$art/film.py" proof
 & $py "$art/film.py" render
 & $py "$art/package.py"
-& $py "$art/verify.py"
-& $py ai-daily-routine/scripts/docs/gen_wsp_lab.py
+& $py ai-daily-routine/scripts/docs/gen_wsp_lab.py ai-concepts
 ```
 
-음성 모델은 video-runtime/supertonic-3을 기본으로 읽는다. WSP_LAB_MODEL, WSP_LAB_WORK, WSP_LAB_OUT 환경 변수로 모델, 중간 작업, 영상 출력 폴더를 지정할 수 있다. 위치를 바꾸면 values.json도 해당 작업 폴더에 생성한다. 실험 코드 수정 후에는 판정표와 본문, 도판 및 내레이션이 일치하는지 다시 확인한다.
+기본 모델은 video-runtime/supertonic-3이다. WSP_LAB_MODEL과 WSP_LAB_OUT으로 모델과 출력을 바꾼다. measurements.json을 기존 기록과 대조한다. 입력을 새로 만들면 기록과 대본, 문서의 숫자를 함께 확인한다. gen_wsp_lab.py가 기록에서 두 페이지 공용 wsp-probe.js를 만든다. scripts/build-wsp.py로 허브의 프롬프트도 반영한다.
 
-story.txt의 각 장은 제목과 짧은 구분어로 시작한다. 대괄호는 화면 표기와 실제 발음을 나눈다. 24개 발화의 시간으로 7개 장면을 그린다. 도입은 설계 치수에서 투영한 3D 관통 구멍과 조명 모식도다. 수치는 values.json에서 읽는다. verify.py는 등록한 원자료와 대본, 전체 프레임, 오디오 크기와 음량, 자막 및 자료 묶음을 검사한다.
+일반 발행 과정에서 sync-catalog.sh로 문서 후처리와 보관함 갱신을 마친 뒤 같은 환경에서 `& $py "$art/verify.py"`를 실행한다. 공개 사이트는 마지막에 주소를 인자로 덧붙여 검사한다. 플레이어와 보관함, 허브의 동일 평가 키는 wsp-lab/overview.mp4다. 기존 영상 교체 시 세 화면과 도판의 캐시 버전도 함께 갱신한다.
 
-gen_wsp_lab.py가 기술문서와 두 페이지 공용 wsp-probe.js를 생성한다. 일반 발행 시 sync-catalog.sh의 build-docs.py 단계에서 문서에 플레이어와 탐색 기능을 붙인다. 보관함과 허브, 문서의 동일 평가 키는 wsp-lab/overview.mp4다.
+## 40개 발화의 화면 구성
+
+| 시작 | 지금 볼 곳 | 바뀌는 것과 읽을 값 | 다음 단서 |
+| --- | --- | --- | --- |
+| 0초 | 팩의 홈 | 사람은 5알, 검사기는 6알 | 하나가 더 있다 |
+| 9초 | 색 마스크 | 위쪽 덩어리만 사라져 5개 | 하나씩 뺄까 |
+| 23초 | 두 번째 팩 | 6알 팩에서도 빼면 5가 된다 | 서로 다른 입력 필요 |
+| 39초 | 출력층과 위쪽 띠 | 위쪽 개수에 0을 곱한다 | 0을 편집 |
+| 67초 | 두 번째 가중치 | −1을 곱하면 두 팩의 출력이 5와 6으로 갈린다 | 다른 조건 |
+| 81초 | 같은 18장 | 정답 12장, 6장, 18장, 후처리도 18장 | 두 알이 붙으면 |
+| 99초 | 아래쪽 두 알과 가격표 | 한 알을 놓치고 하나를 더 센다 | 개수만 맞힌 이유 |
+| 114초 | 처음 본 가격표 | 겹친 과일은 편집 후 6장 모두 오답 | 영역 분리가 한계 |
+
+대본이나 음성 설정을 바꾸면 timeline.json의 발화와 film.py의 구절 표시 시각을 다시 맞춘다. proof로 장면을 확인한 뒤 본편을 렌더링한다.

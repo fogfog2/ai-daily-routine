@@ -56,17 +56,20 @@ class WSPTests(unittest.TestCase):
             ):
                 wsp.refresh(wsp.START)
 
-    def test_decision_boundary(self):
-        exp = runpy.run_path(str(SCRIPTS / "vision-reels/art/wsp-lab/experiment.py"))
-        for key, (fp, fn) in {
-            "base": (1, 2),
-            "threshold": (0, 5),
-            "patch": (0, 0),
-            "drift": (0, 3),
-        }.items():
-            data = exp["generate"]()[key]
-            self.assertEqual((data["fp"], data["fn"]), (fp, fn))
-            self.assertEqual(len(data["rows"]), 18)
-            for row in data["rows"]:
-                self.assertEqual(row["truth"], row["offset"] >= 1)
-                self.assertEqual(row["reject"], row["score"] >= data["threshold"])
+    def test_tomato_counts(self):
+        lab = SCRIPTS / "vision-reels/art/wsp-lab"
+        exp = runpy.run_path(str(lab / "experiment.py"))
+        rows = json.loads((lab / "measurements.json").read_text("utf8"))
+        self.assertEqual(len({row["id"] for row in rows}), 24)
+        results = exp["generate"]()
+        for method, expected in {"base": (12, 2), "bias": (6, 0), "patch": (18, 0), "post": (18, 0)}.items():
+            data = results[method]
+            self.assertEqual((data["hits"], data["stress"]), expected)
+            for image, result in zip(rows, data["rows"], strict=True):
+                self.assertEqual(image["id"], result["id"])
+                fruit = image["truth"] - int(image["overlap"])
+                tag = int(image["color"] == "red")
+                self.assertEqual(image["x"], [fruit + tag, tag])
+                self.assertEqual(result["correct"], result["answer"] == image["truth"])
+        self.assertEqual(results["patch"]["rows"], results["post"]["rows"])
+        self.assertEqual(results["patch"]["weights"], [1, -1])

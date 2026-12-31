@@ -199,11 +199,18 @@ def preview(item):
     return item["file"][:-4] + ".preview.jpg" if item.get("preview") else ""
 
 
+def preview_url(item):
+    path = preview(item)
+    if path and item.get("document") == "wsp-lab" and item.get("revision"):
+        return path + "?v=" + quote(item["revision"], safe="")
+    return path
+
+
 def candidate_panel(item):
     title = escape(item["topic"] + " · " + item["title"])
     path = item["file"]
     revision = "?v=" + quote(item["revision"], safe="") if item.get("revision") else ""
-    poster = f' data-poster="../media/vision/{escape(preview(item))}"' if preview(item) else ""
+    poster = f' data-poster="../media/vision/{escape(preview_url(item))}"' if preview(item) else ""
     label = {"lesson": "개념 해설", "lab": "제작 실험"}[item["kind"]]
     if item.get("duration"):
         label += " · " + item["duration"]
@@ -227,7 +234,7 @@ def candidate_panel(item):
     if number in THERMAL_SERIES:
         links += '<a href="../videos.html?series=68-70">68–70편 모아보기</a>'
         links += '<a href="#experiment">웹 실험</a><a href="#downloads">실험 자료</a>'
-    if item["document"] in ("qwen-iterative-edit", "snapback-depth", "seu-memory", "spar-agreement", "toner-geometry"):
+    if item["document"] in ("wsp-lab", "qwen-iterative-edit", "snapback-depth", "seu-memory", "spar-agreement", "toner-geometry"):
         links += '<a href="#experiment">웹 실험</a><a href="#downloads">실험 자료</a>'
     if item.get("sourceUrl"):
         links += f'<a href="{escape(item["sourceUrl"], quote=True)}">참고 자료</a>'
@@ -288,7 +295,7 @@ def gallery_html():
     candidates = [item for group in CANDIDATES.values() for item in group]
     def candidate_card(item):
         return card(item["document"], candidate_anchor(item), item["topic"], item["title"],
-                    item["method"], item["file"], preview(item), item["kind"], item.get("duration", ""),
+                    item["method"], item["file"], preview_url(item), item["kind"], item.get("duration", ""),
                     item.get("episode"))
 
     cards.extend(candidate_card(item) for item in candidates if item.get("kind") == "lesson")

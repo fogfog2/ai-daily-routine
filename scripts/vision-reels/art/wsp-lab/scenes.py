@@ -1,323 +1,170 @@
-"""Orthographic drilled plate and measurements driven by experiment.py."""
+"""Synthetic product shots. Analytic tomato surfaces and a thermoformed tray."""
 
+from functools import lru_cache
 from math import cos, pi, sin
 
-from graphics import (
-    BG,
-    DATA,
-    GOLD,
-    HOT,
-    INK,
-    OUT,
-    TEAL,
-    D,
-    Image,
-    L,
-    M,
-    box,
-    circle,
-    ease,
-    line,
-    lru_cache,
-    txt,
-)
-from PIL import ImageDraw
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
 
-NOTES = [
-    [
-        "두 입력으로 판정하는 가상의 검사 모델",
-        "금속판 60 × 40 × 6 mm   /   구멍 지름 10 mm",
-        "불량 조건    편차 ≥ 1 mm",
-        "위치 센서가 정확하다고 가정",
-    ],
-    [
-        "편차는 mm 단위의 수치로 입력",
-        "밝기 지수    어두움 −1  ·  보통 0  ·  밝음 +1",
-        "점수 ≥ 1일 때 불량 판정",
-    ],
-    [
-        "편집자와 검사 모델은 별개",
-        "직접 설계한 두 후보   /   자동 탐색 아님",
-        "한 번에 한 가지 값만 변경",
-        "밝은 조건 1건으로는 구분 불가",
-    ],
-    [
-        "칸 하나는 한 조건    /    총 18개",
-        "거부한 정상 1건   ·   놓친 불량 2건",
-        "기준을 높이면 어두울 때 더 많이 놓친다",
-    ],
-    [
-        "동일한 6개 위치 × 3개 조명",
-        "센서가 실제 편차를 그대로 전달",
-        "후처리도 같은 결과   /   단일 선형 모델",
-    ],
-    [
-        "위치 센서에만 오차를 추가",
-        "조명 세 가지에서 같은 위치를 반복",
-        "입력 오류와 가중치 문제를 분리",
-    ],
-    [
-        "실패와 보존 조건을 한 쌍으로",
-        "같은 입력과 같은 비용 기준",
-        "평가용 표본은 편집기에 공개하지 않기",
-        "새 조건에서 검증한 뒤 채택",
-    ],
-]
+W, H = 840, 720
+TAG = (699, 104)
+BAND = 190
+CENTERS = [(169, 318), (419, 318), (669, 318), (169, 560), (419, 560), (669, 560)]
 
 
-def plate(im, x, y, scale, angle, brightness, offset):
-    """Project 3D vertices. Clip the visible inner cylinder to its top rim."""
-    c, s = cos(angle), sin(angle)
-
-    def p(a, b, h=0):
-        return (
-            x + scale * (a * c - b * s),
-            y + scale * ((a * s + b * c) * 0.61 - h * 0.7924),
-        )
-
-    def ring(h=0, r=5):
-        return [
-            p(offset + r * cos(i * pi / 80), r * sin(i * pi / 80), h)
-            for i in range(160)
-        ]
-
-    draw = ImageDraw.Draw(im)
-    for j in range(-4, 5):
-        for a, b in [((j * 10, -40), (j * 10, 40)), ((-40, j * 10), (40, j * 10))]:
-            line(im, p(*a, -8), p(*b, -8), "#132839", 2)
-    corners = [(-30, -20), (30, -20), (30, 20), (-30, 20)]
-    bottom = [p(a, b, -6) for a, b in corners]
-    top = [p(a, b) for a, b in corners]
-    draw.polygon([p(a, b, -7) for a, b in corners], fill="#050910")
-    for i, color in [(1, "#3A5368"), (2, "#637F96")]:
-        draw.polygon(
-            [top[i], top[i + 1], bottom[i + 1], bottom[i]],
-            fill=color,
-            outline="#93AFC1",
-            width=2,
-        )
-        for k in range(1, 6):
-            line(im, p(*corners[i], -k), p(*corners[i + 1], -k), "#4A637B", 1)
-    mask = Image.new("L", im.size)
-    m = ImageDraw.Draw(mask)
-    m.polygon(top, 255)
-    m.polygon(ring(), 0)
-    surf = Image.new("RGB", im.size)
-    for j in range(-120, 121):
-        v = j / 6
-        a = int(
-            156 + brightness * 21 + 24 * cos(v * 0.22 + angle * 4) + 4 * sin(j * 4.89)
-        )
-        line(surf, p(-31, v), p(31, v), (a - 18, a + 6, a + 24), int(scale * 0.22) + 2)
-    im.paste(surf, mask=mask)
-    draw.line(top + [top[0]], fill="#DCFAFF", width=3)
-    opening = Image.new("L", im.size)
-    ImageDraw.Draw(opening).polygon(ring(), 255)
-    wall = Image.new("RGB", im.size, "#07121F")
-    wd = ImageDraw.Draw(wall)
-    upper, lower = ring(), ring(-6)
-    for i in range(160):
-        theta = (i - 0.5) * pi / 80 + angle
-        if sin(theta) < 0:
-            g = round(64 + 27 * cos(theta * 3))
-            wd.polygon(
-                [upper[i - 1], upper[i], lower[i], lower[i - 1]], (g - 22, g, g + 16)
-            )
-    im.paste(wall, mask=opening)
-    draw.line(upper + [upper[0]], fill="#EDF9FF", width=4)
-    for a, b in [((-12, 0), (12, 0)), ((0, -12), (0, 12))]:
-        line(im, p(*a), p(*b), "#063B47", 4)
-    circle(im, *p(offset, 0), scale * 0.45, TEAL, "#0B2139", 2)
-    return p(offset, 0)
+def points(count, layout, overlap):
+    order = [[0, 1, 2, 3, 4, 5], [1, 2, 3, 4, 5, 0]][layout]
+    pts = [list(CENTERS[k]) for k in order[:count]]
+    if layout:
+        for j, p in enumerate(pts):
+            p[0] += [-4, 5, 6, -4, 4, 2][j]
+            p[1] += [-3, 4, 2, -3, 3, -2][j]
+    if overlap:
+        a, b = (4, 5) if not layout else (0, 1)
+        pts[b] = [pts[a][0] + 143, pts[a][1] + (8 if layout else -27)]
+    return pts
 
 
-def lattice(im, data, show):
-    txt(im, 490, 218, "구멍 중심의 편차  (mm)", 37, M)
-    for j, row in enumerate(data["rows"][:6]):
-        txt(im, 210 + j * 132, 307, f"{row['offset']:.1f}", 40, INK, "mb")
-    for i, l in enumerate(["밝음", "보통", "어두움"]):
-        txt(im, 15, 415 + i * 140, l, 39, M, "b", "l")
-    for n, r in enumerate(data["rows"]):
-        x, y = 210 + 132 * (n % 6), 415 + 140 * (n // 6)
-        error = r["error"]
-        color = {"ok": TEAL, "fp": GOLD, "fn": HOT}[error]
-        box(im, x - 57, y - 57, 114, 114, L)
-        if n < show * 18:
-            if error == "ok":
-                circle(im, x, y, 21, None, color, 6)
-            else:
-                box(im, x - 57, y - 57, 114, 114, color)
-                txt(im, x, y, "거부" if error == "fp" else "누락", 36, BG)
-    txt(
-        im,
-        490,
-        850,
-        f"정상 거부   {data['fp']}건       불량 누락   {data['fn']}건",
-        46,
-        INK,
+@lru_cache(None)
+def tomato(seed):
+    rng = np.random.default_rng(812 + seed)
+    n = 280
+    yy, xx = np.mgrid[:n, :n].astype("f")
+    x = (xx - 140) / rng.uniform(105, 115)
+    y = (yy - 140) / rng.uniform(103, 111)
+    theta = np.arctan2(y, x)
+    rad = np.hypot(x, y)
+    r = rad * (1 + 0.018 * np.cos(5 * theta + 0.35 * seed) + 0.015 * np.cos(3 * theta))
+    z = np.sqrt(np.maximum(0, 1 - r**2))
+    # Front hemisphere, soft key and a cold edge reflection.
+    light = np.clip(-0.46 * x - 0.6 * y + 0.71 * z, 0, 1)
+    rim = np.clip(0.82 * x - 0.42 * y - 0.08 * z, 0, 1) ** 3
+    hue = rng.uniform(-6, 7)
+    rgb = np.stack((93 + 157 * light**0.76, 10 + 33 * light**1.5, 12 + 18 * light), -1)
+    rgb += np.stack((hue * z, 5 * z + 6 * np.cos(6 * theta) * z, -4 * z), -1)
+    rgb += np.asarray([31, 18, 21]) * rim[..., None]
+    rgb += np.asarray([14, 13, 9]) * (1 - z[..., None]) ** 7
+    gloss = np.maximum(0, -0.35 * x - 0.48 * y + 0.804 * z)
+    glint = gloss**52 + 0.32 * gloss**9
+    rgb += np.float32([76, 108, 103]) * glint[..., None]
+    rgb += rng.normal(0, 1.4, r.shape)[..., None]
+    # Tiny beads, each lit from the same direction.
+    for i in range(75):
+        cx, cy = rng.uniform(-0.87, 0.87, 2)
+        if cx * cx + cy * cy > 0.77:
+            continue
+        radius = rng.uniform(0.007, 0.036)
+        ij = int(140 + 110 * cy), int(140 + 110 * cx)
+        box = (slice(ij[0] - 8, ij[0] + 8), slice(ij[1] - 8, ij[1] + 8))
+        dx = (xx[box] - ij[1]) / (radius * 110)
+        dy = (yy[box] - ij[0]) / (radius * 110)
+        h = np.hypot(dx, dy)
+        rgb[box] += (
+            -29 * np.exp(-(((h - 0.85) / 0.23) ** 2))
+            + 137 * np.exp(-((dx + 0.31) ** 2 + (dy + 0.39) ** 2) * 12)
+            + 33 * np.exp(-((dx - 0.35) ** 2 + (dy - 0.4) ** 2) * 6)
+        )[..., None]
+    img = Image.fromarray(np.uint8(np.clip(rgb, 0, 255))).convert("RGBA")
+    img.putalpha(Image.fromarray(np.uint8(np.clip((1 - r) * 95, 0, 1) * 255)))
+    u, v = 140 + rng.uniform(-45, 44), 140 + rng.uniform(-58, 16)
+    phase = rng.uniform(0, 2 * pi)
+    if seed % 6 != 3:
+        for shadow in (True, False):
+            d = ImageDraw.Draw(img)
+            for j in range(6):
+                a = phase + j * pi / 3 + 0.1 * cos(j * 9)
+                length = 54 + 13 * sin(seed + 4.5 * j)
+                c = np.array([u + 3 * shadow, v + 6 * shadow])
+                t = np.array([cos(a), sin(a)]) * length
+                p = np.array([-sin(a), cos(a)]) * 13
+                mid = c + 0.42 * t
+                tip = c + t + 0.61 * p * sin(j + seed)
+                for k, color in [(1, (75, 139, 42)), (-1, (125, 173, 41))]:
+                    d.polygon(
+                        [tuple(c), tuple(mid + k * p), tuple(tip), tuple(mid)],
+                        fill=(106, 25, 10) if shadow else color,
+                    )
+                if not shadow:
+                    d.line(
+                        [tuple(c), tuple(mid), tuple(tip)], fill=(180, 192, 66), width=2
+                    )
+        d.ellipse((u - 12, v - 12, u + 12, v + 12), fill=(68, 113, 28))
+        d.line([(u, v), (u + 4, v - 19)], fill=(129, 154, 49), width=9)
+        d.ellipse((u, v - 23, u + 8, v - 15), fill=(209, 208, 89))
+    return img
+
+
+def price(im, kind):
+    if kind == "none":
+        return
+    d = ImageDraw.Draw(im)
+    cx, cy = TAG
+    d.ellipse(
+        (cx - 76, cy - 76, cx + 76, cy + 76),
+        fill="#ee303d" if kind == "red" else "#196ae0",
+        outline="#fff6d9",
+        width=5,
     )
-    txt(im, 490, 935, "○  올바른 판정", 34, TEAL)
+    # Seven segment price numerals. Disjoint strokes do not divide the sticker.
+    seg = [
+        (1, 0, 17, 0),
+        (18, 1, 18, 17),
+        (18, 19, 18, 35),
+        (1, 36, 17, 36),
+        (0, 19, 0, 35),
+        (0, 1, 0, 17),
+        (1, 18, 17, 18),
+    ]
+    for j, which in enumerate(["12", "012356", "012345", "012345"]):
+        x = cx - 62 + 30 * j
+        y = cy - 14
+        for s in which:
+            x0, y0, x1, y1 = seg[int(s)]
+            d.line((x + x0, y + y0, x + x1, y + y1), fill="#fffcee", width=5)
+    for x in range(cx - 24, cx + 25, 12):
+        d.ellipse((x - 2, cy - 35, x + 2, cy - 31), fill="#fffcee")
 
 
-@lru_cache(8)
-def diagram(s, k):
-    im = Image.new("RGB", (980, 990), BG)
-    if s == 1:
-        a = DATA["base"]["rows"][2]
-        for x, label, v, color in [
-            (235, "위치 입력", a["reading"], TEAL),
-            (745, "밝기 기여", DATA["base"]["weight"] * a["light"], GOLD),
-        ]:
-            box(im, x - 191, 90, 382, 254, D)
-            txt(im, x, 167, label, 44, INK)
-            txt(im, x, 258, f"{v:.1f}", 80, color, "mb")
-            line(im, (x, 344), (490, 505), M, 4)
-        circle(im, 490, 505, 50, L)
-        txt(im, 490, 504, "+", 66, INK)
-        txt(im, 490, 682, f"점수   {a['score']:.1f}", 68, HOT if k == 2 else INK)
-        txt(
-            im,
-            490,
-            927,
-            "정상 부품을 불량으로 판정" if k == 2 else "기준 1.0 이상이면 불량",
-            45,
-            HOT if k == 2 else M,
-        )
-    if s == 2:
-        txt(im, 490, 102, "목표와 가중치   →   편집자   →   후보", 48, TEAL)
-        for j, (key, title) in enumerate(
-            [
-                ("base", "원본"),
-                ("threshold", "A   기준 변경"),
-                ("patch", "B   가중치 편집"),
-            ]
-        ):
-            y = 298 + j * 240
-            d = DATA[key]
-            r = d["rows"][2]
-            box(im, 20, y - 99, 940, 202, D)
-            txt(im, 64, y - 40, title, 44, INK, "b", "l")
-            txt(
-                im,
-                64,
-                y + 45,
-                f"밝기 계수  {d['weight']:.1f}     기준  {d['threshold']:.1f}",
-                38,
-                M,
-                "r",
-                "l",
-            )
-            if k >= 2 or not j:
-                txt(
-                    im,
-                    895,
-                    y,
-                    f"{r['score']:.1f}   " + ("거부" if r["reject"] else "통과"),
-                    48,
-                    HOT if r["reject"] else TEAL,
-                    "b",
-                    "r",
-                )
-    if s == 6:
-        for j, (label, body) in enumerate(
-            [
-                ("목표와 보존", "정상 거부를 줄이고 불량 누락은 늘리지 마."),
-                ("비교 대상", "원본과 밝기 보정도 같은 입력으로 평가해."),
-                ("중단 기준", "새 조명에서 누락이 늘면 원본으로 복구해."),
-                ("결과 기록", "수정값과 조건별 오판 건수를 표로 남겨."),
-            ]
-        ):
-            y = 146 + j * 230
-            box(im, 10, y - 94, 960, 188, D)
-            txt(
-                im,
-                53,
-                y - 39,
-                f"0{j + 1}    " + label,
-                42,
-                TEAL if j <= k else M,
-                "b",
-                "l",
-            )
-            txt(im, 53, y + 40, body, 40, INK if j <= k else M, "r", "l", 883)
+@lru_cache(1)
+def tray():
+    yy, xx = np.mgrid[:H, :W].astype("f")
+    levels = np.exp(-(((xx + yy - 245) / 260) ** 2))
+    b = np.uint8(np.array([9, 34, 44]) + levels[..., None] * [24, 30, 35])
+    im = Image.fromarray(b)
+    d = ImageDraw.Draw(im)
+    for p, c, w in [
+        (3, "#819da7", 4),
+        (11, "#4d707e", 3),
+        (22, "#173b47", 4),
+        (27, "#385c68", 2),
+    ]:
+        d.rounded_rectangle((p, p, W - 1 - p, H - 1 - p), 44 - p, None, c, w)
+    for cx, cy in CENTERS:
+        for r, c in [(120, "#385465"), (117, "#0a1821"), (113, "#122a36")]:
+            d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=c)
+    d.rounded_rectangle(
+        (34, 31, 805, 180), 27, fill="#1e4650", outline="#5c8490", width=2
+    )
+    for k in range(29):
+        x = 83 + 7 * k
+        d.rectangle((x, 84, x + 1 + k % 3, 134), fill="#96bfc1")
+    for j in range(6):
+        x = 356 + j * 34
+        d.ellipse((x, 98, x + 18, 116), fill="#acd2c4")
     return im
 
 
-def scene(s, k, u, t):
-    im = diagram(s, k).copy()
-    if s == 0:
-        center = plate(
-            im, 490, 432, 12.9, 0.57 - 0.32 * ease(t / 15), sin(t * 1.4), 0.8
+def frame(count=5, kind="red", layout=0, overlap=False):
+    im = tray().copy()
+    price(im, kind)
+    for j, (x, y) in enumerate(points(count, layout, overlap)):
+        obj = tomato(j + layout * 6)
+        shadow = Image.new("L", obj.size, 0)
+        shadow.paste(obj.getchannel("A").point(lambda v: int(0.5 * v)))
+        im.paste(
+            (0, 7, 12),
+            (x - 134, y - 131, x + 146, y + 149),
+            shadow.filter(ImageFilter.GaussianBlur(7)),
         )
-        if k >= 2:
-            line(im, center, (696, 164), TEAL, 4)
-            txt(im, 696, 120, "중심 편차", 38, TEAL)
-        txt(
-            im,
-            490,
-            876,
-            [
-                "조명 변화   /   부품 고정",
-                "가상 검사대   ·   정사영",
-                "1 mm 이상   →   불량",
-                "0.8 mm   →   정상",
-            ][k],
-            58,
-            TEAL,
-        )
-    elif s == 1:
-        box(im, 70, 792, 840, 17, L)
-        box(
-            im,
-            70,
-            792,
-            840 * DATA["base"]["rows"][2]["score"] / 1.6,
-            17,
-            TEAL if k < 2 else HOT,
-        )
-        line(im, (595, 759), (595, 843), INK, 6)
-    elif s in (2, 6):
-        y = (298 + 240 * max(0, k - 1)) if s == 2 else 146 + 230 * k
-        box(im, 10, y - 90, 7, 179 * ease(u * 3), TEAL)
-    else:
-        mode = (
-            "base"
-            if s == 3 and k < 2
-            else "threshold"
-            if s == 3
-            else "patch"
-            if s == 4
-            else "drift"
-        )
-        title = {
-            "base": "원본   /   기준 1.0",
-            "threshold": "A   /   기준 1.4",
-            "patch": "B   /   밝기 계수 0",
-            "drift": "B   /   센서 오차 −0.2 mm",
-        }[mode]
-        txt(im, 490, 98, title, 52, TEAL if s != 5 else GOLD)
-        if s == 5 and k == 0:
-            row = DATA["drift"]["rows"][3]
-            txt(im, 490, 304, f"실제 편차    {row['offset']:.1f} mm", 59, INK)
-            txt(im, 490, 450, "↓    −0.2 mm", 48, GOLD)
-            txt(im, 490, 607, f"센서 입력    {row['reading']:.1f} mm", 59, TEAL)
-            txt(im, 490, 844, "기준 1.0 mm   /   세 조명의 판정은?", 42, M)
-            return im
-        lattice(im, DATA[mode], 1)
-        if s == 5 and k or s == 4 and k == 1:
-            box(im, 549, 342, 114, 428, None, GOLD, 5)
+        im.paste(obj, (x - 140, y - 140), obj)
     return im
-
-
-def poster():
-    im = Image.new("RGB", (1080, 1920), BG)
-    txt(im, 70, 134, "AI CONCEPTS    /    WSP", 43, TEAL, "mb", "l")
-    txt(im, 70, 290, "같은 부품인데", 94, INK, "b", "l")
-    txt(im, 70, 422, "왜 불량이 됐을까?", 94, INK, "b", "l")
-    layer = Image.new("RGB", (1080, 850), BG)
-    plate(layer, 540, 400, 14, 0.44, 0.8, 0.8)
-    im.paste(layer, (0, 566))
-    line(im, (70, 1480), (1010, 1480), L, 4)
-    txt(im, 70, 1590, "가중치 하나를 고친 뒤", 72, TEAL, "b", "l")
-    txt(im, 70, 1700, "18가지 조건으로 검증하기", 72, INK, "b", "l")
-    im.save(OUT / "overview.preview.jpg", quality=95, subsampling=0)

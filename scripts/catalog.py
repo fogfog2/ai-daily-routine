@@ -270,9 +270,9 @@ DOCS = [
      "가상 금속판 600개의 형상을 신경망에 기록하고, 뉴런 순서를 바꿔 가며 가중치를 읽는 두 분류기를 비교한다.", "2026-12-12",
      ["common", "training", "feature"]),
 
-    ("WSP 검증 실험", "조명이 바뀌면 왜 불량이 될까?",
+    ("WSP 검증 실험", "방울토마토 다섯 알을 왜 여섯 알로 셌을까?",
      "", "wsp-lab", "align",
-     "Weight Space Programming으로 바꿀 가중치와 보존할 동작을 정한다. 검사 모델을 18개 조건에서 비교하고 연구 동향과 프롬프트 작성으로 이어간다.", "2026-12-24", ["common", "alignment", "training"]),
+     "빨간 가격표를 방울토마토로 세는 검사기의 가중치 하나를 고칩니다. 합성 팩 24장으로 단순 보정과 비교하고 두 알이 겹칠 때의 한계를 확인합니다.", "2027-01-01", ["common", "alignment", "training"]),
     ("Weight-Space Programming", "LLM이 신경망 가중치를 읽고 고친다",
      "", "weight-space-programming", "align",
      "직접 가중치 편집의 원리, Qwen 반복 억제 사례와 평가 한계, 선형 예제와 비전 모델 대조 실험 설계.", "2026-12-12", ["common", "alignment", "training", "efficiency"]),

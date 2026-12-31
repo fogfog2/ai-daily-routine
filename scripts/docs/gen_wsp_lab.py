@@ -10,31 +10,30 @@ from gen_weight_space import DARK, LIGHT
 ART = Path(__file__).resolve().parents[1] / "vision-reels/art/wsp-lab"
 BODY = """
 <section>
-<h2><span class="n">01</span>밝은 곳에서만 부품을 잘못 거부한다면</h2>
-<p><a href="../wsp.html">WSP 리서치 허브</a>에서 연구 흐름을 확인하고 <a href="../wsp.html#prompt">편집 프롬프트</a>를 작성할 수 있다. 여기서는 요청문에 왜 보존 조건을 넣어야 하는지 가상 검사기로 확인한다.</p>
-<p>가로 60 mm, 세로 40 mm, 두께 6 mm의 금속판에 지름 10 mm의 구멍이 있다. 가로 방향 중심 편차가 1 mm 이상이면 불량으로 정한다. 실제 영상을 처리하지 않고, 센서가 읽은 편차와 밝기 지수 두 값을 선형 분류기의 입력으로 제공한다.</p>
-<div class="eq"><span class="cap">원본 가중치 [1, 0.4]</span><div class="line">점수 = 측정 편차 / 1 mm + 0.4 × 밝기 지수</div><div class="line">점수 ≥ 1 이면 불량</div></div>
-<p>밝기 지수는 밝음 +1, 보통 0, 어두움 −1이다. 편차가 0.8 mm인 정상 판의 점수는 밝을 때 1.2다. 정상인데도 거부된다. 이 실패를 고치되 다른 조명에서 놓치는 불량을 늘리지 않는 것이 목표다.</p>
-<figure><img style="width:100%" src="../media/vision/wsp-lab/figure-1.png" alt="중심 편차 0.8 mm인 가상 금속판의 형상과 불량 판정 기준"><figcaption>도판 1. 설계 치수로 투영한 가상 금속판. 실측 자료와 구분한다.</figcaption></figure>
+<h2><span class="n">01</span>여섯 번째 토마토는 어디에 있을까?</h2>
+<p>다섯 알이 든 팩을 검사기에 넣었더니 여섯 알이라고 나온다. 토마토는 그대로 두고 가격표만 파란색으로 바꾸면 다섯 알이 된다. 검사기는 무엇을 셌을까?</p>
+<p>이 검사기는 서로 이어진 빨간 픽셀을 한 덩어리로 센다. 꼭지처럼 초록색인 곳은 빠지고, 위쪽의 빨간 가격표는 남는다. 팩 전체에서 이런 덩어리가 6개, 위쪽 띠에는 1개 있다.</p>
+<figure><img style="width:100%" src="../media/vision/wsp-lab/figure-1.png?v=20270101-tomato" alt="다섯 알이 든 같은 팩에서 가격표 색만 바꾸면 빨간 영역이 6개에서 5개로 줄어든다."><figcaption>도판 1. 합성 영상과 검사기에 남는 영역. 840 × 720픽셀 중 위에서 190픽셀이 가격표 구역이다.</figcaption></figure>
 </section>
 <section>
-<h2><span class="n">02</span>판정 기준과 가중치를 따로 바꾼다</h2>
-<p><a href="weight-space-programming.html">Weight-Space Programming</a>에서 편집자 역할의 언어 모델은 목표와 증거를 보고 대상 가중치를 직접 읽거나 쓰는 코드를 제안할 수 있다. 이 실험에서는 편집 원리를 분리하기 위해 두 후보를 직접 설계했다. 언어 모델의 탐색 성능은 측정하지 않았다.</p>
-<p>A는 점수를 그대로 둔 채 기준을 1.4로 높인다. B는 기준을 유지하고 밝기 가중치를 0으로 만든다. 가중치 변화량은 [0, −0.4]다. 밝은 곳에서 본 정상 판은 A와 B 모두 통과한다. 이제 밝기와 위치를 바꿔 보자.</p>
-<figure><img style="width:100%" src="../media/vision/wsp-lab/figure-2.png" alt="원본과 판정 기준 변경, 밝기 계수 변경의 점수 비교"><figcaption>도판 2. 밝은 조명에서 편차 0.8 mm인 조건 하나를 비교했다.</figcaption></figure>
+<h2><span class="n">02</span>무조건 하나 빼면 안 될까?</h2>
+<p>가격표가 없는 여섯 알 팩도 처음에 세어 보면 6이다. 두 팩에서 똑같이 하나를 빼면 둘 다 5가 된다. 구별할 단서는 이미 입력에 있다. 위쪽 띠에서 센 개수다.</p>
+<div class="eq"><span class="cap">전체 개수 R · 위쪽 개수 P</span><div class="line">원본　1 × R + 0 × P = R</div><div class="line">편집　1 × R − 1 × P = R − P</div></div>
+<p><a href="weight-space-programming.html">Weight Space Programming(WSP)</a> 원 연구에서는 편집자 역할을 맡은 언어 모델이 대상 신경망의 가중치를 읽고 바꾸는 코드를 작성했다. 이 축소 실험에서는 사람이 마지막 출력층의 가중치 하나를 선택해 0에서 −1로 고쳤다. 빨간 픽셀을 찾는 규칙과 첫 번째 가중치는 고정했다. 재학습은 하지 않았다.</p>
+<figure><img style="width:100%" src="../media/vision/wsp-lab/figure-2.png?v=20270101-tomato" alt="항상 하나 빼면 두 팩 모두 5알이 된다. 위쪽 개수만 빼면 각각 5알과 6알이다."><figcaption>도판 2. 고칠 사례와 그대로 맞혀야 하는 사례를 나란히 놓는다.</figcaption></figure>
 </section>
 <section id="experiment">
-<h2><span class="n">03</span>검증 실험</h2>
-<p>위치 여섯 가지를 조명 세 가지에서 반복한다. 밝은 여섯 조건은 설계에 쓰고, 보통과 어두운 열두 조건은 보존 여부를 확인하는 데 쓴다. 격자 한 칸은 조건 하나다. 정수로 0.1 단위까지 계산해 경계에서 반올림 오류를 피한다.</p>
-<div id="probe"></div><script src="../wsp-probe.js" defer></script>
-<p>원본은 정상 판을 한 번 거부하고 불량을 두 번 놓친다. A는 정상 거부를 없애지만 불량을 다섯 번 놓친다. 예를 들어 어두울 때 편차 1.6 mm의 점수는 1.2다. 기준을 1.4로 올리면서 이 불량까지 통과한다. B는 18개 조건에서 모두 맞힌다.</p>
-<p>밝기 항을 출력에서 빼는 단순 후처리도 같은 결과를 낸다. 위치 정보가 정확하면 이 합성 문제의 정답을 이미 알 수 있기 때문이다. 위치 센서가 0.2 mm씩 작게 읽으면 B도 편차 1 mm인 판을 세 조명에서 모두 놓친다. 이는 한 형상을 세 번 검사한 결과다.</p>
-<figure><img style="width:100%" src="../media/vision/wsp-lab/figure-3.png" alt="오판 건수는 원본 3건, 기준 변경 5건, 가중치 변경 0건, 센서 오차 추가 시 3건"><figcaption>도판 3. 각 조건에서 정상 9건, 불량 9건을 검사했다. 세 조명에서 같은 부품 형상을 반복한다.</figcaption></figure>
+<h2><span class="n">03</span>포장을 바꿔 직접 세기</h2>
+<p>‘빨간 영역’을 눌러 가격표가 어떻게 보이는지 확인해 보자. 다음으로 ‘두 알 겹침’을 고르면 여섯 알 중 두 알이 붙는다. 어느 쪽이 맞고, 왜 맞았을까?</p>
+<div id="probe"></div><script src="../wsp-probe.js?v=20270101-tomato" defer></script>
+<p>4·5·6알과 가격표 세 종류를 두 가지로 배치한 18장에서 원래 검사기는 12장, 항상 1을 뺀 검사기는 6장, 가중치를 고친 검사기는 18장을 맞혔다. 이 선형 계산에서는 최종 출력에서 위쪽 개수만 빼는 후처리도 24장 모두에서 직접 편집과 같은 답을 냈다. 이 결과만으로 가중치 편집이 더 낫다고 할 수 없다.</p>
+<p>두 알이 겹친 6장에서는 편집 후 한 장도 맞히지 못했다. 빨간 가격표가 붙은 2장은 오히려 원래 검사기가 맞혔다. 과일 한 알을 놓치고 가격표를 한 알로 센 두 실수가 상쇄된 결과다. 겹침을 해결하려면 한 덩어리에서 과일 두 개를 구별할 정보가 필요하다.</p>
+<figure><img style="width:100%" src="../media/vision/wsp-lab/figure-3.png?v=20270101-tomato" alt="두 알이 겹친 팩에서 원본은 2장, 편집본은 0장을 맞혔다."><figcaption>도판 3. 직접 생성한 합성 팩에서 조건별로 맞힌 장수. 실제 매장의 정확도나 언어 모델의 편집 성능을 뜻하지 않는다.</figcaption></figure>
 </section>
 <section id="downloads">
-<h2><span class="n">04</span>개발자에게 필요한 기록</h2>
-<p>편집 전 모델 버전, 실패한 입력, 바꿔도 되는 층, 관측 가능한 값과 실행 예산을 지정한다. 원본과 간단한 보정도 함께 평가한다. 탐색에서 보지 않은 조건에서 불량 누락이 늘어나면 변경을 거부한다. 저장한 복사본을 다시 열어 같은 점수가 나오는지도 점검한다.</p>
-<p><a href="../media/vision/wsp-lab/wsp-lab.pdf">인쇄용 PDF</a> · <a href="../media/vision/wsp-lab/experiment.zip" download>실험 코드, 재실행 안내와 원자료</a> · <a href="../media/vision/wsp-lab/overview.mp4" download>본편 MP4</a> · <a href="../media/vision/wsp-lab/ko.vtt" download>한국어 자막</a></p>
+<h2><span class="n">04</span>같은 팩으로 다시 계산하기</h2>
+<p>ZIP의 README를 따라 합성 팩 24장과 빨간 영역을 다시 만든다. 대각선을 포함해 이어진 600픽셀 이상만 센다. 위쪽 띠에 과일이 들어가거나 가격표가 그 밖으로 내려오면 이번 규칙의 전제가 깨진다. <a href="../wsp.html#prompt">WSP 허브의 편집 프롬프트</a>에서 어떤 입력의 결과를 보존할지 지정할 수 있다.</p>
+<p><a href="../media/vision/wsp-lab/wsp-lab.pdf?v=20270101-tomato">인쇄용 PDF</a> · <a href="../media/vision/wsp-lab/experiment.zip?v=20270101-tomato" download>실험 코드, 재실행 안내와 원자료</a> · <a href="../media/vision/wsp-lab/overview.mp4?v=20270101-tomato" download>본편 MP4</a> · <a href="../media/vision/wsp-lab/ko.vtt?v=20270101-tomato" download>한국어 자막</a></p>
 </section>
 """
 READING = [
@@ -45,38 +44,43 @@ READING = [
 ]
 
 
-def generate():
-    pages = build.OUT_DIR.parent
-    if not pages.is_dir():
-        pages = ART.parents[4] / "ai-concepts"
-        build.OUT_DIR = pages / "docs"
+def generate(pages=None):
+    if pages is None:
+        pages = build.OUT_DIR.parent
+        if not pages.is_dir():
+            pages = ART.parents[4] / "ai-concepts"
+    build.OUT_DIR = pages / "docs"
     values = runpy.run_path(str(ART / "experiment.py"))["generate"]()
+    rows = json.loads((ART / "measurements.json").read_text("utf8"))
     widget = (
         (ART / "probe.js")
         .read_text("utf8")
         .replace("__REFERENCE__", json.dumps(values, separators=(",", ":")))
+        .replace("__IMAGES__", json.dumps(rows, separators=(",", ":")))
     )
     (pages / "wsp-probe.js").write_text(widget, "utf8")
     build.write(
         "wsp-lab.html",
-        title="WSP 검증 실험 — 조명이 바뀌면 왜 불량이 될까?",
-        eyebrow="Weight Space Programming · 2026-12-24",
+        title="WSP 검증 실험 — 방울토마토 다섯 알을 왜 여섯 알로 셌을까?",
+        eyebrow="Weight Space Programming · 2027-01-01",
         h1="WSP 검증 실험",
-        subtitle="가중치 하나를 고치고 다른 조건에서 다시 시험한다",
-        dek="가상 금속판의 검사 모델로 판정 기준 변경과 직접 편집을 비교한다. 밝은 조명에서 찾은 수정안이 어두운 조명에서도 통하는지 확인한다.",
+        subtitle="방울토마토 다섯 알을 왜 여섯 알로 셌을까?",
+        dek="빨간 가격표를 토마토로 세는 검사기의 가중치 하나를 바꾼다. 가격표가 없거나 과일이 겹친 팩에서도 개수를 맞힐 수 있을까?",
         spec=[
-            ("입력", "위치와 조명"),
-            ("모델", "선형 분류기"),
-            ("비교", "6개 위치 × 3개 조명"),
-            ("자료", "합성 데이터"),
+            ("입력", "합성 팩 24장"),
+            ("모델", "선형 출력층"),
+            ("조건", "일반 18장 · 겹침 6장"),
+            ("비교", "원본과 수정안 3개"),
         ],
         body=BODY,
         reading=READING,
         light=LIGHT,
         dark=DARK,
-        date="2026-12-24",
+        date="2027-01-01",
     )
 
 
 if __name__ == "__main__":
-    generate()
+    import sys
+
+    generate(Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else None)
